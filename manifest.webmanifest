@@ -1,0 +1,12 @@
+{
+  "name": "Bread & Butter · 实习医生生存指南 · 中文精要",
+  "short_name": "Bread & Butter",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f3ec",
+  "theme_color": "#0e7569"
+}
