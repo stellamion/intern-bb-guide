@@ -1,0 +1,2803 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bread &amp; Butter · 实习医生生存指南 · 中文精要</title>
+<style>
+:root{
+  --ink:#13293d; --ink-2:#3f5468; --mut:#7b8a97;
+  --paper:#f6f3ec; --surface:#ffffff; --line:#e4ddcf; --line-2:#d4cdbd;
+  --teal:#0e7569; --teal-d:#0a5c53; --teal-soft:#e3f1ee;
+  --red:#cf2e21; --red-d:#a31f15; --red-soft:#fdeae7;
+  --amber:#b45309; --amber-b:#f0a11c; --amber-soft:#fdf2dd;
+  --violet:#6d28d9; --violet-soft:#f0eafc;
+  --blue:#1d4ed8; --blue-soft:#e7eefc;
+  --green:#177a3d; --green-soft:#e6f5ea;
+  --shadow:0 1px 2px rgba(19,41,61,.05),0 6px 22px -12px rgba(19,41,61,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);background:var(--paper);
+  font:15px/1.78 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",-apple-system,"Segoe UI",Roboto,sans-serif;
+  background-image:
+    radial-gradient(1100px 500px at 100% -80px, rgba(14,117,105,.07), transparent 60%),
+    radial-gradient(900px 460px at -10% 12%, rgba(29,78,216,.05), transparent 60%),
+    radial-gradient(rgba(19,41,61,.028) 1px, transparent 1px);
+  background-size:auto,auto,22px 22px;
+}
+::selection{background:var(--teal);color:#fff}
+/* ---------- scrollbar ---------- */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--paper)}
+::-webkit-scrollbar-thumb{background:#c9c1ae;border-radius:8px;border:2px solid var(--paper)}
+::-webkit-scrollbar-thumb:hover{background:var(--teal)}
+/* ---------- top bar ---------- */
+.topbar{
+  position:fixed;inset:0 0 auto 0;height:60px;z-index:60;
+  display:flex;align-items:center;gap:14px;padding:0 18px;
+  background:rgba(246,243,236,.88);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand .ecg{width:74px;height:30px;flex:none}
+.ecg path{fill:none;stroke:var(--red);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:150 260;animation:ecgrun 2.6s linear infinite}
+@keyframes ecgrun{to{stroke-dashoffset:-410}}
+.brand b{font-size:16px;letter-spacing:.2px;white-space:nowrap}
+.brand small{color:var(--mut);font-size:12px;white-space:nowrap}
+.searchbox{flex:1;max-width:430px;margin-left:auto;position:relative}
+.searchbox input{
+  width:100%;height:36px;border:1.5px solid var(--line-2);border-radius:999px;
+  padding:0 36px 0 36px;font:inherit;font-size:13.5px;background:var(--surface);color:var(--ink);
+  transition:border-color .15s, box-shadow .15s;
+}
+.searchbox input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,117,105,.15)}
+.searchbox .mag{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--mut)}
+.searchbox .clr{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:var(--line);
+  color:var(--ink-2);width:22px;height:22px;border-radius:50%;cursor:pointer;font-size:12px;line-height:1;display:none}
+.searchbox.has .clr{display:block}
+.tbtn{
+  border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink-2);
+  height:36px;padding:0 13px;border-radius:999px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap;
+  transition:all .15s;
+}
+.tbtn:hover{border-color:var(--teal);color:var(--teal-d);background:var(--teal-soft)}
+.menubtn{display:none}
+.progress{position:fixed;top:60px;left:0;height:3px;width:0;z-index:61;
+  background:linear-gradient(90deg,var(--teal),var(--blue),var(--violet),var(--red));transition:width .1s linear}
+/* ---------- sidebar ---------- */
+.sidebar{
+  position:fixed;top:63px;bottom:0;left:0;width:274px;z-index:55;overflow-y:auto;
+  padding:18px 12px 40px 16px;border-right:1px solid var(--line);
+  background:rgba(250,248,242,.92);backdrop-filter:blur(6px);
+}
+.sidebar::-webkit-scrollbar{width:8px}
+.navgrp{margin-bottom:16px}
+.navgrp>h5{margin:0 0 6px;font-size:12px;letter-spacing:.14em;color:var(--mut);display:flex;align-items:center;gap:8px}
+.navgrp>h5 .dot{width:9px;height:9px;border-radius:3px;flex:none}
+.navgrp a{
+  display:block;padding:4px 10px 4px 26px;border-radius:8px;text-decoration:none;
+  color:var(--ink-2);font-size:13px;line-height:1.5;position:relative;transition:all .12s;
+}
+.navgrp a::before{content:"";position:absolute;left:12px;top:50%;transform:translateY(-50%);
+  width:5px;height:5px;border-radius:50%;background:var(--line-2);transition:all .12s}
+.navgrp a:hover{background:var(--teal-soft);color:var(--teal-d)}
+.navgrp a.on{background:var(--ink);color:#fff;font-weight:600}
+.navgrp a.on::before{background:var(--amber-b)}
+.navgrp a.dim{opacity:.32}
+.navgrp a .cnt{color:var(--mut);font-size:11px}
+/* ---------- main ---------- */
+.main{margin-left:274px;padding:88px 42px 90px;max-width:1150px}
+/* hero */
+.hero{padding:26px 0 10px}
+.hero .kick{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.18em;
+  color:var(--teal-d);background:var(--teal-soft);border:1px solid #bcd9d3;padding:4px 14px;border-radius:999px}
+.hero h1{font-size:clamp(30px,4.4vw,46px);line-height:1.2;margin:16px 0 6px;letter-spacing:-.5px}
+.hero h1 .bb{background:linear-gradient(100deg,var(--teal) 10%,var(--blue) 55%,var(--violet) 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:16.5px;color:var(--ink-2);max-width:760px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 4px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 16px;box-shadow:var(--shadow)}
+.stat b{font-size:20px;color:var(--teal-d)}
+.stat span{display:block;font-size:11.5px;color:var(--mut);letter-spacing:.06em}
+.sos{margin:20px 0 6px;background:linear-gradient(120deg,#fff5f3,#fdeae7);border:1px solid #f2c4bd;border-radius:14px;padding:13px 16px}
+.sos h6{margin:0 0 8px;font-size:12.5px;color:var(--red-d);letter-spacing:.14em}
+.sos .chips{display:flex;flex-wrap:wrap;gap:8px}
+.sos a{
+  text-decoration:none;font-size:12.5px;font-weight:600;color:var(--red-d);
+  background:#fff;border:1px solid #eab5ad;border-radius:999px;padding:4px 13px;transition:all .13s;
+}
+.sos a:hover{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-1px)}
+.disclaim{font-size:12px;color:var(--mut);margin:14px 0 0;max-width:820px}
+/* section headers */
+.sect{margin:46px 0 18px;display:flex;align-items:baseline;gap:14px;scroll-margin-top:84px}
+.sect .no{font-size:13px;font-weight:800;color:#fff;border-radius:9px;padding:3px 11px;letter-spacing:.08em}
+.sect h2{margin:0;font-size:24px;letter-spacing:-.2px}
+.sect small{color:var(--mut);font-size:13px}
+.sect .rule{flex:1;height:1px;background:var(--line-2)}
+.g-basic .no{background:var(--teal)} .g-vital .no{background:var(--red)}
+.g-ward .no{background:var(--blue)} .g-lab .no{background:var(--violet)}
+/* ---------- topic card ---------- */
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:15px;
+  box-shadow:var(--shadow);margin:0 0 20px;scroll-margin-top:82px;overflow:hidden;
+}
+.card-head{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:15px 22px;cursor:pointer;
+  border-left:5px solid var(--teal);user-select:none;
+}
+.g-vital .card-head{border-left-color:var(--red)}
+.g-ward .card-head{border-left-color:var(--blue)}
+.g-lab .card-head{border-left-color:var(--violet)}
+.card-head h3{margin:0;font-size:18px;letter-spacing:-.1px}
+.card-head .en{color:var(--mut);font-size:13px;font-weight:600}
+.card-head .badge{
+  font-size:11.5px;font-weight:700;padding:2px 11px;border-radius:999px;
+  background:var(--amber-soft);color:var(--amber);border:1px solid #efd9ac;white-space:nowrap;
+}
+.card-head .badge.crit{background:var(--red-soft);color:var(--red-d);border-color:#f0c0b9}
+.card-head .pg{margin-left:auto;color:var(--mut);font-size:11.5px;white-space:nowrap}
+.card-head .tgl{
+  flex:none;width:24px;height:24px;border-radius:8px;border:1px solid var(--line-2);background:var(--paper);
+  color:var(--ink-2);font-size:13px;line-height:1;cursor:pointer;transition:transform .2s;
+}
+.card.fold .tgl{transform:rotate(-90deg)}
+.card.fold .card-body{display:none}
+.card-body{padding:2px 24px 20px;border-top:1px dashed var(--line)}
+.blk{margin-top:14px}
+.blk>h4{
+  margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--teal-d);
+  display:flex;align-items:center;gap:8px;
+}
+.blk>h4::before{content:"";width:14px;height:3px;border-radius:2px;background:var(--teal)}
+.blk.b-red>h4{color:var(--red-d)} .blk.b-red>h4::before{background:var(--red)}
+.blk.b-blue>h4{color:var(--blue)} .blk.b-blue>h4::before{background:var(--blue)}
+.blk.b-violet>h4{color:var(--violet)} .blk.b-violet>h4::before{background:var(--violet)}
+.blk.b-amber>h4{color:var(--amber)} .blk.b-amber>h4::before{background:var(--amber-b)}
+.blk ul{margin:4px 0;padding-left:20px}
+.blk li{margin:3px 0}
+.blk li::marker{color:var(--line-2)}
+.blk p{margin:6px 0}
+.dg{ /* drug / key value inline */
+  background:var(--teal-soft);color:var(--teal-d);font-weight:700;font-size:.93em;
+  padding:0 6px;border-radius:6px;border:1px solid #cfe4e0;
+}
+.em{color:var(--red-d);font-weight:700}
+.mu{color:var(--mut);font-size:.9em}
+strong{color:var(--ink)}
+/* callout boxes */
+.warn,.tip,.note{
+  margin:12px 0;padding:10px 14px 10px 14px;border-radius:11px;font-size:13.5px;line-height:1.7;
+  border:1px solid;position:relative;
+}
+.warn{background:var(--red-soft);border-color:#f0c3bb}
+.tip{background:var(--green-soft);border-color:#bfe3c8}
+.note{background:var(--amber-soft);border-color:#eedaae}
+.note{border-color:#eedaae}
+.warn::before,.tip::before,.note::before{
+  display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.12em;border-radius:6px;
+  padding:1px 8px;margin-right:9px;vertical-align:1px;color:#fff;
+}
+.warn::before{content:"陷阱";background:var(--red)}
+.tip::before{content:"提示";background:var(--green)}
+.note::before{content:"要点";background:var(--amber-b)}
+/* dose table */
+table.dose{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px;line-height:1.6}
+table.dose th{
+  background:var(--ink);color:#fff;text-align:left;padding:7px 12px;font-size:12px;letter-spacing:.05em;font-weight:600;
+}
+table.dose th:first-child{border-radius:9px 0 0 0}
+table.dose th:last-child{border-radius:0 9px 0 0}
+table.dose td{padding:7px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.dose tr:nth-child(even) td{background:#faf8f2}
+table.dose tr:hover td{background:var(--teal-soft)}
+.tblwrap{overflow-x:auto}
+/* ---------- flowchart ---------- */
+.flowwrap{
+  overflow-x:auto;margin:12px 0;padding:16px 14px 18px;border:1px dashed var(--line-2);
+  border-radius:13px;background:linear-gradient(180deg,#fbf9f4,#f7f4ec);
+}
+.flowwrap::-webkit-scrollbar{height:8px}
+.flowcap{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--mut);margin:0 0 12px;text-align:center}
+.flow{display:flex;flex-direction:column;align-items:center;min-width:min-content}
+.fnode{
+  max-width:600px;padding:8px 16px;border-radius:11px;font-size:13px;line-height:1.55;text-align:center;
+  border:1.5px solid var(--line-2);background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(19,41,61,.07);
+}
+.fnode b{font-size:13.5px}
+.n-start{background:var(--amber-soft);border-color:var(--amber-b);font-weight:700}
+.n-danger{background:var(--red-soft);border-color:#e89c92;color:var(--red-d)}
+.n-act{border-color:#8fc4bc;background:#fdfffe}
+.n-dec{background:var(--violet-soft);border-color:#c3aef0;color:#4c1d95;font-weight:600;border-radius:999px}
+.n-end{background:var(--green-soft);border-color:#93cfa4}
+.n-end{border-color:#93cfa4;color:#14532d;font-weight:600}
+.n-info{background:var(--blue-soft);border-color:#a9c2ef;color:#1e3a8a}
+.farr{width:2px;height:20px;background:#9aa8b2;position:relative;flex:none}
+.farr::after{content:"";position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);
+  border:5px solid transparent;border-top:6px solid #9aa8b2;border-bottom:0}
+.farr.lbl{height:30px}
+.farr .t{
+  position:absolute;left:9px;top:50%;transform:translateY(-60%);font-size:10.5px;font-weight:800;
+  color:var(--mut);white-space:nowrap;letter-spacing:.05em;
+}
+.fbranch{display:flex;gap:16px;justify-content:center;align-items:flex-start;width:100%;padding-top:2px}
+.fcol{flex:1;min-width:190px;max-width:360px;display:flex;flex-direction:column;align-items:center}
+.fcol:has(.fbranch){max-width:none;min-width:min-content}
+.flab{
+  font-size:11px;font-weight:800;letter-spacing:.08em;padding:2px 12px;border-radius:999px;margin-bottom:0;
+  background:var(--ink);color:#fff;white-space:nowrap;
+}
+.flab.yes{background:var(--green)} .flab.no{background:var(--red)}
+.flab.mid{background:var(--amber-b)} .flab.vio{background:var(--violet)} .flab.blu{background:var(--blue)}
+.fcol .farr:first-of-type{margin-top:0}
+.fnode+.farr,.flab+.farr{margin-top:0}
+.fcol>.fnode{width:100%}
+.fwide{max-width:760px;width:100%}
+/* ladder (O2 escalation) */
+.ladder{display:flex;flex-direction:column;gap:7px;align-items:center;min-width:520px}
+.rung{
+  display:flex;align-items:center;gap:12px;border-radius:10px;padding:7px 16px;color:#fff;
+  font-size:13px;line-height:1.5;box-shadow:0 2px 6px -2px rgba(19,41,61,.3);
+}
+.rung b{font-size:13.5px;white-space:nowrap}
+.rung .fio{margin-left:auto;font-weight:800;font-size:12px;background:rgba(255,255,255,.22);
+  padding:1px 10px;border-radius:999px;white-space:nowrap}
+/* matrix */
+.matrix{display:grid;grid-template-columns:110px 1fr 1fr;gap:8px;margin:12px 0;font-size:13px}
+.matrix .mh{font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center;
+  border-radius:10px;padding:8px;text-align:center;letter-spacing:.04em}
+.matrix .cell{border-radius:12px;padding:10px 14px;border:1.5px solid;line-height:1.65}
+.matrix .cell ul{margin:2px 0;padding-left:18px}
+.mx-r{background:var(--red-soft);border-color:#e89c92}
+.mx-a{background:var(--amber-soft);border-color:#e8cf9a}
+.mx-g{background:var(--green-soft);border-color:#a9d8b6}
+.mx-n{background:#f1efe8;border-color:var(--line-2)}
+/* misc */
+.noresult{display:none;text-align:center;padding:60px 0;color:var(--mut)}
+.noresult b{display:block;font-size:19px;color:var(--ink-2)}
+.backtop{
+  position:fixed;right:26px;bottom:26px;z-index:58;width:44px;height:44px;border-radius:14px;
+  border:1px solid var(--line-2);background:var(--ink);color:#fff;font-size:17px;cursor:pointer;
+  box-shadow:0 8px 20px -8px rgba(19,41,61,.5);opacity:0;pointer-events:none;transition:all .25s;
+}
+.backtop.show{opacity:1;pointer-events:auto}
+.backtop:hover{background:var(--teal-d)}
+.footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line-2);color:var(--mut);font-size:12.5px;line-height:1.9}
+.scrim{display:none;position:fixed;inset:60px 0 0 0;background:rgba(19,41,61,.35);z-index:54}
+@media (max-width:1120px){
+  .sidebar{transform:translateX(-102%);transition:transform .22s ease;box-shadow:14px 0 40px -18px rgba(19,41,61,.4)}
+  .sidebar.open{transform:translateX(0)}
+  .scrim.show{display:block}
+  .main{margin-left:0;padding:82px 18px 70px}
+  .menubtn{display:inline-flex;align-items:center}
+  .brand small{display:none}
+}
+@media (max-width:640px){
+  .brand b{font-size:14px}
+  .tbtn.hidesm{display:none}
+  .card-head{padding:13px 15px}
+  .card-body{padding:2px 15px 16px}
+  .matrix{grid-template-columns:64px 1fr 1fr;font-size:12px}
+  .hero h1{font-size:29px}
+}
+@media print{
+  .topbar,.sidebar,.backtop,.progress,.scrim,.sos,.searchbox{display:none!important}
+  .main{margin:0;padding:0;max-width:none}
+  .card{break-inside:avoid;box-shadow:none}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="tbtn menubtn" id="menuBtn" aria-label="打开目录">☰ 目录</button>
+  <div class="brand">
+    <svg class="ecg" viewBox="0 0 74 30" aria-hidden="true"><path d="M0 18 H14 L19 18 22 8 26 26 30 4 34 22 37 18 H48 L52 14 56 18 H74"/></svg>
+    <div><b>Bread &amp; Butter</b><br><small>实习医生 365 天生存指南 · 中文精要</small></div>
+  </div>
+  <div class="searchbox" id="searchbox">
+    <svg class="mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5.5 5.5"/></svg>
+    <input id="search" type="search" placeholder="搜索专题 / 疾病 / 药物…（如 hyperK、低血压、Lasix）" autocomplete="off">
+    <button class="clr" id="clrBtn" aria-label="清除搜索">✕</button>
+  </div>
+  <button class="tbtn hidesm" id="foldBtn">全部收起</button>
+  <button class="tbtn hidesm" onclick="window.print()">打印</button>
+</header>
+<div class="progress" id="progress"></div>
+<div class="scrim" id="scrim"></div>
+
+<nav class="sidebar" id="sidebar">
+  <div class="navgrp" data-grp="basic">
+    <h5><span class="dot" style="background:var(--teal)"></span>00 · 基本功 BASICS</h5>
+    <a href="#priority">任务优先级四象限</a>
+    <a href="#david">医嘱框架 DAVID</a>
+    <a href="#isbar">沟通框架 ISBAR</a>
+  </div>
+  <div class="navgrp" data-grp="vital">
+    <h5><span class="dot" style="background:var(--red)"></span>01 · 生命体征 / GCS / 血糖</h5>
+    <a href="#arrest">心跳骤停 Cardiac Arrest</a>
+    <a href="#hypotension">低血压 Hypotension</a>
+    <a href="#hypertension">高血压 Hypertension</a>
+    <a href="#tachycardia">心动过速 Tachycardia</a>
+    <a href="#bradycardia">心动过缓 Bradycardia</a>
+    <a href="#desat">血氧下降 Desaturation</a>
+    <a href="#fever">发热 Fever</a>
+    <a href="#hypothermia">低体温 Hypothermia</a>
+    <a href="#gcs">意识下降 Decreased GCS</a>
+    <a href="#hstix">血糖异常 H'stix</a>
+  </div>
+  <div class="navgrp" data-grp="ward">
+    <h5><span class="dot" style="background:var(--blue)"></span>02 · 病房主诉 WARD</h5>
+    <a href="#transfusion">输血反应 Transfusion Rxn</a>
+    <a href="#fall">跌倒 Fall</a>
+    <a href="#loc">晕厥 LOC</a>
+    <a href="#seizure">癫痫发作 Seizure</a>
+    <a href="#delirium">谵妄 Confusion / Delirium</a>
+    <a href="#dizziness">头晕 Dizziness</a>
+    <a href="#headache">头痛 Headache</a>
+    <a href="#weakness">肢体无力 Weakness</a>
+    <a href="#numbness">麻木 Numbness</a>
+    <a href="#lbp">下腰痛 Low Back Pain</a>
+    <a href="#llpain">下肢痛 Lower Limb Pain</a>
+    <a href="#joint">关节痛 Joint Pain</a>
+    <a href="#rash">皮疹 Rash</a>
+    <a href="#insomnia">失眠 Insomnia</a>
+    <a href="#eye">眼部主诉 Eye</a>
+    <a href="#ear">耳部主诉 Ear</a>
+    <a href="#urt">上呼吸道症状 URT</a>
+    <a href="#flu">流感 Influenza A / B</a>
+    <a href="#haemoptysis">咯血 Haemoptysis</a>
+    <a href="#sob">气促 SOB</a>
+    <a href="#chestpain">胸痛 Chest Pain</a>
+    <a href="#palpitation">心悸 Palpitations</a>
+    <a href="#intake">进食差 Poor Oral Intake</a>
+    <a href="#rtout">胃管引流量高 High R/T Output</a>
+    <a href="#vomiting">呕吐 Vomiting</a>
+    <a href="#ugib">呕血 / 黑便 UGIB</a>
+    <a href="#dyspepsia">消化不良 Dyspepsia</a>
+    <a href="#abdpain">腹痛 Abdominal Pain</a>
+    <a href="#nbo">便秘 / 肠梗阻 NBO</a>
+    <a href="#diarrhoea">腹泻 Diarrhoea</a>
+    <a href="#prbleed">便血 PR Bleed</a>
+    <a href="#anorectal">肛门痛 / 分泌物 Anorectal</a>
+    <a href="#stoma">造口问题 Stoma</a>
+    <a href="#io">出入量失衡 I/O Imbalance</a>
+    <a href="#polyuria">多尿 / 尿失禁 Polyuria</a>
+    <a href="#lowuo">尿量少 Low U/O</a>
+    <a href="#arou">急性尿潴留 AROU</a>
+    <a href="#loin">腰痛 Loin Pain</a>
+    <a href="#dysuria">尿痛 Dysuria</a>
+    <a href="#haematuria">血尿 Haematuria</a>
+    <a href="#genitalia">男性生殖器问题 Genitalia</a>
+    <a href="#capd">CAPD 相关问题</a>
+    <a href="#chestdrain">胸管问题 Chest Drain</a>
+    <a href="#drains">通用引流管管理 Drains</a>
+    <a href="#cvc">中心静脉导管 CVC</a>
+    <a href="#rtpos">确认胃管位置 R/T Position</a>
+  </div>
+  <div class="navgrp" data-grp="lab">
+    <h5><span class="dot" style="background:var(--violet)"></span>03 · 化验异常 LAB</h5>
+    <a href="#anaemia">贫血 / Hb 下降 Anaemia</a>
+    <a href="#plt">血小板减少 Thrombocytopenia</a>
+    <a href="#inr">INR 升高 / Warfarin 逆转</a>
+    <a href="#ddimer">D-dimer 升高</a>
+    <a href="#troponin">心肌酶升高 TnI / CK · ACS</a>
+    <a href="#abg">血气异常 Blood Gas</a>
+    <a href="#hypona">低钠 Hyponatraemia</a>
+    <a href="#hyperna">高钠 Hypernatraemia</a>
+    <a href="#hypok">低钾 Hypokalaemia</a>
+    <a href="#hyperk">高钾 Hyperkalaemia</a>
+    <a href="#camp">钙 / 镁 / 磷异常 Ca·Mg·PO4</a>
+    <a href="#aki">急性肾损伤 AKI</a>
+    <a href="#lft">肝功能急性异常 dLFT</a>
+    <a href="#nh3">血氨升高 Ammonia</a>
+  </div>
+</nav>
+
+<main class="main" id="main">
+
+<section class="hero">
+  <span class="kick">HOUSE OFFICER SURVIVAL GUIDE</span>
+  <h1><span class="bb">Bread &amp; Butter</span><br>实习医生 365 天生存指南 · 中文精要</h1>
+  <p class="sub">基于 Maggie &amp; Gabriel 编写的 <i>The Guide to Surviving 365 Days as a House Officer (and beyond…)</i>（2023 年 6 月，110 页）逐章整理：按原书四大专题排列，覆盖每一个值班场景的<strong>判断紧急度 → 床旁评估 → 初始处理 → 病因治疗</strong>，并将原书流程图全部重绘为可交互查阅的图表。疾病与药物名保留英文。</p>
+  <div class="meta">
+    <div class="stat"><b>73</b><span>临床专题</span></div>
+    <div class="stat"><b>20+</b><span>重绘流程图 / 图表</span></div>
+    <div class="stat"><b>4</b><span>大板块</span></div>
+    <div class="stat"><b>110</b><span>原书页码对照</span></div>
+  </div>
+  <div class="sos">
+    <h6>红色警报 · 夜班最先处理</h6>
+    <div class="chips">
+      <a href="#arrest">Cardiac Arrest</a><a href="#desat">Desaturation</a><a href="#hypotension">Shock / Hypotension</a>
+      <a href="#hstix">Hypoglycaemia</a><a href="#hyperk">Hyperkalaemia</a><a href="#tachycardia">Unstable Tachycardia</a>
+      <a href="#fever">Neutropenic Fever</a><a href="#gcs">GCS &lt; 8</a>
+    </div>
+  </div>
+  <p class="disclaim">本页为原书的学习性中文摘要，剂量与流程以原书及所在医院现行指引为准；实际处方前请核对肾功能、过敏史与药物相互作用（可用 MIMS / UpToDate Lexicomp）。原书作者寄语：你所做的每一件小事都是病人照护的一部分——别忘了旅程开始时的那颗心。</p>
+</section>
+
+<!-- ================= 00 BASICS ================= -->
+<div class="sect g-basic" id="s-basic"><span class="no">00</span><h2>基本功 · Really the VERY BASICs</h2><small>原书 p.6–7</small><span class="rule"></span></div>
+<div class="g-basic">
+
+<article class="card" id="priority" data-kw="priority prioritisation 优先 四象限 urgent 好急">
+  <div class="card-head"><h3>任务优先级四象限</h3><span class="en">Prioritisation</span><span class="badge">接到 dect phone 的第一课</span><span class="pg">p.6</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>核心思想</h4>
+      <p>每个人都会说自己的事「好急呀 houseman」。你不可能分身，所以必须按<strong>「紧急性 × 严重性」</strong>给任务分级——先做「又急又会死人」的事。</p>
+    </div>
+    <div class="flowwrap">
+      <p class="flowcap">任务分级矩阵（原书表格重绘）</p>
+      <div class="matrix">
+        <div class="mh"></div>
+        <div class="mh" style="background:var(--red-soft);color:var(--red-d)">Serious · 会死人</div>
+        <div class="mh" style="background:var(--amber-soft);color:var(--amber)">Less serious · 未会死人</div>
+        <div class="mh" style="background:var(--ink);color:#fff">Urgent<br>急</div>
+        <div class="cell mx-r"><ul><li>Cardiac arrest</li><li>Desaturation</li><li>Shock / Hypotension</li><li>Hypoglycaemia</li><li>Tachy- / Bradycardia</li><li>Neutropenic fever</li></ul></div>
+        <div class="cell mx-a"><ul><li>↓GCS、Suspected stroke</li><li>Ischaemic limb</li><li>Uncomplicated MI</li><li>Bleeding / Hb drop</li><li>Sepsis</li></ul></div>
+        <div class="mh" style="background:#eceade;color:var(--ink-2)">Non-urgent<br>唔急</div>
+        <div class="cell mx-n">「想不出有 lol」——除了护士觉得好急的便利性任务</div>
+        <div class="cell mx-g"><ul><li>日常功课（daily tasks）</li><li>Discharge summaries</li><li>各类 memo / jobsheet</li></ul></div>
+      </div>
+    </div>
+    <div class="tip">护士来电说「有功課」时，可能隐藏着急症——养成习惯追问：<strong>有没有紧急的事？功课具体是什么？</strong></div>
+  </div>
+</article>
+
+<article class="card" id="david" data-kw="DAVID diet activity vitals investigations drugs 医嘱 order NPO IVF maintenance">
+  <div class="card-head"><h3>通用医嘱框架</h3><span class="en">DAVID</span><span class="badge">不知道从何入手时回到这里</span><span class="pg">p.7</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>D — Diet 饮食</h4>
+      <ul>
+        <li>常用：<span class="dg">NPO(EM)</span>、DAT（diet as tolerated）、1800kcal DM diet、fluid restriction（fluid overload / SIADH）、low salt（CHF）、renal diet、warfarin diet、low purine、neutropenic diet、clear fluid（清流餐，肠镜前）。</li>
+        <li>外科术后升级：<strong>F/D 流餐 → 粥餐 → S/D 软餐 → DAT</strong>；糊餐（puree）通常由言语治疗师为吞咽问题开具。</li>
+        <li><strong>NPO 就要补 maintenance IVF 并停 DM 药（含 insulin）</strong>：一般 Q8H 起；CHF / 肾功能差 Q12H；APO 不需 IVF；DM 用 <span class="dg">½ : ½ solution</span>；外科最爱 <span class="dg">2D1S Q8H</span>。</li>
+      </ul>
+    </div>
+    <div class="blk"><h4>A — Activity 活动</h4>
+      <ul><li>Bed rest、fall precaution；低血压 / 拔中心静脉管后 head down；desat 时 prop up。</li></ul>
+    </div>
+    <div class="blk"><h4>V — Vitals / Monitoring 监测</h4>
+      <ul><li>如 <span class="dg">BP/P Q1H ×4 then Q4H if stable</span>、cardiac monitoring、SpO2 monitoring（keep SpO2 &gt; 94%）、neuro obs、chart I/O / strict I/O、肢体循环 chart、运动/感觉 chart。</li></ul>
+    </div>
+    <div class="blk"><h4>I — Investigations 检查</h4>
+      <ul><li>按指征抽血、验尿、影像。</li></ul>
+    </div>
+    <div class="blk"><h4>D — Drugs / Treatment 药物治疗</h4>
+      <ul><li>按指征用药；也包括<strong>会诊 / 转介其他专科与专职医疗</strong>。</li></ul>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="isbar" data-kw="ISBAR communication 沟通 打电话 会诊 consult referral identity situation background assessment recommendation">
+  <div class="card-head"><h3>专业沟通框架</h3><span class="en">ISBAR</span><span class="badge">实习医生要打非常多电话</span><span class="pg">p.7</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>五步结构（原书示例：怀疑 PPU 合并 septic shock）</h4>
+      <ul>
+        <li><strong>I — Identity 身份</strong>：「请问是 case MO / on call MO Dr. XXX 吗？我是 XX 科 intern。」</li>
+        <li><strong>S — Situation 情境</strong>：「想向你报告一例怀疑 PPU with septic shock。」</li>
+        <li><strong>B — Background 背景</strong>：病房床位、ID、58/M，上月 bleeding GU 曾 OGD clipping，今次 coffee ground vomiting 入院 2 天，今午起腹痛加剧。</li>
+        <li><strong>A — Assessment 评估</strong>：BP 95/54、P 120、T 38.7°C、无 desat、清醒；腹部 diffuse guarding，PR 无血 / melaena。</li>
+        <li><strong>R — Recommendation 建议</strong>：「我已 NPO、开始 fluid resuscitation、IV PPI infusion、IV Tazocin；将开 urgent erect CXR + AXR、抽 T&S 及基本血。请问是否应插 R/T、预约 urgent CT A+P with contrast 并急会诊 SUR？还有什么需要我做？」</li>
+      </ul>
+    </div>
+    <div class="note">好 intern 的分别在于最后的 <strong>R</strong>：通知 MO 通常意味着有些事只有 MO 能启动（急查影像、急会诊、withhold home drug、谈插管 / DNACPR）。<strong>先自己拟好初步方案再打电话</strong>，不要只是「把球抛给 MO」——否则你只是在做「通知医生」这一步。没思路时，回到 DAVID。</div>
+  </div>
+</article>
+
+</div>
+<!-- ================= 01 VITALS ================= -->
+<div class="sect g-vital" id="s-vital"><span class="no">01</span><h2>生命体征 · GCS · 血糖异常</h2><small>原书 p.8–34</small><span class="rule"></span></div>
+<div class="g-vital">
+
+<article class="card" id="arrest" data-kw="cardiac arrest ACLS CPR 心跳骤停 抢救 defibrillation ROSC certify death 死亡 pacemaker ICD DNACPR">
+  <div class="card-head"><h3>心跳骤停</h3><span class="en">Cardiac Arrest</span><span class="badge crit">No pulse, no breathing</span><span class="pg">p.8–10</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk b-red"><h4>HOUSEMAN 的角色</h4>
+      <ul>
+        <li><strong>立即到场</strong>。一般护士按 ACLS 算法施救，MO（±MED ±Anes/ICU）负责与家属谈 DNACPR、监督 ACLS、插管、找病因；intern 的主要任务是<strong>建立静脉通路 + 抽 arrest bloods</strong>。但若团队经验不足，要有带领 ACLS 的准备。</li>
+        <li>DNACPR 个案心律拉平后会通知你 certify：<strong>不急</strong>——家属可能想见证「最后一刻」；礼节上尽量在家属到达 1–2 小时内完成，并简短慰问：「我係實習醫生，啱啱同 XXX 做咗檢查，佢已經無呼吸、無心跳……我哋紀錄死亡時間係 xx:xx，希望你哋節哀順變。」你是最后一位照顾病人的医生。</li>
+      </ul>
+    </div>
+    <div class="flowwrap">
+      <p class="flowcap">ACLS 核心流程（重绘）</p>
+      <div class="flow">
+        <div class="fnode n-start">所有无反应病人：先摸脉搏 + 看呼吸！<br><span class="mu">Early recognition — 不要错过 arrest</span></div>
+        <div class="farr lbl"><span class="t">无脉搏、无呼吸</span></div>
+        <div class="fnode n-danger"><b>① Activate arrest call</b></div>
+        <div class="farr"></div>
+        <div class="fnode n-act"><b>② 持续胸外按压 ± 除颤</b><br>循环优先：C → A → B</div>
+        <div class="farr"></div>
+        <div class="fnode n-act"><b>③ 开始通气前穿全套 PPE</b><br><span class="mu">已插管者无需</span></div>
+        <div class="farr"></div>
+        <div class="fnode n-info"><b>Intern：静脉通路 + arrest bloods</b><br>CBC d/c · clotting · L/RFT · Ca/PO4 · ABG · lactate · NH3 · RG · TnI/CK<br>± T&S、blood c/st</div>
+        <div class="farr lbl"><span class="t">ROSC 恢复自主循环</span></div>
+        <div class="fnode n-end"><b>Post-ROSC</b>：查 vitals → cardiac monitoring → ECG + CXR → 继续找并治疗病因</div>
+      </div>
+    </div>
+    <div class="tip"><strong>抽 arrest blood 技巧</strong>：股动脉（mid-inguinal point）用 20ml（或 10ml）针筒；摸不到脉搏就按解剖标志盲穿、边抽边做「sunray」扇形移动。背熟瓶色先抽血后补开单：<strong>1 蓝（Na citrate）、3–4 绿（Li heparin）、2 紫（K EDTA）、2 灰（Na fluoride）</strong>。把 arrest blood 模板存进 CMS！</div>
+    <div class="blk b-blue"><h4>死亡认证 CERTIFICATION OF DEATH</h4>
+      <ul>
+        <li>检查并记录（把 ECG / 监护心律条贴进 progress notes）：瞳孔散大固定、血压测不到、脉搏摸不到、心音听不到、呼吸音听不到 / 无自主呼吸无胸廓起伏、ECG 直线。</li>
+        <li>「Patient certified on xx/xx/xxxx at xx:xx」——以 ECG / 心律条打印时间为正式死亡时间；标注 <span class="dg">Cat 1 body</span>（传染性则 Cat 2/3）。</li>
+      </ul>
+    </div>
+    <div class="blk b-blue"><h4>移除 PACEMAKER / ICD</h4>
+      <ul>
+        <li>先用磁铁停用除颤器、戴双层手套；在装置表面作 2–3cm 切口，分离纤维组织挤出装置，剪断导线，装置入标本袋，缝合（simple interrupted ×1 即可）。</li>
+        <li><span class="em">无需</span>移除连入心脏的导线——向大血管内剥离费时且会大出血。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="hypotension" data-kw="hypotension shock 低血压 休克 septic hypovolaemic cardiogenic obstructive dopamine adrenaline inotrope fluid challenge SBP 90 anaphylaxis addisonian tamponade tension pneumothorax">
+  <div class="card-head"><h3>低血压</h3><span class="en">Hypotension / Shock</span><span class="badge crit">通常 SBP &lt; 90</span><span class="pg">p.11–13</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk b-red"><h4>病因 · 四类 SHOCK</h4>
+      <ul>
+        <li><strong>Hypovolaemic</strong>：出血；肾性 / 肾外 / 第三间隙丢液。</li>
+        <li><strong>Distributive</strong>：Septic shock、Anaphylaxis、Addisonian crisis。</li>
+        <li><strong>Cardiogenic</strong>：Arrhythmia、ACS、CHF、Pericarditis / effusion。</li>
+        <li><strong>Obstructive</strong>：PE、Tamponade、Tension pneumothorax。</li>
+      </ul>
+    </div>
+    <div class="blk b-amber"><h4>判断紧急度（电话里先问）</h4>
+      <ul>
+        <li>BP 多低？baseline 多少？有无 tachycardia？清醒吗？有症状吗？</li>
+        <li>年龄、PMH、入院原因、是否 DNACPR（可能注明 not for inotropes / fluid challenge——尊重意愿）。</li>
+        <li>是否在服降压药？今天的药给了没有？</li>
+      </ul>
+    </div>
+    <div class="tip"><strong>到场前可电话 verbal order</strong>：① ECG、CXR（部分医院可 verbal）；② IVF——先问护士：有无心 / 肾病史？肿不肿？是否吸氧？已给了多少 IVF？<strong>拿不准补液耐受性 → 250ml full rate Q1H；否则 500ml full rate</strong>。</div>
+    <div class="blk"><h4>床旁评估 + 病历</h4>
+      <ul>
+        <li>亲自复测 vitals（注意 HR、RR）、GCS；胸痛 / SOB 提示 cardiogenic / obstructive；<strong>JVP 升高</strong>见于 cardiogenic / obstructive；<strong>peripheries warm</strong> 提示 distributive（如 sepsis）； calves 软不软？fluid status（basal crep / LL edema vs 皮肤弹性差、黏膜干）；有无持续丢液丢血（腹检 + PR、drain output）。</li>
+        <li>病历：心 / 肾病史（最新 Cr、LVEF）、降压药 / steroids（Addisonian crisis）、已做过的检查。</li>
+      </ul>
+    </div>
+    <div class="flowwrap">
+      <p class="flowcap">低血压初始处理流程（重绘）</p>
+      <div class="flow">
+        <div class="fnode n-start">SBP &lt; 90 · 先电话评估紧急度 + verbal order</div>
+        <div class="farr"></div>
+        <div class="fnode n-act"><b>监测</b>：BP/P/SpO2 Q1H（轻者 Q1H ×2–4 后 Q4H，否则护士会恨你）<br>疑 cardiogenic 加 cardiac monitor；Foley to BSB 记 U/O（oliguria 是休克早期信号！）</div>
+        <div class="farr"></div>
+        <div class="fnode n-act"><b>检查</b>：ECG（胸痛/SOB 必做）· CXR（疑 fluid overload）<br>CBC（Hb/WCC trend）· L/RFT（终末器官）· clotting ± 病因专项</div>
+        <div class="farr"></div>
+        <div class="fnode n-act"><b>Fluid resuscitation</b>：Gelofusine / Hartmann's / NS <span class="dg">500ml FR ×1 或 Q1H ×1</span><br>fluid overload 者谨慎先给 250ml（半枝）</div>
+        <div class="farr lbl"><span class="t">对 ~1L 补液无反应</span></div>
+        <div class="fnode n-dec">Inotropes（部分医院先 call MO）</div>
+        <div class="farr"></div>
+        <div class="fnode n-info">Dopamine <span class="dg">200mg in 100ml NS</span> 10ml/hr 起，±5ml 滴定，aim SBP &gt; 90（理论 MAP &gt; 65）<br>不够 → Adrenaline <span class="dg">6mg in 100ml NS</span> 5ml/hr 起；SBP &lt; 50 可 Adrenaline 0.1mg（1ml 1:10000）IV bolus<br>Noradrenaline 一般留 ICU（需 central line）</div>
+        <div class="farr"></div>
+        <div class="fnode n-end"><b>同时：W/H 降压药 + diuretics if SBP &lt; 110（IPMOE 加 remarks）＋ 治疗病因</b></div>
+      </div>
+    </div>
+    <div class="blk b-red"><h4>病因治疗（关键剂量）</h4>
+      <ul>
+        <li><strong>Sepsis</strong>：按既往 c/st 升级抗生素（经验性 IV Augmentin → Tazocin → Meronem）+ 尽快 source control（引流 / 清创）。</li>
+        <li><strong>Addisonian crisis</strong>：H'stix Q4H、NS Q1H ×4–6 pints、<span class="dg">IV hydrocortisone 100mg Q8H 或 50mg Q6H</span>；查 spot cortisol + paired ACTH、RG、VBG、RFT。</li>
+        <li><strong>Anaphylaxis</strong>：<span class="dg">IM adrenaline 1:1000 0.5ml stat</span>（可重复）、移除过敏原、IV hydrocortisone 100mg Q6–8H、IV Piriton 10mg Q8H、标记过敏并停药。<span class="em">切忌镇静！</span>IM adrenaline 后气道仍堵 → 会诊 Anes/ENT 行清醒纤支镜插管 / 气切 / 环甲膜切开。</li>
+        <li><strong>Hypovolaemia</strong>：补液多可纠正，但必须排除活动性出血。<strong>Bleeding</strong>：T&S ± 输血、停 antiplatelets（DAPT 者急会诊 cardiac）、停 ± 逆转抗凝、定位止血（call MO）。</li>
+        <li><strong>CHF</strong>：SBP &lt; 100 停 Lasix/TNG，停 BB/ACEI，治心律失常 / 缺血 / 结构病变。</li>
+        <li><strong>Massive PE / Tamponade</strong>：会诊 CCU 急 echo + 溶栓 / 心包穿刺。</li>
+        <li><strong>Tension PTX</strong>：<span class="em">不等 CXR</span>，立即 16–18G 针于第 2 肋间锁骨中线穿刺减压，随后胸管（± pleurodesis）。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="hypertension" data-kw="hypertension HTN 高血压 SBP 160 200 labetalol norvasc minipress hydralazine TNG hypertensive crisis urgency stroke ICH dissection BP control">
+  <div class="card-head"><h3>高血压</h3><span class="en">Hypertension</span><span class="badge">SBP &gt; 140 · 护士通常 &gt; 160 才通知</span><span class="pg">p.14–16</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>总体思路</h4>
+      <ul>
+        <li>多数是慢性控制差或一过性升高（休息后 / 去除疼痛、便秘、AROU 等诱因即缓解）。<strong>无症状且 SBP &lt; 200 通常不必紧张</strong>，可 stat 口服药。</li>
+        <li>关键是排除终末器官损害（EOD），从头到脚：ICH / hypertensive encephalopathy → Ischaemic stroke → APO / decompensated HF / ACS → Dissecting aneurysm（少见除非已知病例）。</li>
+        <li>电话里问：BP 多高、baseline？有无神经症状（头痛、视蒙、口齿不清、无力）或胸部不适？年龄 / PMH / 入院原因 / DNACPR？降压药给了没有、何时给？</li>
+      </ul>
+    </div>
+    <div class="tblwrap"><table class="dose">
+      <tr><th>口服（stat 一次）</th><th>每日上限</th><th>IV</th><th>用法</th></tr>
+      <tr><td>Norvasc 2.5 / 5mg</td><td>20mg</td><td>Labetalol（日限 300mg）</td><td>200mg in 100ml NS（2:1）5–10ml/hr 起；或 100mg in 100ml NS（1:1）15ml/hr 起；IV bolus 5–10mg（通常由 houseman 推）</td></tr>
+      <tr><td>Minipress 1mg</td><td>20mg</td><td>TNG infusion（APO 尤其适用）</td><td>50mg 原液不稀释，5mg/hr</td></tr>
+      <tr><td>Hydralazine 25mg</td><td>200mg</td><td colspan="2" rowspan="3">NPO（如外科病人）可开 <strong>NPO except Norvasc</strong>（连 NPOEM 都不是）。BP 仍高可重复同类或换另一类；同时处理可逆诱因：镇痛、便秘、AROU！</td></tr>
+      <tr><td>Methyldopa 250mg</td><td>—</td></tr>
+      <tr><td>Captopril 6.25mg</td><td>—</td></tr>
+    </table></div>
+    <div class="blk b-blue"><h4>进一步检查（仅当真的怀疑 hypertensive crisis，如 SBP &gt; 200 + 神经症状 / 胸部不适）</h4>
+      <ul>
+        <li>ACS：ECG ± cardiac enzymes；Aortic dissection：双臂 BP + PA CXR ± CT aortogram；ICH：CT brain + CBC、clotting。</li>
+      </ul>
+    </div>
+    <div class="flowwrap">
+      <p class="flowcap">特定疾病的血压目标（重绘）——出血要严、缺血要松</p>
+      <div class="flow">
+        <div class="fnode n-start">BP 显著升高：先分清「出血性」还是「缺血性」场景</div>
+        <div class="farr"></div>
+        <div class="fbranch">
+          <div class="fcol"><span class="flab no">严控 TIGHT</span><div class="farr"></div>
+            <div class="fnode n-danger"><b>ICH</b>：aim SBP ≤ 140<br>逆转抗凝 · neuro obs Q1H · 急会诊 NS</div><div class="farr"></div>
+            <div class="fnode n-danger"><b>Aortic dissection</b>：SBP 100–120，HR 60–70<br>obs Q1H · 急会诊 CTS</div>
+          </div>
+          <div class="fcol"><span class="flab yes">宽松 LOOSE</span><div class="farr"></div>
+            <div class="fnode n-act"><b>Ischaemic stroke</b>（按 stroke pathway）<br>不 tPA：SBP ≤ 220<br>tPA 前 ≤ 185/110，tPA 后 24hr ≤ 180/105</div>
+          </div>
+          <div class="fcol"><span class="flab mid">特殊</span><div class="farr"></div>
+            <div class="fnode n-info"><b>ACS / APO</b>：避免 BB（含 Labetalol）及 ACEI<br>首选 IV TNG</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="blk"><h4>持续高血压</h4>
+      <ul>
+        <li>年轻（&lt;40）/ 难治 / 伴 hypoK → 会诊 endocrine 筛查继发性 HTN：review 药物（steroids、sympathomimetics、calcineurin inhibitors、ESA）、OSA / coarctation 体征；RFT、ARR、ONDST、24hr urine metanephrines、IGF-1、TFT、Ca/PO4、PTH；双肾动脉 Doppler（<strong>排除双侧肾动脉狭窄前避免 ACEI/ARB</strong>）。</li>
+        <li>Essential HTN：转 GOPC（±会诊 MED）；选药参考 HK primary care HTN reference framework（下图）；老年 / 体位性低血压者目标放宽。</li>
+      </ul>
+    </div>
+    <div class="flowwrap">
+      <p class="flowcap">HK 基层高血压药物框架（原书 p.16 图摘要重绘）</p>
+      <div class="flow">
+        <div class="fnode n-dec">有 compelling indications / contraindications？</div>
+        <div class="farr"></div>
+        <div class="fbranch">
+          <div class="fcol"><span class="flab yes">YES → 按表选药</span><div class="farr"></div>
+            <div class="fnode n-info" style="text-align:left">
+              <b>ACEI</b>：HF、LVH、post-MI、diabetic nephropathy；忌妊娠、双侧肾动脉狭窄、hyperK<br>
+              <b>ARB</b>：ACEI 不耐受；禁忌同上<br>
+              <b>Alpha-blocker</b>：BPH<br>
+              <b>BB</b>：心绞痛、post-MI、tachyarrhythmia；忌哮喘、COPD、心脏传导阻滞<br>
+              <b>CCB（DHP）</b>：老年单纯收缩期 HTN；<b>非 DHP</b>（verapamil/diltiazem）：心绞痛，忌心脏阻滞<br>
+              <b>Thiazide</b>：HF、老年单纯收缩期 HTN；忌 gout
+            </div>
+          </div>
+          <div class="fcol"><span class="flab no">NO → 任选一线</span><div class="farr"></div>
+            <div class="fnode n-act">ACEI（或 ARB）/ CCB / thiazide 任一<br><span class="mu">目标：一般 &lt;140/90；DM 或肾损 &lt;130/80</span></div><div class="farr lbl"><span class="t">无效或不耐受</span></div>
+            <div class="fnode n-act">换另一类；仍不达标 → 加量或联用第二类 → 必要时第三类</div><div class="farr"></div>
+            <div class="fnode n-end">仍控制不佳 → 转专科</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="tachycardia" data-kw="tachycardia 心动过速 SVT AF atrial flutter VT polymorphic adenosine ATP amiodarone diltiazem digoxin verapamil cardioversion 电复律 宽QRS WPW">
+  <div class="card-head"><h3>心动过速</h3><span class="en">Tachycardia</span><span class="badge crit">HR &gt; 100</span><span class="pg">p.17–19</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk b-amber"><h4>判断紧急度</h4>
+      <ul>
+        <li>电话里问：BP？HR 多高、是否新发？清醒吗？有无胸部不适？<strong>Verbal order：BP ×1、ECG LLII、cardiac monitor</strong>。</li>
+        <li><span class="em">Unstable = 休克归因于 tachyarrhythmia（多在 HR &gt; 150）/ 意识改变 / 心绞痛 / 急性失代偿心衰 → 电复律</span>（多数医院启动前先 call MO）。</li>
+      </ul>
+    </div>
+    <div class="flowwrap">
+      <p class="flowcap">按心律分型处理（重绘）</p>
+      <div class="flow">
+        <div class="fnode n-start">HR &gt; 100：BP ×1 + ECG LLII + cardiac monitor → 判断稳定与否</div>
+        <div class="farr lbl"><span class="t">UNSTABLE（任何型）</span></div>
+        <div class="fnode n-danger"><b>同步电复律</b>：SVT 50J 起（每次 +50–100J）· AF 120–200J · Flutter 50–100J · 单形 VT / 规则宽 QRS 100J<br><span class="em">多形 VT：不论稳定与否，非同步 150–360J（会恶化为 VF）</span></div>
+        <div class="farr lbl"><span class="t">STABLE → 按 ECG 分型</span></div>
+        <div class="fbranch">
+          <div class="fcol"><span class="flab blu">窦速 / 房速</span><div class="farr"></div>
+            <div class="fnode n-act">找病因并治疗：ECG（右心负荷 → 考虑 CTPA：R axis、RBBB、下壁 TWI、S1Q3T3）<br>CBC d/c、L/RFT、CaPO4、Mg、TFT</div><div class="farr"></div>
+            <div class="fnode n-end">Fluid challenge（NS / Hartmann 500ml FR 或 Q1H）as tolerated</div>
+          </div>
+          <div class="fcol"><span class="flab vio">SVT（窄QRS规则）</span><div class="farr"></div>
+            <div class="fnode n-act">① Vagal manoeuvres：颈动脉窦按摩（有 bruit 禁忌）/ Valsalva<br>② <b>ATP 10mg 快速 bolus</b>：crash trolley 备用 → 快推 → ≥5ml NS flush → 抬高肢体；前后打印 rhythm strip（可见短暂 asystole → brady → sinus）；无效 1–2min 后重复 10–20mg ×1–2<br><span class="mu">C/I：哮喘、COPD、ADHF、ACS、heart block</span></div><div class="farr lbl"><span class="t">仍无效但稳定</span></div>
+            <div class="fnode n-act">Verapamil (2.5–)5mg IV 慢推 3min（监护下）；CCB 较易转律，BB 只减速且易低血压</div><div class="farr"></div>
+            <div class="fnode n-end">会诊 MED 长期方案（ablation / BB / CCB / I·III 类）</div>
+          </div>
+          <div class="fcol"><span class="flab mid">Fast AF / Flutter</span><div class="farr"></div>
+            <div class="fnode n-act"><b>Rate 100–130 稳定</b>：fluid challenge + 口服 BB/CCB（如 metoprolol 2.5mg stat）<br><b>Rate &gt; 130 稳定</b>：IV 药（见下表）</div><div class="farr"></div>
+            <div class="fnode n-info">血检：CBC d/c、CRP、L/RFT、Ca/PO4、Mg、TFT；<b>aim K &gt; 4</b><br>新发 AF/flutter → 会诊 MED（rate/rhythm + 抗凝 ± ablation）</div>
+          </div>
+          <div class="fcol"><span class="flab no">规则宽 QRS / VT</span><div class="farr"></div>
+            <div class="fnode n-act">SVT 伴差异传导 or 单形 VT：I/III 类（amiodarone / procainamide / lignocaine）<br><span class="em">VT 忌 AVN 阻断剂：ATP、BB、CCB、digoxin</span></div><div class="farr"></div>
+            <div class="fnode n-info">TnI/CK Q4H ×2；转律后 12 导联 ECG 找缺血 / HCM / long QT / WPW；会诊 MED ± ICD</div><div class="farr"></div>
+            <div class="fnode n-danger"><b>多形 VT</b>：非同步 150–360J；long QT → MgSO4 1–2g in 10ml D5 bolus、补 K/Ca、停致病药、CCU 考虑 isoproterenol；缺血 → 停 catecholamines、抗心绞痛、ACS 血运重建；急会诊 MED/CCU</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="blk b-violet"><h4>FAST AF 的 IV 药物选择</h4>
+      <div class="tblwrap"><table class="dose">
+        <tr><th>药物</th><th>剂量</th><th>注意 / 禁忌</th></tr>
+        <tr><td><b>Diltiazem</b></td><td>0.25mg/kg（常用负荷 10mg）慢推 3–5min（监护下，houseman 可推）；维持 50mg in 50ml NS 5–10ml/hr（SBP&lt;100 或 HR&lt;80 停）</td><td>CCB 忌：急性心衰、AV block、WPW（pre-excited AF）</td></tr>
+        <tr><td><b>Amiodarone</b></td><td>150mg in 100ml D5 Q30min 负荷 ± 10–50mg/hr 维持（600mg in 500ml D5）</td><td>最好已抗凝（转律有小卒中风险）；忌急性心衰、AV block、已知 thyrotoxicosis、近 1 月无 TFT 的年轻女性（可诱发 thyroid storm）；<strong>flutter 避免用</strong>（不减 AV 传导反而加快）</td></tr>
+        <tr><td><b>Digoxin</b>（CHF LVEF&lt;40% 或 BP 边缘）</td><td>250mcg IV Q8H ×3 负荷 ± 125mcg IV Q24H 维持</td><td>起效慢 ~1hr；忌 AV block、VT/VF；肾衰 / hyperK 避免；hypoK / hypoMg / hyperCa 增敏易中毒</td></tr>
+        <tr><td><b>Procainamide</b>（pre-excited AF 专用）</td><td>IV</td><td>忌 AV block、Torsade、SLE、MG；<span class="em">此时禁用一切 AVN 阻断剂（ATP/BB/CCB/digoxin/amiodarone）</span></td></tr>
+      </table></div>
+      <ul>
+        <li><span class="em">避免 amiodarone + digoxin 同用</span>（long QT 毒性）。</li>
+        <li>BB 忌：哮喘、COPD、急性心衰、ACS、AV block、WPW。</li>
+      </ul>
+    </div>
+    <div class="warn">通常只有 HR &gt; 150 才会明显掉 BP——电复律前想清楚：休克真是心律引起的吗？还是 hypovolaemia / sepsis 导致的休克<strong>合并</strong> fast AF？</div>
+  </div>
+</article>
+
+<article class="card" id="bradycardia" data-kw="bradycardia 心动过缓 HR 60 40 atropine pacing 起搏 dopamine sinus pause AV block">
+  <div class="card-head"><h3>心动过缓</h3><span class="en">Bradycardia</span><span class="badge crit">HR &lt; 60</span><span class="pg">p.20</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>病因</h4>
+      <ul><li>抗心律失常药；MI（尤其 inferior / posterior）；hyperK / Mg / Ca；Hypothyroid；Hypothermia；Sepsis；原有窦房结功能障碍 / AV block。</li></ul>
+    </div>
+    <div class="blk b-amber"><h4>判断紧急度</h4>
+      <ul>
+        <li>BP？HR 多低、是否新发？清醒吗？头晕 / 胸部不适？<strong>Verbal order：BP ×1、ECG LLII、cardiac monitor</strong>。</li>
+        <li>HR &gt; 40 且无 &gt; 4 秒停搏者，静息时一般无症状。<span class="em">Unstable = 休克 / 意识改变 / 心绞痛 / 急性心衰；危重病人 bradycardia 可能预示即将 arrest！</span></li>
+      </ul>
+    </div>
+    <div class="flowwrap">
+      <p class="flowcap">心动过缓处理流程（重绘）</p>
+      <div class="flow">
+        <div class="fnode n-start">HR &lt; 60：cardiac monitor + bed rest</div>
+        <div class="farr"></div>
+        <div class="fnode n-act">12 导联 ECG + long lead II（找缺血、sinus pause / AV block）<br>新发者抽血：CBC d/c、RFT、Ca、Mg、TFT、TnI/CK；W/H 抗心律失常药（近期 GA 者查麻醉记录 HR 及 neostigmine）</div>
+        <div class="farr lbl"><span class="t">HR &lt; 40 或 sinus pause &gt; 4s 或 unstable</span></div>
+        <div class="fnode n-danger">贴上经皮起搏电极片（transcutaneous pacing pads）监护<br>会诊 CCU × 经皮 / 经静脉起搏（通常 HR &lt; 30 且有症状才做）</div>
+        <div class="farr"></div>
+        <div class="fnode n-act"><b>Atropine 0.5mg IV bolus</b>（监护下）Q3–5min 重复，max 3mg（glaucoma 忌）<br><span class="mu">对窦缓 / 结内 AV block（PR 长、QRS 窄）有效；结下 block（PR 正常、QRS 宽）无效</span></div>
+        <div class="farr lbl"><span class="t">Atropine 无效</span></div>
+        <div class="fnode n-info">Dopamine 200mg in 100ml NS 10–30ml/hr ± isoproterenol / adrenaline（ICU 内）</div>
+        <div class="farr"></div>
+        <div class="fnode n-end">有指征者会诊 cardiac × 永久起搏器</div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="desat" data-kw="desaturation desat SpO2 血氧 缺氧 O2 oxygen BiPAP CPAP HFNC ventilator intubation NIV tracheostomy airway obstruction BVM naloxone flumazenil APO Lasix PE asthma COPD">
+  <div class="card-head"><h3>血氧下降</h3><span class="en">Desaturation</span><span class="badge crit">SpO2 &lt; 92% · 仅次于 arrest 的急症</span><span class="pg">p.21–26</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>病因（按部位）</h4>
+      <ul>
+        <li><strong>上气道</strong>：气道梗阻、痰潴留、aspiration。</li>
+        <li><strong>肺</strong>：PTX、pleural effusion / collapse、pneumonia、原有肺病急性加重（asthma / COPD / ILD / bronchiectasis）。</li>
+        <li><strong>心血管</strong>：PE、ACS、tamponade、APO。</li>
+        <li><strong>神经</strong>：hypoventilation / apnoea。</li>
+      </ul>
+    </div>
+    <div class="blk b-amber"><h4>判断紧急度</h4>
+      <ul>
+        <li>问精确数字：<strong>「_% on _L → _% on _L」</strong>（baseline 与现在的 SpO2 及氧流量）。0→2L 是小事；0→6L、6→10L 是大事。<span class="em">上调氧后仍 &lt; 88% → 立即到场！</span></li>
+        <li>BP、HR？清醒吗？<strong>Verbal order：vitals、上调 O2、吸痰、CXR、（ECG）</strong>。</li>
+        <li>护士见病人呼吸窘迫常经验性给过量氧——可能根本没有真正 desat 或程度被夸大；到场若 SpO2 &gt; 97% 可下调氧。</li>
+      </ul>
+    </div>
+    <div class="flowwrap">
+      <p class="flowcap">第一步：氧疗阶梯（重绘）· 目标 SpO2 &gt; 92%（COPD 88–92%，靠 hypoxic drive）</p>
+      <div class="ladder">
+        <div class="rung" style="width:56%;background:#0e7569"><b>Nasal cannula 0–6L</b><span>&gt;6L 无额外 FiO2 且漏气</span><span class="fio">FiO2 0.24–0.4</span></div>
+        <div class="rung" style="width:66%;background:#1d6fae"><b>Simple Hudson mask 5–10L</b><span>&lt;5L 会重吸 CO2</span><span class="fio">FiO2 0.35–0.5</span></div>
+        <div class="rung" style="width:76%;background:#5b4bc4"><b>Non-rebreathing mask 10–15L</b><span>储氧袋要充满</span><span class="fio">FiO2 0.7–1.0</span></div>
+        <div class="rung" style="width:86%;background:#a03fb0"><b>Venturi mask</b><span>可设固定 FiO2（aerosol generating，少用）</span><span class="fio">固定 FiO2</span></div>
+        <div class="rung" style="width:96%;background:#cf2e21"><b>15L 仍显著 desat → BVM（Ambu bag）100% O2</b><span>E-C clamp 密合 + 储氧袋充满才有 FiO2 1.0；通气阻力大 = 疑气道梗阻</span><span class="fio">FiO2 1.0</span></div>
+      </div>
+      <p style="text-align:center;font-size:12.5px;color:var(--mut);margin:10px 0 0">低通气 / apnoea 时 BVM 给气：RR 12–16，TV 300–500ml（1/4 袋）。<strong>不要自行插管</strong>——气道手法 + BVM 撑到 Anes 到场。需 ≥10L 即 call MO 与家属谈插管 / PAP / DNACPR。</p>
+    </div>
+    <div class="blk b-blue"><h4>升级通气支持（call MO 后）</h4>
+      <ul>
+        <li><strong>有创通气</strong>：SIMV；RR 12–16、TV 6–8ml/kg IBW（~400–500ml）、FiO2 从 1.0 下调保持 SpO2 &gt; 92%、PEEP 5；I:E 1:2（阻塞性 1:3，ARDS 等顺应性差 1:1.5）。镇静：Dormicum 45mg in 45ml NS 1ml/hr 起（SBP &lt; 90 停），±1ml/hr 滴定。上机 1hr 复查 ABG。</li>
+        <li><strong>BiPAP</strong>（T2RF + 呼吸性酸中毒）：IPAP 14 / EPAP 4 / RR 14 / FiO2 0.4（RR 只是后备，病人须清醒）；1hr 后复查 ABG。</li>
+        <li><strong>CPAP</strong>：APO 或 OSA（撑开气道与肺泡）。</li>
+        <li><strong>HFNC</strong>（T1RF）：desat 时 flow 从 60L/min 起；常用 FiO2 0.3–0.6、flow 30–60L/min、温度 34°C。</li>
+      </ul>
+    </div>
+    <div class="warn"><strong>NIV 禁忌（ABCDE，需要插管）</strong>：<strong>A</strong>irway 固定上气道梗阻、分泌物过多；<strong>B</strong>reathing 即将/已呼吸停止、未引流 PTX；<strong>C</strong>irculation 低血压、心律失常、arrest；<strong>D</strong>ysconscious GCS &lt; 8（不能保护气道）；<strong>E</strong> 面部创伤/烧伤。</div>
+    <div class="blk"><h4>评估与初始处理</h4>
+      <ul>
+        <li>床旁：vitals、GCS；梗阻征象（stridor / 不能言语 / 无气流 / 通气阻力高）；choking 史、胸痛、咳痰、咯血；呼吸查体注意<strong>不对称</strong>（气管、胸廓起伏、呼吸音）；calves；fluid status。病历：心 / 肺 / 神经病史。</li>
+        <li>显著 desat 或疑 aspiration → <span class="dg">NPOEM</span>（禁食期间停 DM 药）；prop up（改善 V/Q）、吸痰 prn；BP/P/SpO2 Q1H（或 ×4 后 Q4H）+ 持续 SpO2 监护。</li>
+        <li>检查：<strong>CXR 必开</strong>；ECG（PE、ACS）；CBC d/c、L/RFT、TnI/CK、clotting；显著 desat 或疑 T2RF 加 ABG（D-dimer 特异性低，通常 MO 决定预约 CTPA 才抽）；sputum c/st ± AFB、NPS 呼吸道病毒、尿 pneumococcal / legionella 抗原（CAP）；神经病因做床旁 spirometry（<span class="em">FVC &lt; 15ml/kg 提早上机</span>）；原因不明的呼衰考虑 CT thorax with contrast / CTPA。</li>
+      </ul>
+    </div>
+    <div class="tip">看 desat 的 CXR：找 PTX、pleural effusion、collapse、consolidation、APO；<strong>CXR 解释不了的 desat → 想 PE！</strong></div>
+    <div class="blk b-red"><h4>病因治疗</h4>
+      <ul>
+        <li><strong>Anaphylaxis</strong>：同低血压章（IM adrenaline 1:1000 0.5ml stat 等）；切忌镇静。</li>
+        <li><strong>Aspiration</strong>：会诊言语治疗师评吞咽、sputum c/st、抗生素；伴 dysarthria / dysphonia → 疑 bulbar / pseudobulbar palsy（可能是 stroke！）。</li>
+        <li><strong>痰栓 / atelectasis</strong>：胸肺物理治疗（体位引流、incentive spirometry）。</li>
+        <li><strong>PTX</strong>：胸管（BTS：所有有症状 PTX）± pleurodesis；插管前确保 <span class="dg">Plt &gt; 50、INR &lt; 1.5</span>；引流前忌正压通气。</li>
+        <li><strong>大量胸腔积液</strong>（whiteout / 纵隔移位）：pleural tap ± pigtail（同样 Plt/INR 门槛；术后 CXR 排 iatrogenic PTX）；胸水送 cell count、TP、LDH、pH、glucose、ADA、AFB、TB culture、c/st、cytology（配对血 LFT、LDH 算 Light's criteria）。</li>
+        <li><strong>APO</strong>：停 IVF（即使 NPO）、FR &lt; 1.2L/day + 低盐餐、IV Lasix、停 BB/ACEI。<span class="dg">IV Lasix 40mg stat + 20mg Q12H</span>（SBP &lt; 100 停）；肾衰可 40mg Q12H、心衰 20mg Q8H。PD 病人：额外 4.25% PDF Q2H ×1–2 次（DM 加 IP Actrapid 4–8U/袋）；HD 病人 call MO 安排提早/紧急 HD。</li>
+        <li><strong>肺部感染</strong>：查旧 c/st；轻中 CAP：IV/PO Augmentin + PO doxycycline（老年可 PO levofloxacin）；HAP / 重症 CAP / bronchiectasis：IV Tazocin（失败 → Meronem）；beta-lactam 过敏用 quinolone；免疫抑制者想 TB、PCP、HIV、Candida。</li>
+        <li><strong>Wheeze</strong>：Ventolin 4 puffs Q4H prn、Atrovent 2 puffs Q4H prn（≤12 puffs/day）。</li>
+        <li><strong>Asthma / COPD 急性加重</strong>：Ventolin 4 puffs 可至 Q1H prn + stat（MDI + spacer；监测 tachy / HTN，RFT、VBG Q6H ×4）；Atrovent 2 puffs Q4H prn + stat；IV hydrocortisone 100mg Q6H + stat 或 PO prednisolone 40mg daily + stat（H'stix BD、Pantoloc 40mg daily、HBsAg+ 加 entecavir）；asthma 加 IV MgSO4 1.2–2g over 20min；COPD 有 ≥2 症状（SOB↑/痰量/脓痰）或需通气支持加 Augmentin；ABG，呼吸性酸中毒 → 通气支持。</li>
+        <li><strong>ILD 加重</strong>：停致病药；CTD-ILD 用 IV pulse steroids。</li>
+        <li><strong>PE</strong>：无禁忌即 <span class="dg">SC enoxaparin 1mg/kg Q12H + stat</span>（CrCl &lt; 30 改 Q24H）；obstructive shock 按低血压章。</li>
+        <li><strong>Haemoptysis</strong>：见咯血章（患侧向下、停抗栓、Transamin 等）。</li>
+      </ul>
+    </div>
+    <div class="blk b-violet"><h4>药物相关 DESAT</h4>
+      <ul>
+        <li><strong>Benzodiazepine</strong>：① 停 BZD ② 排 anaphylaxis ③ 气道手法 + BVM ④ ± IV flumazenil 0.2mg Q1min（最多 4 次），obs Q20min ×3 防再镇静。<span class="mu">短效如 Dormicum（~30min 失效）很少用 flumazenil——可诱发 seizure 且之后不能再给 BZD，很难处理。</span></li>
+        <li><strong>Opioid</strong>（过量可见针尖样瞳孔）：① 停 opioid ② 排 anaphylaxis ③ 气道手法 + BVM ④ <span class="dg">naloxone 0.1–0.2mg IV/IM/SC/ET Q2–3min</span>，obs Q1H 防再麻醉化（起效 1–2min，半衰期 1–1.5hr）。</li>
+      </ul>
+    </div>
+    <div class="blk b-blue"><h4>特殊情况 1 · 气道梗阻</h4>
+      <ul>
+        <li>病因：功能性（意识下降含 OSA、双侧声带麻痹）；机械性（创伤、FB〔呕吐物/血〕、anaphylaxis、感染、肿瘤、甲状腺肿、狭窄）。<strong>完全梗阻可无 stridor；desat 是晚期体征！</strong></li>
+        <li>① 气道手法：head tilt chin lift（C-spine 伤忌）、jaw thrust；单纯意识下降 → recovery position；FB：清醒者鼓励咳嗽 / 腹部冲击，昏迷者 Magill forceps 取出。</li>
+        <li>② 气道辅助：昏迷（gag reflex 消失）→ OPA（口角至下颌角长度）；半清醒 → NPA（鼻孔至下颌角；颅底骨折忌）。</li>
+        <li>③ 高级气道：call Anes 插管，自己专注手法 + FiO2 1.0 bagging；needle cricothyroidotomy 仅用于声门下紧急梗阻（不能通气不能插管）且无气切包/ENT 时。</li>
+      </ul>
+    </div>
+    <div class="blk b-blue"><h4>特殊情况 2 · 气切急症</h4>
+      <ul>
+        <li>① 呼救 + 100% O2（耐受后下调至 4L、最多 6L——高流量刺激分泌物堵管）。② <strong>分清临时 vs 永久气切口，bag 对位置！</strong>临时：盖住气切口、经口鼻通气（管移位时经气切口通气会致皮下气肿加重梗阻）；永久（喉切除后）：经 stoma 用气切面罩 / 3 号（儿科）LMA 通气，<span class="em">切勿堵住 stoma——那是唯一气道！</span></li>
+        <li><strong>脱管</strong>：查置管日期。窦道成熟（外科气切 3–5 天、经皮 7–10 天）→ 用 tracheal dilator 协助重插（验证：湿汽、痰、吸痰管无阻、软镜直视）；未成熟 → call ENT 重插（假道可致命！），期间临时者经口鼻、永久者经 stoma 通气。</li>
+        <li><strong>堵管</strong>：不要经它 bag（可致远端移位）；双腔者拔内管，不缓解换无孔管；吸痰管试通畅（只能进几 cm = 堵）；prop up 鼓励咳；持续 / LOC → 放 cuff，经口鼻（临时）或 stoma（永久）通气，必要时拔管。</li>
+        <li><strong>出血</strong>：暂时超充 cuff 防误吸；stoma 出血直接压迫；肺内出血（吸痰见血）→ 提高 FiO2、轻柔吸痰、急会诊 CTS。</li>
+      </ul>
+    </div>
+    <div class="blk b-blue"><h4>特殊情况 3 · 呼吸机病人 DESAT（先给 100% O2 boost 再找原因）</h4>
+      <ul>
+        <li><strong>① 管路问题</strong>（堵/折 = 高压报警；漏 = 低压报警）：查 ETT/TT 位置（5 点听诊、对称胸廓起伏、CXR；位置不对 call Anes/ENT，勿自行移动）；堵管（痰、咬管）→ 吸痰、防咬装置；持续堵 → 放 cuff 改经口鼻/stoma 通气，无法通气则拔管；请护士测 cuff 压（低 = 漏/移位）；从氧源到病人逐段查连接；CO2 capnography 口盖松了会漏气。</li>
+        <li><strong>② 病人问题</strong>：按 desat 算法；确保 AE 与胸廓起伏对称（排 PTX、管移位）；pressure support 模式 apnea → 转控制模式/SIMV；T1RF ↑FiO2、↑PEEP（过高损害体/脑静脉回流）；T2RF ↑MV（RR×TV；RR 过高致 air trapping——看 flow-time 曲线呼气段回到基线；TV 过高 barotrauma——plateau pressure &lt; 30）；PTX → 胸管 + 降通气压力；高压报警（顺应性低/阻力高）→ ↓TV ↑RR；人机对抗 → 加深镇静。</li>
+        <li><strong>③ 呼吸机问题</strong>：断开呼吸机改 BVM 手控——SpO2 回升即机器问题，换机或改设置。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="fever" data-kw="fever 发热 发烧 sepsis septic workup 38 neutropenic fever 中性粒细胞减少 blood culture antibiotics Augmentin Tazocin Meronem G-CSF line sepsis CVC">
+  <div class="card-head"><h3>发热</h3><span class="en">Fever</span><span class="badge">Temp &gt; 38°C</span><span class="pg">p.27–28</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk b-amber"><h4>有多急？</h4>
+      <ul><li>单纯发热通常不急，除非：① vitals 不稳（tachy、shock、desat）② <span class="em">neutropenic</span>。多数病房要求 &gt;38°C 做全套 septic workup；教学医院尤其要求<strong>先抽 blood c/st 再上抗生素</strong>。</li></ul>
+    </div>
+    <div class="blk"><h4>评估</h4>
+      <ul>
+        <li>床旁：vitals；定位症状（URTI、LRTI、UTI、GI、HBP、OG、CNS、皮肤、关节）；<strong>别漏：导管入口 / drain output、皮疹、meningism、calves（DVT）</strong>。</li>
+        <li>病历：背景病史；是否已做过 septic workup；<strong>查既往 c/st（含近期住院）指导选抗生素</strong>；近期与现用抗生素。</li>
+      </ul>
+    </div>
+    <div class="blk b-blue"><h4>初始处理 · SEPTIC WORKUP</h4>
+      <ul>
+        <li>血：CBC d/c、L/RFT、CRP ± TFT ± VBG、lactate；<strong>&gt;38°C 抽 blood c/st</strong>（3 天内已抽或结果未回则不必重复）；有 central line → <strong>paired c/st</strong>（1 套外周 + 每个 CVC 腔各 1 套）。</li>
+        <li>CXR；sputum c/st ± AFB；URTI 症状 ± NPS 呼吸道病毒；尿 m'stix + c/st；± 伤口/脓液/引流液 c/st；按定位症状加影像（CT brain / A+P、USG）；± 诊断性穿刺 / LP / 活检。</li>
+        <li>Panadol prn（ALT 高避免）、冰袋 prn；按临床怀疑启动/升级抗生素（查旧 c/st、过敏、CrCl 肾剂量）：经验性 <span class="dg">IV Augmentin → Tazocin → Meronem</span>（penicillin 过敏：levofloxacin）；已知源头即 source control（拔 FB、引流、清创）。</li>
+        <li>停免疫抑制剂——但<strong>长期用 steroid 者要给 stress dose（平时剂量加倍）</strong>。</li>
+      </ul>
+    </div>
+    <div class="note">经验性抗生素按临床怀疑选（不总是 Augmentin）：CAP/STI + doxycycline / azithromycin；PID / 肝脓肿 / 产气菌 + Flagyl；CNS：IV Rocephin 2g Q12H（meningitic dose）+ vancomycin + acyclovir ± ampicillin ± Flagyl；MSK：cefazolin / ampicillin+cloxacillin；SBP：cefotaxime / Rocephin / ciprofloxacin；CAPD peritonitis：IP cefazolin + ceftazidime（septic 则 IV cefazolin + cefepime / gentamicin）。参考 IMPACT HK 指引，<strong>按既往 c/st 选药最好</strong>。</div>
+    <div class="blk b-red"><h4>常见陷阱 · NEUTROPENIC FEVER</h4>
+      <ul>
+        <li>定义：<span class="dg">ANC &lt; 1.0 ×10⁹/L + 38.3°C 一次或 &gt;38°C 持续 1hr</span>。高危：化疗中 / 血液肿瘤；常带 CVC——警惕 line sepsis；免疫抑制下表现可以很隐匿。</li>
+        <li>处理：反向隔离（side room）、neutropenic diet、不稳者密切监测 vitals；全套 septic workup + <strong>紧急 blood c/st（CVC 者 paired）</strong>；抽血后 <span class="em">1 小时内</span>上抗 pseudomonal 抗生素：<span class="dg">IV Tazocin + stat</span>；考虑机会性感染（TB、VZV/CMV、真菌）；尽快 source control；± G-CSF（off-label；髓系肿瘤忌；留给 MO）：Nivestim 30 MU Q24H SC。</li>
+        <li>血液科病人可能已有预定「fever plan」——抽 c/st 后照计划用抗生素即可。</li>
+      </ul>
+    </div>
+    <div class="tip"><strong>Paired blood c/st 技巧</strong>：各套<strong>血量相等</strong>（接种量影响 time-to-positive，用于判断 line infection 及是否拔管）；标明来自哪个腔（抗生素将注入该腔）。CVC 抽血技术见「中心静脉导管」专题。</div>
+  </div>
+</article>
+
+<article class="card" id="hypothermia" data-kw="hypothermia 低体温 36 sepsis hypothyroid myxedema Blair Hugger">
+  <div class="card-head"><h3>低体温</h3><span class="en">Hypothermia</span><span class="badge">Temp &lt; 36°C</span><span class="pg">p.29</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>病因</h4><ul><li>Sepsis、hypothyroidism、创伤、anorexia nervosa。</li></ul></div>
+    <div class="blk b-blue"><h4>处理</h4>
+      <ul><li>与发热相同的 septic workup + 抗生素。</li>
+      <li>Blair Hugger 加温毯；<span class="em">myxedema coma 忌主动加温</span> → 改毛毯被动保温。</li></ul>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="gcs" data-kw="decreased GCS coma 昏迷 意识下降 Glasgow CT brain stroke meningitis status epilepticus ICP mannitol thiamine D50 hypoglycaemia 脑疝">
+  <div class="card-head"><h3>意识下降</h3><span class="en">Decreased GCS</span><span class="badge crit">GCS &lt; 8 → 气道保护</span><span class="pg">p.30–32</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="tblwrap"><table class="dose">
+      <tr><th>Glasgow Coma Scale</th><th>反应</th><th>分</th></tr>
+      <tr><td rowspan="4"><b>E 睁眼</b></td><td>自发睁眼</td><td>4</td></tr>
+      <tr><td>呼唤 / 言语指令睁眼</td><td>3</td></tr>
+      <tr><td>疼痛刺激睁眼（勿施于面部）</td><td>2</td></tr>
+      <tr><td>无睁眼</td><td>1</td></tr>
+      <tr><td rowspan="5"><b>V 言语</b></td><td>定向力正常</td><td>5</td></tr>
+      <tr><td>混乱但对答切题</td><td>4</td></tr>
+      <tr><td>用词不当但可辨</td><td>3</td></tr>
+      <tr><td>只能发音不成词</td><td>2</td></tr>
+      <tr><td>无言语反应</td><td>1</td></tr>
+      <tr><td rowspan="6"><b>M 运动</b></td><td>遵嘱活动</td><td>6</td></tr>
+      <tr><td>疼痛定位</td><td>5</td></tr>
+      <tr><td>疼痛回缩</td><td>4</td></tr>
+      <tr><td>异常屈曲（decorticate）</td><td>3</td></tr>
+      <tr><td>过伸（decerebrate）</td><td>2</td></tr>
+      <tr><td>无运动反应</td><td>1</td></tr>
+    </table></div>
+    <p class="mu">轻度脑损伤 13–15 · 中度 9–12 · 重度 3–8。</p>
+    <div class="blk"><h4>病因</h4>
+      <ul>
+        <li>低血压 / 灌注差（HF、arrhythmia、SVCO）；hypoxia / hypercapnia；<strong>hypoglycaemia</strong> / 高血糖危象；sepsis / hypothermia；anaemia。</li>
+        <li>代谢：Na / Ca / Mg 高或低、acidosis、uraemia、↑NH3、thiamine 缺乏、myxoedema coma、Addisonian crisis、药物中毒/戒断。</li>
+        <li>神经：HI、CVA（缺血/出血）、seizure（抽搐性/<strong>非抽搐性</strong>）、CNS infection。</li>
+      </ul>
+    </div>
+    <div class="blk b-amber"><h4>判断紧急度</h4>
+      <ul><li>baseline GCS 与下降幅度；GCS &lt; 8：气道保护了吗（已插管）？未插管是否 DNACPR？其他 vitals 异常（fever、desat）、瞳孔不等大、肢体无力？背景是否 stroke 病例？<strong>Verbal order：vitals、neuro obs Q1H、H'stix stat</strong>。</li></ul>
+    </div>
+    <div class="flowwrap">
+      <p class="flowcap">意识下降处理流程（重绘）</p>
+      <div class="flow">
+        <div class="fnode n-start">先摸脉搏看呼吸——别把 arrest 当昏迷！</div>
+        <div class="farr"></div>
+        <div class="fnode n-danger"><b>ABC + DEFG（Don't Ever Forget Glucose）</b><br>GCS &lt; 8 → call MO 插管保护气道（DNACPR not for intubation 除外）<br>H'stix stat → 低血糖即 <span class="dg">IV D50 40ml stat</span>；酗酒/营养不良 + IV thiamine 100mg</div>
+        <div class="farr"></div>
+        <div class="fnode n-act">NPOEM + 停 DM 药 · neuro obs Q1H（×4 后稳定改 Q4H）· 亲自评 GCS（与护士评分出入比你想象的多！）<br>全套 vitals + H'stix；局灶体征：瞳孔、EOM/gaze、nystagmus、面部不对称、四肢肌力、twitching、plantar reflex</div>
+        <div class="farr"></div>
+        <div class="fnode n-info"><b>Urgent CT brain</b> + CBC d/c、clotting、L/RFT、Ca/PO4、Mg、NH3、VBG、lactate、TnI/CK、TFT、spot cortisol<br>疑 CO2 潴留改 ABG；疑 CNS 感染 + blood c/st；疑中毒/戒断 + 血尿 toxicology；ECG LLII、CXR；± LP、EEG</div>
+        <div class="farr lbl"><span class="t">按病因分流</span></div>
+        <div class="fbranch">
+          <div class="fcol"><span class="flab no">疑 CVA</span><div class="farr"></div><div class="fnode n-danger">Activate stroke call + 急 CTB 排 ICH<br>post-tPA 者警惕出血转化</div></div>
+          <div class="fcol"><span class="flab vio">Status epilepticus</span><div class="farr"></div><div class="fnode n-act">先保气道再 BZD：IV lorazepam 4mg（10–15min 后可重复）或 diazepam 5–10mg（须加长效药）；无 IV → IM/口腔/鼻 midazolam 10mg<br>+ 长效抗癫痫药；抽搐停后 30–60min GCS 不回基线 → 疑 NCSE，急 EEG</div></div>
+          <div class="fcol"><span class="flab mid">Meningism + 发热</span><div class="farr"></div><div class="fnode n-act">急 blood c/st → dexamethasone + 抗生素 → 急 CTB → LP<br>Rocephin 2g Q12H + vancomycin + acyclovir 10mg/kg Q8H ± ampicillin 2g Q4H（免疫抑制/&gt;55 岁/酗酒）± Flagyl</div></div>
+          <div class="fcol"><span class="flab blu">↑ICP 征象</span><div class="farr"></div><div class="fnode n-info">床头抬高 30°、松颈部饰物、急会诊 NS<br>仅外科性 CN3 麻痹 / CTB 见脑疝（或 ↑ICP 但不手术）才：IV mannitol（Foley to BSB；低血容量改 ICU 用 3% NaCl）± 过度通气 PaCO2 4–4.5kPa</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="warn">怀疑 stroke 或神经外科急症时，<strong>一边等 CTB 一边就要 activate stroke call / 急会诊 NS</strong>（不要等 CTB 出结果）：urgent CTB 也可能排半天队，启动 stroke protocol 能加速；提前通知才能提前备 tPA / IR thrombectomy / OT——<strong>time is brain！</strong></div>
+    <div class="tip"><strong>会诊 NS 必报：GCS（+变化）+ 瞳孔大小。</strong>看 CTB 常用模板「no ICH/SOL/MLS」；要双侧对比并结合临床：↑ICP（中线移位、脑室/脑沟受压、hydrocephalus、uncal/tonsillar herniation）；ICH、EDH、SDH（留意 falx）、SAH（留意 suprasellar/ambient cisterns）；疑 HI 看血肿、鼻窦气液平、骨窗骨折；缺血性 stroke 看 hyperdense MCA / basilar dot sign、灰白质分界消失、梗死灶。</div>
+  </div>
+</article>
+
+<article class="card" id="hstix" data-kw="hstix glucose 血糖 hypoglycaemia hyperglycaemia DKA HHS D50 Actrapid sliding scale insulin SGLT2 metformin 低血糖 高血糖">
+  <div class="card-head"><h3>血糖异常</h3><span class="en">H'stix Abnormalities</span><span class="badge crit">&lt; 4 或 &gt; 12 护士会通知</span><span class="pg">p.33–34</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk b-amber"><h4>紧急度</h4>
+      <ul><li><strong>Hypoglycaemia：立即给糖（口服或 IV）——先远程开医嘱，之后再去评估！</strong></li>
+      <li>Hyperglycaemia：很常见，除非意识不清或 DKA/HHS 症状，否则不太急。</li></ul>
+    </div>
+    <div class="blk b-blue"><h4>高血糖</h4>
+      <ul>
+        <li>先问：NPO 吗？餐前还是餐后？平时 DM 药 resumed 没有？有无 DKA/HHS 症状（腹痛、N/V、Kussmaul 呼吸、脱水、confusion、↓GCS）？</li>
+        <li>H'stix TDS + nocte（&gt;20 或有症状改 Q4H）；<span class="dg">SC Actrapid stat</span> ± sliding scale（各科室模板不同，如 16–19.9→4U、20–23.9→6U、24–27.9→8U、≥28→10U）。</li>
+        <li><strong>以下情况放宽（防低血糖）</strong>：① 睡前 ② NPO ③ 肾衰（insulin 排泄减少）④ 已用混合 insulin（含短效）。</li>
+        <li>可进食：DM diet、恢复平时 DM 药（<strong>查 Cr 注意肾剂量！</strong>）；应激期<strong>不恢复 SGLT2 inhibitor</strong>（一般出院时才恢复）。</li>
+        <li>持续高：抽血 FG、HbA1c；转 GOPC ± 会诊 MED；无禁忌可起 metformin 500mg daily（max 2000mg；eGFR 30–44 max 1000mg；<span class="em">eGFR &lt; 30 / 肝衰 / 代谢性酸中毒 / 组织缺氧〔HF、呼衰、PE、sepsis〕/ 酗酒禁用</span>）。可参考 HK primary care DM reference framework。</li>
+      </ul>
+    </div>
+    <div class="tblwrap"><table class="dose">
+      <tr><th>高血糖危象</th><th>DKA</th><th>HHS / HONK</th></tr>
+      <tr><td>表现</td><td>腹痛、呕吐、脱水、Kussmaul 呼吸、烂苹果味</td><td>Confusion、↓GCS、脱水</td></tr>
+      <tr><td>诊断</td><td><b>D</b>：H'stix/RG &gt; 14<br><b>K</b>：ketonemia &gt; 3 / ketonuria &gt; 2+<br><b>A</b>：pH &lt; 7.3，HCO3 &lt; 15</td><td><b>H</b>：H'stix/RG &gt; 30–33<br><b>H</b>：serum osmo &gt; 320<br><b>S</b>：非酮症——pH &gt; 7.3，HCO3 &gt; 15，无/轻酮体</td></tr>
+      <tr><td>共同处理</td><td colspan="2">H'stix Q1H（aim 6–11）；血 RG、VBG、anion gap、BHBA、RFT Q4–6H；尿 m'stix + ketone；补液 IVF Q1H ×2 → maintenance Q6H + chart I/O（用 NS；hyperNa 或 H'stix &lt; 14 转 ½:½ 或 D5；按需加 KCl 保 K 正常）；insulin pump：Actrapid 50U in 50ml NS/gelofusine，0.1 U/kg/hr 起，按院内模板滴定；急会诊 endocrine ± ICU；+ 腹痛/意识改变的鉴别诊断检查</td></tr>
+    </table></div>
+    <div class="warn"><strong>Euglycemic DKA</strong>：H'stix 可以不高！服 SGLT2 inhibitor 的病人出现 acidosis / 尿酮阳性，就要按 DKA 查（RG、VBG、BHBA、尿酮）。</div>
+    <div class="flowwrap">
+      <p class="flowcap">低血糖处理流程（重绘）</p>
+      <div class="flow">
+        <div class="fnode n-start">H'stix &lt; 4：立即给糖（先开嘱后评估）</div>
+        <div class="farr"></div>
+        <div class="fbranch">
+          <div class="fcol"><span class="flab yes">能吃 + 3–4 边缘低</span><div class="farr"></div><div class="fnode n-act">苹果汁 / 砂糖</div></div>
+          <div class="fcol"><span class="flab no">NPO 或严重低血糖</span><div class="farr"></div><div class="fnode n-danger"><b>IV D50 40ml bolus</b><br>酗酒 / 摄入差 + IV thiamine 100mg</div></div>
+        </div>
+        <div class="farr lbl"><span class="t">严重（H'stix &lt; 2 或 ↓GCS）</span></div>
+        <div class="fnode n-act">W/H 全部 DM 药（含 insulin）· maintenance IV D10 Q6–8H（尤其原用长效药者）<br>15min 复测 H'stix + Q1H ×4 后稳定改 Q4H</div>
+        <div class="farr"></div>
+        <div class="fnode n-end">下调 DM 药（查 Cr 肾剂量）；反复低血糖 → 会诊 endocrine（调药；非 DM 者查肝衰、hyperinsulinism、glucagon/cortisol/epinephrine 缺乏）</div>
+      </div>
+    </div>
+  </div>
+</article>
+
+</div>
+<!-- ================= 02 WARD ================= -->
+<div class="sect g-ward" id="s-ward"><span class="no">02</span><h2>病房主诉 · Ward Complaints</h2><small>原书 p.35–83</small><span class="rule"></span></div>
+<div class="g-ward">
+
+<article class="card" id="transfusion" data-kw="transfusion reaction 输血反应 TRALI TACO haemolytic anaphylaxis febrile non-haemolytic AIRS chlorpheniramine Piriton blood bank">
+  <div class="card-head"><h3>输血反应</h3><span class="en">Transfusion Reaction</span><span class="badge crit">输血中任何不适都要怀疑！</span><span class="pg">p.35</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="flowwrap">
+      <p class="flowcap">疑似急性输血反应处理流程（原书 p.35 图重绘）</p>
+      <div class="flow">
+        <div class="fnode n-start">症状：发热、寒战、tachycardia、低/高血压、rigors、flushing、荨麻疹、腰背/胸腹痛、SOB、恶心、全身不适、呼吸窘迫</div>
+        <div class="farr"></div>
+        <div class="fnode n-danger"><b>立即停输血</b> · 测体温、脉搏、BP、RR、O2 sat · 核对受血者身份与血袋/配血标签</div>
+        <div class="farr lbl"><span class="t">按表现分流（轻症）</span></div>
+        <div class="fbranch">
+          <div class="fcol"><span class="flab blu">仅荨麻疹 Mild allergic</span><div class="farr"></div>
+            <div class="fnode n-act">Chlorpheniramine（Piriton）10mg 慢推 IV<br>缓解后可以更慢速度恢复输注 + 密切观察</div><div class="farr"></div>
+            <div class="fnode n-info">观察是否进展为重度反应</div>
+          </div>
+          <div class="fcol"><span class="flab mid">仅轻度发热 Febrile non-haemolytic</span><div class="farr"></div>
+            <div class="fnode n-act">Paracetamol<br>体温升幅 &lt;1.5°C、obs 稳定、病人状态好 → 可慢速恢复输注</div><div class="farr"></div>
+            <div class="fnode n-info">观察是否进展为重度反应</div>
+          </div>
+        </div>
+        <div class="farr lbl"><span class="t">症状加重 / 更严重表现 → 不再恢复输注</span></div>
+        <div class="fbranch">
+          <div class="fcol"><span class="flab no">发热≥1.5°C · 寒战rigors · 少尿/血尿 · 胸背痛 · 出血</span><div class="farr"></div>
+            <div class="fnode n-danger"><b>ABO 不合 / Sepsis（细菌污染）</b><br>停输血；补液维持尿量；立即通知血库；核对受血者、血袋标签与配血表；CBC、CRP、biochem、凝血 + DIC 筛查；疑污染 → 血袋/受血者 gram stain + 培养；会诊 microbiologist，用广谱抗 G-（Tazocin / levofloxacin）；迟发溶血查 DAT（~2周）</div>
+          </div>
+          <div class="fcol"><span class="flab no">低血压 · 呼吸困难 · tachycardia</span><div class="farr"></div>
+            <div class="fnode n-act">监测血气 · CXR · 测 CVP / 肺毛细血管压</div>
+            <div class="farr"></div>
+            <div class="fbranch">
+              <div class="fcol"><span class="flab">CVP 正常/低</span><div class="farr"></div><div class="fnode n-danger"><b>TRALI</b>：急性 LVF 表现 + 发热寒战；停输血、100% O2、按 ARDS 处理（通气 + 缺氧支持）</div></div>
+              <div class="fcol"><span class="flab">CVP 高 / 肺水肿</span><div class="farr"></div><div class="fnode n-info"><b>TACO / Fluid overload</b>：停输血、给氧 + diuretics、按呼衰通气支持</div></div>
+            </div>
+          </div>
+          <div class="fcol"><span class="flab no">支气管痉挛 · 血管性水肿</span><div class="farr"></div>
+            <div class="fnode n-danger"><b>Severe allergic / Anaphylaxis</b>（±腹痛、低血压）：停输血；<span class="dg">SC/IM adrenaline 1:1000</span>；IV chlorpheniramine、IV hydrocortisone；给氧；Salbutamol 雾化；寻求 ICU 支援</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="blk b-red"><h4>重大输血反应的 HOUSEMAN 清单</h4>
+      <ul>
+        <li>报告 AIRS（与 MO 确认；若笃定是 febrile non-haemolytic 则非必须）。</li>
+        <li>停输血 + <strong>把输血器与病人断开</strong>；检查血袋血型与污染迹象；血袋 + 输血器送回血库 / 微生物室检验。</li>
+        <li>重复 T&S、c/st（发热者）、CBC d/c、L/RFT、clotting、fibrinogen、D-dimer、haptoglobin、LDH、retic、DAT；尿 haemoglobin。</li>
+        <li>SOB / 胸部不适：+ CXR、ECG ± ABG；对因治疗（见上图）。</li>
+      </ul>
+    </div>
+    <div class="tip">每袋血输注时护士必须在 progress notes 记录三个时点 vitals：<strong>输血前、开始后 15 分钟、输完时</strong>——查阅即可还原经过。</div>
+  </div>
+</article>
+
+<article class="card" id="fall" data-kw="fall 跌倒 摔倒 HI head injury C spine fracture trauma series CT brain Philadelphia collar 骨折">
+  <div class="card-head"><h3>跌倒</h3><span class="en">Fall</span><span class="badge">先排 HI 与颈椎伤</span><span class="pg">p.36</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>原因（原书三环图摘要）</h4>
+      <ul>
+        <li><strong>内在因素</strong>：步态/平衡障碍、周围神经病、前庭功能障碍、肌无力、视力差、内科疾病、高龄、ADL 受损、体位性低血压、dementia、药物。</li>
+        <li><strong>外在因素</strong>：环境危险、鞋不合适、约束具。</li>
+        <li><strong>诱发事件</strong>：绊倒/滑倒、drop attack、syncope、头晕、急性内科病。</li>
+      </ul>
+    </div>
+    <div class="blk"><h4>并发症</h4>
+      <ul><li>HI：ICH、血肿（EDH/SDH/SAH）、脑震荡（coup & countercoup）、颅骨骨折；颈部：C-spine 骨折、小关节脱位、central cord syndrome；其他 MSK 骨折/脱位/扭伤；（较少）胸腹盆腔脏器伤。</li></ul>
+    </div>
+    <div class="blk b-blue"><h4>评估</h4>
+      <ul>
+        <li>Vitals、GCS；目击者？当时在做什么？绊/滑？无力？视觉障碍？头晕/LOC？跌落高度与着地部位；现症状（尤其神经症状、颈/背痛）。</li>
+        <li>全神经查体：CN（瞳孔、EOM、CN7、构音）、四肢肌力/感觉，颈背伤者做 PR；头皮伤口/血肿/压痛（提示 HI）；按主诉查相应部位。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>处理</h4>
+      <ul>
+        <li>Fall precautions；neuro obs Q1H ×4 → 稳定 Q4H；血 CBC、clotting。</li>
+        <li>Trauma series XR：<span class="dg">lateral C-spine + CXR + AP pelvis</span>（+ 症状部位）。</li>
+        <li><strong>CT brain 指征</strong>：HI / 头皮伤 / 无目击 / 病史不可靠 / 神经症状。</li>
+        <li>颈伤/脊髓症状：Philadelphia 颈托、log roll、急会诊 ORT（不稳 C-spine 骨折后续可能 Halo / SOMI）。</li>
+        <li>反复跌倒：会诊 GERI。部分科室有 fall protocol 可循。</li>
+      </ul>
+    </div>
+    <div class="tip">病历措辞：写 <strong>「found sitting/lying on floor」</strong> 而不是「fall」，免得给护士带来麻烦！</div>
+  </div>
+</article>
+
+<article class="card" id="loc" data-kw="LOC syncope 晕厥 loss of consciousness vasovagal postural hypotension cardiac syncope seizure Holter tilt-table">
+  <div class="card-head"><h3>晕厥（短暂意识丧失）</h3><span class="en">LOC / Syncope</span><span class="badge">持续昏迷 → 见 Decreased GCS</span><span class="pg">p.37</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>病因</h4>
+      <ul>
+        <li>低血压；hypoxia / 过度换气致 hypocapnia；代谢（hypoglycaemia、中毒）；anaemia。</li>
+        <li><strong>Reflex syncope（最常见）</strong>：vasovagal / situational、颈动脉窦高敏。</li>
+        <li><strong>Postural hypotension（第二常见）</strong>：diuretics / vasodilators、低血容量（出血）、自主神经病。</li>
+        <li>Cardiac：arrhythmia、ACS、结构性（AS、HOCM、tamponade）；血管：PE、pulmonary HTN、SVCO、aortic dissection；神经：SAH、vertebrobasilar TIA、seizure、subclavian steal。</li>
+      </ul>
+    </div>
+    <div class="blk b-blue"><h4>评估</h4>
+      <ul>
+        <li>Vitals、GCS（<strong>fever + LOC → 按 CNS infection 处理：blood c/st + LP</strong>）；并发症：fall / HI。</li>
+        <li>病史：诱因？站/坐/运动中？目击者？跌倒/HI？前驱症状（自主神经症状、头晕、头痛、视觉障碍、口齿不清/无力、胸痛、SOB、心悸）；目击者描述的癫痫特征（肢体抽动、眼球上翻、咬舌、二便失禁、事后嗜睡）；现症状。</li>
+        <li>全神经查体 ± 心血管查体（JVP、carotid bruit、心音）。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>处理</h4>
+      <ul>
+        <li>Neuro obs、cardiac monitoring、H'stix 监测；平卧。</li>
+        <li><span class="dg">Postural BP（平卧 + 直立 0/1/3 分钟）×2</span>；ECG LLII（tachy、brady/pause、AV block、pre-excitation、ST/T、QT）。</li>
+        <li>Urgent CT brain；血 CBC d/c、L/RFT、Ca/PO4、Mg；补液；停 diuretics / vasodilators。</li>
+        <li>Stroke/TIA 征象（口齿不清、无力、小脑体征）→ activate stroke call；治已知病因。</li>
+        <li>会诊 MED（可能需 24hr Holter、echo、tilt-table test、颈动脉窦按摩）。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="seizure" data-kw="seizure epilepsy 癫痫 抽搐 status epilepticus lorazepam Ativan diazepam Valium midazolam Dilantin phenytoin Keppra Epilim Vimpat NCSE EEG Todd">
+  <div class="card-head"><h3>癫痫发作</h3><span class="en">Seizure</span><span class="badge crit">可为非抽搐性（仅意识障碍）</span><span class="pg">p.38</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>表现与病因</h4>
+      <ul>
+        <li>局灶/全身抽动（面部/眼周抽动、节律性眼震样眼动）、眼球上翻、咬舌、二便失禁；意识障碍、post-ictal 嗜睡/混乱/头痛、Todd's paresis。</li>
+        <li>病因：epilepsy；CNS 病变（HI、stroke、感染、肿瘤）；代谢（hypoglycaemia、电解质紊乱）；药物中毒/戒断。并发症：fall/HI、rhabdomyolysis。</li>
+      </ul>
+    </div>
+    <div class="blk b-blue"><h4>评估</h4>
+      <ul><li>Vitals（<strong>fever + seizure → 按 CNS infection：c/st + LP</strong>）；GCS、H'stix stat；诱因、目击、LOC/fall/HI、现症状、用药史；全神经查体（CN、四肢肌力、小脑、meningism）。</li></ul>
+    </div>
+    <div class="flowwrap">
+      <p class="flowcap">癫痫发作 / 癫痫持续状态处理（重绘）</p>
+      <div class="flow">
+        <div class="fnode n-danger"><b>GCS &lt; 8 → 先 call MO 插管保护气道，再给 BZD！</b>（DNACPR not for intubation 除外）</div>
+        <div class="farr"></div>
+        <div class="fnode n-act">开 BZD「as directed prn if seizure &gt; 30 sec」（正在抽 → + stat）<br><b>IV lorazepam（Ativan）4mg bolus</b>，10–15min 未止可重复一次<br>或 IV diazepam（Valium）5–10mg（作用 &lt;20min、2hr 内 50% 复发 → 必须加长效药）<br>无 IV：IM/颊粘膜/鼻内 midazolam 10mg，或直肠 diazepam gel 0.2mg/kg（max 20mg）</div>
+        <div class="farr"></div>
+        <div class="fnode n-act"><b>未用长效抗癫痫药者加一种（即使已停止抽搐）</b>，常用 Dilantin（见下表）</div>
+        <div class="farr"></div>
+        <div class="fnode n-info">Neuro obs Q1H、H'stix 监测 · urgent CT brain<br>CBC d/c、L/RFT、Ca/PO4、Mg、RG、NH3、clotting、serum toxicology ± ABG（发热 + c/st）· urine toxicology · ± LP、EEG · 会诊 neuro</div>
+        <div class="farr lbl"><span class="t">抽搐停止后 30–60min GCS 仍不回基线</span></div>
+        <div class="fnode n-danger"><b>怀疑 NCSE（非抽搐性癫痫持续状态）→ 急 EEG</b></div>
+      </div>
+    </div>
+    <div class="tblwrap"><table class="dose">
+      <tr><th>长效抗癫痫药</th><th>负荷（60kg 参考）</th><th>维持</th><th>注意</th></tr>
+      <tr><td><b>Phenytoin（Dilantin）</b></td><td>15mg/kg IV（900mg），max rate 50mg/min</td><td>5–7mg/kg/d 分 Q8H（~100mg Q8H）</td><td>purple glove syndrome 风险；大剂量用输液泵；unscheduled 给药注意</td></tr>
+      <tr><td><b>Valproate（Epilim）</b></td><td>20mg/kg IV（1200mg）over 10min</td><td>30–60mg/kg/d 分 Q8H（~600mg Q8H）over 5min</td><td>查 NH3；肝损、thrombocytopenia、Ornithine 相关注意；查血氨</td></tr>
+      <tr><td><b>Levetiracetam（Keppra）</b></td><td>20mg/kg IV（1000–1200mg）over 15min；max 500mg Q12H 起</td><td>2–3g/d 分 Q12H（500–1500mg Q12H）</td><td>肾功能不全需调整</td></tr>
+      <tr><td><b>Lacosamide（Vimpat）</b></td><td>200–400mg IV over 30min</td><td>100–300mg IV Q12H over 30min</td><td>心律失常者监护下用；PR 延长者慎用；最大 300mg/d（部分方案）</td></tr>
+    </table></div>
+  </div>
+</article>
+
+<article class="card" id="delirium" data-kw="delirium confusion 谵妄 混乱 agitation Haldol restraint 约束 thiamine dementia 4AT">
+  <div class="card-head"><h3>混乱 / 谵妄</h3><span class="en">Confusion / Delirium</span><span class="badge">护士可能只要 restraint prn——先问原因！</span><span class="pg">p.39</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>病因</h4>
+      <ul>
+        <li>脱水/低血压/灌注差/高血压脑病；hypoxia / hypercapnia；低血糖/高血糖危象；<strong>AROU / 便秘 / 疼痛</strong>；重大应激（sepsis、ACS/PE/dissection、急腹症、出血）。</li>
+        <li>代谢：Na/Ca/Mg 异常、acidosis、uraemia、↑NH3、thiamine/folate/B12 缺乏、myxoedema coma、Addisonian crisis、药物中毒/戒断。</li>
+        <li>神经：HI、CVA、seizure（含非抽搐性）、CNS infection；精神：dementia、psychosis。</li>
+      </ul>
+    </div>
+    <div class="blk b-blue"><h4>评估</h4>
+      <ul><li>Vitals（fever + confusion → 按 CNS infection）；GCS、H'stix stat；I/O chart；全神经查体；一般查体（septic looking、呼吸窘迫、腹部、calves）；药物/酒精史。</li></ul>
+    </div>
+    <div class="blk b-red"><h4>处理（按临床怀疑选项）</h4>
+      <ul>
+        <li>环境定向：助听/助视器、side room / 靠窗、时钟、熟人探视；chart I/O 保持水分；PO/IV thiamine。</li>
+        <li>躁动/精神症状：<span class="dg">PO/IV Haldol 0.5mg as directed prn（max 5mg/day）</span>；停致病药（BZD〔酒精戒断除外〕、anticholinergics、opioids）。</li>
+        <li><strong>无明显原因必开 CT brain</strong>；血 CBC d/c、clotting、L/RFT、Ca/PO4、Mg、NH3、VBG、lactate、TnI/CK、TFT、B12、folate、spot cortisol（疑 CO2 潴留改 ABG；疑 sepsis/CNS 感染 + c/st；疑中毒 + toxicology）。</li>
+        <li>MSU/CSU m'stix + c/st（± toxicology）；sputum c/st；PVRU ×1；CXR、KUB；ECG；± LP、EEG；会诊 OT 认知评估；会诊 MED/GERI/PSY。</li>
+      </ul>
+    </div>
+    <div class="warn"><strong>身体约束会加重谵妄</strong>，不防跌倒，还增加压疮、DVT、误吸风险！只作为人力不足时应对破坏性行为（拔管拔喉）的最后手段。</div>
+    <div class="note"><strong>Conscious sedation</strong>：备好气道设备、O2、BVM、吸痰、IVF；监测 BP 与 SpO2，<span class="em">shock / desat 即中止</span>；IV Dormicum 0.5–1mg Q2min（max 5mg；起效 1–3min，持续 30min）。</div>
+  </div>
+</article>
+
+<article class="card" id="dizziness" data-kw="dizziness vertigo 头晕 眩晕 BPPV Meniere vestibular Stemetil Merislon nystagmus postural BP">
+  <div class="card-head"><h3>头晕</h3><span class="en">Dizziness</span><span class="badge">先分 light-headedness vs vertigo</span><span class="pg">p.40</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>两大类病因</h4>
+      <ul>
+        <li><strong>Light-headedness / presyncope（頭重腳輕）</strong>：低血压、hypoxia/过度换气、hypoglycaemia、anaemia、reflex presyncope、postural hypotension、cardiac（arrhythmia、ACS、AS/HOCM/tamponade）、SVCO/subclavian steal、anxiety。</li>
+        <li><strong>Vertigo（天旋地轉）</strong>：周围性——BPPV、Meniere、vestibular neuritis/labyrinthitis、Ramsay Hunt、otitis media；中枢性——vertebrobasilar TIA/stroke、脑干病变、↑ICP、vertebral artery dissection、vestibular migraine。</li>
+      </ul>
+    </div>
+    <div class="tip">很多 light-headed 的病人都说自己「天旋地轉」——改问：<strong>「有無覺得世界向住同一個方向轉 / 行路偏埋一邊？」</strong></div>
+    <div class="blk b-blue"><h4>评估</h4>
+      <ul>
+        <li>Vitals、GCS；起病与持续、诱因（头动、体位——头动相关提示 vertigo）；伴随：N/V、头痛、视觉障碍、听力下降/耳鸣（提示周围性）、胸痛、SOB、心悸、自主神经症状。</li>
+        <li>全神经查体：nystagmus 提示 vertigo，<strong>垂直/旋转性眼震、脑干体征（CN 麻痹/小脑征）提示中枢性</strong>。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>处理</h4>
+      <ul>
+        <li>（按需）neuro obs、H'stix / cardiac monitoring；体位性 → postural BP ×2；心脏症状 → ECG LLII；中枢性体征 → urgent CT brain。</li>
+        <li>Vertigo：Stemetil（EPSE 副作用，Parkinson's 避免）或 Merislon prn；N/V：Maxolon prn。</li>
+        <li>用 aminoglycoside 期间出现 vertigo → 考虑耳毒性，换抗生素；持续者会诊 neuro/ENT。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="headache" data-kw="headache 头痛 thunderclap SAH migraine GCA meningitis LP nimodipine CT angiogram ICP">
+  <div class="card-head"><h3>头痛</h3><span class="en">Headache</span><span class="badge">红旗征 → 急 CTB ± LP</span><span class="pg">p.41</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>病因</h4>
+      <ul>
+        <li>原发：tension、migraine、cluster。</li>
+        <li>继发：CNS infection、SOL、ICH/SAH/SDH/EDH、cerebral venous sinus thrombosis、carotid/vertebral dissection、giant cell arteritis、glaucoma、trigeminal neuralgia、TMJ/牙源/颈源性。</li>
+      </ul>
+    </div>
+    <div class="blk b-blue"><h4>评估</h4>
+      <ul>
+        <li>Vitals（fever + headache → CNS infection：c/st + LP）；GCS；近期 fall/HI。</li>
+        <li>SOCRATES：<strong>Thunderclap（SAH/dissection）？直立/平卧加重（↑ICP/↓ICP）？</strong>伴随发热、颈/眼痛、视觉障碍、jaw claudication、神经症状。</li>
+        <li>全神经查体 + meningism；背景：肿瘤、免疫抑制、凝血病、抗栓药。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>处理</h4>
+      <ul>
+        <li>Panadol prn；有红旗征：neuro obs、urgent CT brain ± LP。</li>
+        <li>↑ICP：床头 30°、松颈饰、急会诊 NS（mannitol / 过度通气仅限外科性 CN3 麻痹或脑疝，同 GCS 章）；↓ICP：平卧 + 补液。</li>
+        <li>发热：急 c/st → dexamethasone + 抗生素 → 急 CTB + LP（方案同 GCS 章：Rocephin 2g Q12H + vancomycin + acyclovir ± ampicillin ± Flagyl；dex 对 pneumococcal/meningococcal/TB 有益，<strong>cryptococcal 反而有害</strong>）。</li>
+        <li>疑 SAH：急 CT angiogram、aim SBP &lt; 140、逆转抗凝、Transamin、<span class="dg">nimodipine 60mg PO Q4H</span>、急会诊 NS。</li>
+        <li>新发/增大血肿或 ICH：SBP &lt; 140、Plt &gt; 100、INR &lt; 1.5 ± 急会诊 NS；动脉夹层：activate stroke call（如卒中）+ 急会诊 NS + CT angiogram；GCA：全身 glucocorticoid + 急会诊 OVS；持续者会诊 neuro。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="weakness" data-kw="weakness limb power 无力 偏瘫 stroke cord compression GBS MG myopathy cauda equina MRI spine 截瘫">
+  <div class="card-head"><h3>肢体无力 / 肌力下降</h3><span class="en">Weakness / Limb Power Drop</span><span class="badge crit">新发无力 = stroke / cord compression until proven otherwise</span><span class="pg">p.42</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>按定位分病因</h4>
+      <ul>
+        <li><strong>脑</strong>：HI、CVA、SOL（血肿/脓肿/肿瘤）、encephalitis、脱髓鞘、seizure 后 Todd's paresis。</li>
+        <li><strong>脊髓</strong>：创伤、CVA、myelopathy（血肿/脓肿/肿瘤/spondylosis/OPLL）、transverse myelitis、B12 缺乏。</li>
+        <li><strong>前角</strong>：MND、SMA；<strong>神经根</strong>：cauda equina、radiculopathy（PID、肿瘤）。</li>
+        <li><strong>周围神经</strong>：GBS、CIDP、DM、酒精、自身免疫、副肿瘤、MM、lymphoma、HIV、Lyme、重金属/有机磷中毒、porphyria、CMT、卡压/创伤。</li>
+        <li><strong>NMJ</strong>：MG、LEMS、botulism、有机磷；<strong>肌肉</strong>：statin、Cushing、hypothyroid、自身免疫性肌炎、dystrophy、periodic paralysis。</li>
+      </ul>
+    </div>
+    <div class="blk b-blue"><h4>评估</h4>
+      <ul>
+        <li>Vitals、GCS；起病时间（stroke 要精确 <strong>last seen well</strong>！）、诱因（疲劳、运动、进餐）。</li>
+        <li>分布：myotomal（根）vs 神经分布（neuropathy）vs 单肢 vs hemi / para / tetraparesis；近端（NMJ/肌病）vs 远端（neuropathy）vs pyramidal（UMNL）。</li>
+        <li>伴随：头痛/口齿不清/面瘫（脑）、感觉缺失、括约肌障碍（脑/髓/根）、易疲劳（NMJ）、肌痛（肌病）。</li>
+        <li>全神经查体（反射亢进/clonus/张力高 → UMNL）；疑脊髓：脊柱压痛、sensory level、PR（tone、grip、perianal sensation）；查不出无力 → 想 MG（测疲劳性）、fibromyalgia、sarcopenia。延髓/呼吸肌受累 → 吞咽评估 / 通气支持。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>处理</h4>
+      <ul>
+        <li>新发/急剧加重：neuro obs Q1H ×4 → Q4H；呼吸疲劳：床旁 spirometry Q4H，<span class="em">FVC &lt; 15ml/kg 提早上机</span>；延髓症状（dysarthria/dysphagia）：NPOEM + 会诊言语治疗师。</li>
+        <li>定位于脑：urgent CT brain + activate stroke call / 急会诊 NS。</li>
+        <li>定位于脊髓：urgent MRI C/T/LS spine（按临床节段）+ 全 spine sagittal screening + 急会诊 NS。</li>
+        <li>原因不明会诊 neuro（可能需 MRI brain/spine、NCS、RNS、Tensilon test、EMG、CK、LDH、aldolase、AST/ALT、自身免疫标志、神经/肌肉活检）。<span class="mu">亚急性/慢性无力不急，可留给 MO round。</span></li>
+      </ul>
+    </div>
+    <div class="warn">同 GCS 章：怀疑 stroke / NS 急症时<strong>边等 CTB 边启动 stroke call / 会诊</strong>——time is brain！</div>
+  </div>
+</article>
+
+<article class="card" id="numbness" data-kw="numbness 麻木 paraesthesia glove stocking dermatome B12 Neurobion Lyrica gabapentin NCS">
+  <div class="card-head"><h3>麻木</h3><span class="en">Numbness</span><span class="badge">按分布定位</span><span class="pg">p.43</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>病因</h4>
+      <ul><li>脑 / 脊髓 / 神经根病变同「肢体无力」章；neuropathy：过度换气、hypoCa、DM、酒精、B1/B6/B12 缺乏、hypothyroid、CKD、CLD、药物、自身免疫、副肿瘤、MM、lymphoma、HIV、Lyme、GBS、CIDP、CMT、卡压/创伤。</li></ul>
+    </div>
+    <div class="blk b-blue"><h4>评估</h4>
+      <ul>
+        <li>起病、诱因（如 cycler's / Saturday night palsy）。</li>
+        <li>分布：<strong>口周（LA 全身毒性）</strong>vs 面部（三叉）vs sensory level（髓）vs dermatomal（根）vs 单神经 vs glove-and-stocking（多发神经病）。</li>
+        <li>伴随无力、头痛/口齿不清（脑）、括约肌障碍（髓/根）；全神经查体；疑脊髓加脊柱压痛、SLR、PR。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>处理</h4>
+      <ul>
+        <li>疑 CNS 病变 → 脑/脊髓影像 + neuro obs；血 FG、HbA1c ± TFT、B12。</li>
+        <li>Neurobion 1 tab daily；神经痛：Lyrica / gabapentin；不明原因：NCS + 会诊/转介 neuro。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="lbp" data-kw="low back pain 腰痛 下背痛 cauda equina cord compression MRI spondylodiscitis AAA fracture P&O">
+  <div class="card-head"><h3>下腰痛</h3><span class="en">Low Back Pain</span><span class="badge">神经压迫征象 → 急 MRI</span><span class="pg">p.44</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>病因</h4>
+      <ul><li>机械性：椎体塌陷、骨转移、PID、spondylosis、小关节病；肌肉拉伤/痉挛；感染：spondylodiscitis；炎症：spondyloarthritis；神经性：spinal stenosis、cord compression、cauda equina、radiculopathy；牵涉痛：AAA、pancreatitis、loin pain。</li></ul>
+    </div>
+    <div class="blk b-blue"><h4>评估</h4>
+      <ul>
+        <li>病史：起病（急/慢、外伤）、放射（腹痛放射至背？背放射至下肢？）、性质（机械/神经痛/炎症/夜间）、伴随（发热、无力、麻木、括约肌障碍）。</li>
+        <li>脊柱查体：压痛、stepping、椎旁肌痉挛、sensory level；下肢 neuro（按 myotome/dermatome）；坐骨神经痛：SLR、交叉 SLR、hamstring / bowstring sign；PR（tone、grip、sensation）；腹检（AAA 搏动性膨胀性包块）。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>处理</h4>
+      <ul>
+        <li>神经压迫征象：urgent MRI C/T/LS（按定位）+ 全 spine screening + 急会诊 NS。</li>
+        <li>新椎体塌陷（稳定的 compression #）→ 转 P&O 配胸腰支具；陈旧塌陷 → 软腰围。</li>
+        <li>非特异性：镇痛 + 背部物理治疗；神经痛：Lyrica / gabapentin；转 ORT / rheumat。</li>
+      </ul>
+    </div>
+    <div class="tip">看 LS spine XR：注意序列 alignment、终板与椎弓根轮廓是否完整！</div>
+  </div>
+</article>
+
+<article class="card" id="llpain" data-kw="lower limb pain 下肢痛 ischaemia DVT compartment syndrome cellulitis NF necrotising fasciitis 6P">
+  <div class="card-head"><h3>下肢痛</h3><span class="en">Lower Limb Pain</span><span class="badge">除关节/骨痛外必须排除的急症</span><span class="pg">p.44</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk b-red"><h4>五大不能漏</h4>
+      <ul>
+        <li><strong>Limb ischaemia</strong>（急性 6P：pain、pallor、poikilothermia、pulselessness、paraesthesia、paralysis）→ NPOEM + 急会诊 vascular。</li>
+        <li><strong>DVT</strong>（不对称小腿肿痛；Virchow's triad 危险因素）→ urgent USG Doppler。</li>
+        <li><strong>Compartment syndrome</strong>(骨折/石膏/缺血史；筋膜室 tense、被动牵拉痛）→ NPOEM + 急会诊 ORT。</li>
+        <li><strong>Cellulitis</strong> → 标记红斑范围 + 抗生素（如 Augmentin）。</li>
+        <li><strong>NF</strong>（水疱、crepitus）→ NPOEM + IV 广谱抗生素 + 急会诊 ORT。</li>
+        <li>另考虑脊柱 / 髋部投射痛。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="joint" data-kw="joint pain swelling 关节痛 肿 septic arthritis gout colchicine Voltaren arthrocentesis OA pseudogout">
+  <div class="card-head"><h3>关节痛 / 肿胀</h3><span class="en">Joint Pain / Swelling</span><span class="badge">先排 septic arthritis</span><span class="pg">p.45</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>病因</h4>
+      <ul><li>OA、septic arthritis、风湿性（含 gout / pseudogout）、创伤、haemarthrosis（创伤/凝血病）；关节旁（非关节）肿物想恶性肿瘤（osteosarcoma / lymphoma / 软组织肉瘤）。</li></ul>
+    </div>
+    <div class="blk b-blue"><h4>评估</h4>
+      <ul>
+        <li>急/慢、小/大关节、单/多关节、外伤；septic arthritis 危险因素：假体、免疫抑制（DM）、近期关节手术、IVDU。</li>
+        <li>查体：发热、肿胀、crepitus、发热感、活动度；双侧关节 XR。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>处理</h4>
+      <ul>
+        <li><strong>OA</strong>：镇痛、物理治疗、减重；致残且符合置换指征转 ORT（一般无需 IP consult）。</li>
+        <li><strong>Septic arthritis</strong>（↑WCC/CRP、发热、单关节、angry looking joint）：<span class="dg">NPOEM</span>（直至关节穿刺 Gram smear 阴性）；急会诊 ORT 行 arthrocentesis ± 关节镜冲洗；IV 抗生素（经验性 → 按 Gram stain / c/st 调整）。</li>
+        <li><strong>Gouty arthritis</strong>（gout / 高尿酸史、metabolic syndrome、低热、不能活动）：疑 septic（首次单关节炎、发热、无痛风史）→ 急会诊 ORT；可经验性 low purine diet + <span class="dg">colchicine 0.5mg TDS ×3 天</span>（腹泻停）<strong>或</strong> <span class="dg">Voltaren SR 100mg daily + Pantoloc 40mg daily ×3 天</span>；肾损改用 corticosteroids。</li>
+        <li>观察疗效、监测肾功能；急性期后查 urate + <span class="dg">HLA-B*5801</span>；复发/持续/tophi → 转/会诊 MED。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="rash" data-kw="rash 皮疹 drug allergy SJS TEN DRESS urticaria anaphylaxis contrast premedication prednisolone cellulitis scabies tinea acyclovir">
+  <div class="card-head"><h3>皮疹</h3><span class="en">Rash</span><span class="badge">含造影剂过敏预处理</span><span class="pg">p.46</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>病因</h4>
+      <ul><li>感染（细菌、病毒、tinea、scabies）；药物反应（allergy：anaphylaxis / urticaria；DRESS；SJS/TEN）；自身免疫（CTD）。</li></ul>
+    </div>
+    <div class="blk b-blue"><h4>评估</h4>
+      <ul>
+        <li>Vitals；起病与进展；分布、黏膜受累；形态（macular/papular/MP/urticarial/petechial/vesicular/pustular/bullous）；伴随发热、SOB、angioedema、瘙痒、关节痛。</li>
+        <li><strong>疑药物过敏：review 过去 1 天的新药；疑 SJS/TEN：近 8 周内任何药都可能是元凶！</strong>疑似/确认药物过敏 → CMS alert 标记。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>处理</h4>
+      <ul>
+        <li><strong>Anaphylaxis</strong>：IM adrenaline 1:1000 0.5ml stat ± 重复、去除过敏原、IV hydrocortisone 100mg Q6–8H、IV Piriton 10mg Q8H、标记并停药；<span class="em">切忌镇静</span>；气道问题持续 → Anes/ENT 清醒插管/气切/环甲膜切开。</li>
+        <li>全身皮疹但无 anaphylaxis：IV hydrocortisone 100mg Q8H + stat（查 HBsAg、监测 H'stix、+ PO Pantoloc）、IV Piriton 10mg Q8H + stat；停可疑药。</li>
+        <li>Cellulitis：标记红斑或拍照（鉴别 NF）+ 抗生素（Augmentin）；drip site cellulitis：拔 heparin lock，重者加抗生素。</li>
+        <li>会诊 DERM；水疱液/swab × HSV1/2、VZV → acyclovir / valacyclovir / ganciclovir。</li>
+        <li>皮褶/脐周/生殖器/臀部瘙痒 → 刮片查 scabies、permethrin cream；环形疹/甲癣（tinea）→ azole cream；会阴/肛周 → zinc cream；干皮 → Vaseline / aqueous cream；瘙痒 → Eurax、Piriton；瘀斑 → Hirudoid。</li>
+      </ul>
+    </div>
+    <div class="blk b-violet"><h4>造影剂过敏预处理（各院方案不同，疑问找药房）</h4>
+      <ul>
+        <li><strong>择期扫描</strong>：<span class="dg">PO prednisolone 40mg 扫描前 12 小时 + 前 2 小时</span> ± PO Piriton。</li>
+        <li><strong>急诊扫描</strong>：<span class="dg">IV hydrocortisone 200mg STAT，之后 200mg Q4H 直至造影</span>。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="insomnia" data-kw="insomnia 失眠 Piriton Gravol Stilnox Z drug">
+  <div class="card-head"><h3>失眠</h3><span class="en">Insomnia</span><span class="badge">避免起 Z-drug</span><span class="pg">p.47</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk b-blue"><h4>处理</h4>
+      <ul><li><span class="dg">PO Piriton 4mg nocte prn</span>；Gravol（也是抗组胺）可能更有效；持续者会诊临床心理 / 精神科。</li></ul>
+    </div>
+    <div class="warn">避免起 Stilnox 等 Z-drug（耐受与依赖风险）——你不是 case MO，无法随访确保短期使用。必要时只给 STAT 一次，不开 regular / PRN。</div>
+  </div>
+</article>
+
+<article class="card" id="eye" data-kw="eye 眼 视力 VA glaucoma red eye hyphema hypopyon OVS endophthalmitis Klebsiella Ishihara">
+  <div class="card-head"><h3>眼部主诉</h3><span class="en">Eye Complaints</span><span class="badge">会诊 OVS 必被问每只眼的 VA</span><span class="pg">p.47</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk b-blue"><h4>评估</h4>
+      <ul><li>症状：痛、红、视蒙；看眼外观；<strong>查 VA</strong>；查瞳孔、EOM（瞳孔/EOM 异常 → 想 CNS 病变！）。</li></ul>
+    </div>
+    <div class="blk b-red"><h4>红旗征 → 急会诊 OVS</h4>
+      <ul>
+        <li>急性 VA 下降（如 acute angle closure glaucoma：眼痛 ± 头痛、视蒙、虹视）。</li>
+        <li>红眼 + 痛（scleritis）/ 畏光（keratitis / iritis）/ 脓性分泌物（bacterial）。</li>
+        <li>Hyphema / hypopyon（前房可见 RBC / WBC 液平）；眼外伤。</li>
+        <li>其余情况常规会诊 OVS。</li>
+      </ul>
+    </div>
+    <div class="tip">Klebsiella pneumoniae 败血症要常规会诊 OVS 排 endophthalmitis；开始 isoniazid 抗 TB 前记录 VA + Ishihara 色觉检查。</div>
+  </div>
+</article>
+
+<article class="card" id="ear" data-kw="ear 耳 otitis media externa earwax otoscopy hearing loss ENT">
+  <div class="card-head"><h3>耳部主诉</h3><span class="en">Ear Complaints</span><span class="badge">分外耳 / 中耳 / 内耳</span><span class="pg">p.47</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk b-blue"><h4>评估</h4>
+      <ul><li>外耳：痛、分泌物、出血、堵塞感——视诊 + otoscopy；中耳：鼓膜膨隆充血 = acute otitis media；内耳：vertigo、tinnitus；听力下降分传导性 vs 感音神经性。</li></ul>
+    </div>
+    <div class="blk b-red"><h4>处理</h4>
+      <ul>
+        <li>会诊 ENT；otitis externa：抗生素滴耳（ofloxacin，或 dexamethasone 0.1% + neomycin 0.5%）。</li>
+        <li>Otitis media：PO Augmentin（beta-lactam 过敏用 doxycycline）；耳垢：olive oil 滴耳。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="urt" data-kw="cough sore throat rhinorrhoea 咳嗽 喉咙痛 鼻水 URTI Fluimucil Bisolvon Actifed Pholcodine mucositis">
+  <div class="card-head"><h3>上呼吸道症状</h3><span class="en">Cough / Sore Throat / Rhinorrhoea</span><span class="badge">含常用药剂量</span><span class="pg">p.48</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>病因与评估</h4>
+      <ul>
+        <li>咳嗽：下呼吸道病（pneumonia、asthma、COPD、ILD、bronchiectasis、TB、CA lung）；URTI（flu、nCoV、感冒）、post-viral、过敏；GERD、aspiration；心衰、ACEI。鼻部症状：URTI、allergic rhinitis、nasal polyp。</li>
+        <li>问症状与起病；有痰问颜色；<strong>红旗征：SOB、haemoptysis</strong>（SOB → 想下呼吸道/心脏）。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>处理</h4>
+      <ul>
+        <li>NPS × nCoV / flu ± 呼吸道病毒 panel；sputum c/st。</li>
+        <li>湿咳：mucolytic（Fluimucil、Bisolvon）、expectorant（MES、guaifenesin）；干咳：Pholcodine / codeine / dextromethorphan。</li>
+        <li>喉痛：Dequadin 含片、Panadol；鼻水/鼻塞：decongestant（phenylephrine、pseudoephedrine）；过敏：抗组胺（Piriton、cetirizine 等）+ 激素鼻喷。</li>
+      </ul>
+    </div>
+    <div class="tblwrap"><table class="dose">
+      <tr><th>常用药（KWH BB）</th><th>剂量</th><th>常用药</th><th>剂量</th></tr>
+      <tr><td>Fluimucil A</td><td>PO 200mg TDS</td><td>Actifed</td><td>PO 1 tab TDS</td></tr>
+      <tr><td>Bisolvon</td><td>PO 8mg TDS</td><td>Dequadin lozenge</td><td>PO 250mcg TDS</td></tr>
+      <tr><td>Piriton</td><td>PO 4mg TDS</td><td>Chlorhexidine MW</td><td>LA 10ml BD</td></tr>
+    </table></div>
+    <div class="tip">杂药剂量点 IPMOE 的「BNF」图标（按类别列 formulary）；口腔黏膜炎可用 chlorhexidine mouthwash / Difflam / thymol gargle；口腔溃疡用 Bonjela oral gel。</div>
+  </div>
+</article>
+
+<article class="card" id="flu" data-kw="influenza flu 流感 oseltamivir Tamiflu prophylaxis 抗病毒 NDORS">
+  <div class="card-head"><h3>流感</h3><span class="en">Influenza A / B</span><span class="badge">Tamiflu 肾剂量</span><span class="pg">p.49</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk b-red"><h4>处理</h4>
+      <ul>
+        <li><span class="dg">PO oseltamivir（Tamiflu）75mg BD ×5 天</span>；肾剂量：CrCl 30–60 → 30mg BD；10–30 → 30mg daily；<span class="em">CrCl &lt; 10 禁用</span>。下呼吸道病变持续可延至 10 天。</li>
+        <li>高危者预防用半量：① 疫苗禁忌 / 预期疫苗效果差，或 ② 48 小时内密切接触。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="haemoptysis" data-kw="haemoptysis 咯血 咳血 TB bronchiectasis massive Transamin CTA embolization merocel">
+  <div class="card-head"><h3>咯血</h3><span class="en">Haemoptysis</span><span class="badge crit">大咯血 &gt;100ml/hr 或 &gt;150ml/24hr</span><span class="pg">p.50</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>病因与评估</h4>
+      <ul>
+        <li>感染（TB、necrotising pneumonia、bronchiectasis）、CA、血管性（PE、血管畸形/动脉瘤/瘘）、自身免疫病、抗血小板/抗凝药、coagulopathy。</li>
+        <li>鉴别：UGIB、口腔出血、epistaxis（线索：鼻血、口腔出血源、呕吐史）。并发症：气道阻塞、aspiration、呼衰、贫血。</li>
+        <li>问 24–48hr 出血量、有无血块、TOCC（TB）；查肺部（上肺实变、粗湿啰音）。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>处理</h4>
+      <ul>
+        <li>轻柔吸痰 prn；<strong>患侧卧位</strong>（出血侧向下，若已知）；chart 咯血量；急查 CXR、ECG（PE）。</li>
+        <li>CBC、clotting；输血维持 <span class="dg">Plt&gt;50、INR&lt;1.5</span>。Sputum × c/st、AFB、TB PCR、TB culture、cytology ×3。</li>
+        <li>停抗血小板（DAPT 先问 cardiac）、停/逆转抗凝。<span class="dg">PO Transamin 250mg TDS</span> prn/regular（<span class="em">活动性血栓 PE/DVT/DIC/ACS/stroke 禁用</span>）；疑感染加 IV Tazocin。</li>
+      </ul>
+    </div>
+    <div class="flowwrap"><p class="flowcap">大咯血升级流程（重绘）</p><div class="flow">
+      <div class="fnode n-danger">&gt;100ml/hr 或 &gt;150ml/24hr<br><small>大咯血</small></div>
+      <div class="farr"></div>
+      <div class="fnode n-act">Obs Q1H · 血流动力学支持<br>T&amp;S + 按需输血</div>
+      <div class="farr"></div>
+      <div class="fnode n-act">紧急 Anes 会诊 → 插管 + 肺隔离</div>
+      <div class="farr"></div>
+      <div class="fnode n-act">紧急 CTA ± 支气管动脉栓塞</div>
+      <div class="farr"></div>
+      <div class="fnode n-end">± 紧急 CTS：硬质支气管镜 / 肺切除<br><small>并 consult respi（CT thorax、bronchoscopy、自身免疫指标）</small></div>
+    </div></div>
+    <div class="tip">已插管者：气管抽吸物见血 = 真咯血；口腔见血多来自喉/咽/消化道，可插 R/T 抽吸帮助定位。止不住的鼻血/咽喉出血 → 紧急 ENT（气道已保护时可先塞 Merocel）。</div>
+  </div>
+</article>
+
+<article class="card" id="sob" data-kw="SOB dyspnoea 气促 呼吸困难 shortness breath orthopnea PND stridor anxiety ativan">
+  <div class="card-head"><h3>气促</h3><span class="en">Shortness of Breath</span><span class="badge">按解剖层次找病因</span><span class="pg">p.51</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>病因（按层次）</h4>
+      <ul>
+        <li><strong>上气道</strong>：异物（呕吐物/血）、anaphylaxis、感染、肿瘤、goitre、痰潴留、aspiration。</li>
+        <li><strong>肺</strong>：PTX、pleural effusion、collapse、pneumonia、CA、asthma、COPD、ILD、bronchiectasis。</li>
+        <li><strong>心血管</strong>：PE、ACS/IHD、tamponade、APO/CHF。<strong>胸腹壁</strong>：kyphoscoliosis、ascites（顶住膈肌）。<strong>神经</strong>：呼吸肌疲劳。</li>
+        <li><strong>呼吸驱动增加但肺无病</strong>：anaemia、metabolic acidosis、中毒、anxiety。</li>
+      </ul>
+    </div>
+    <div class="blk b-blue"><h4>评估</h4>
+      <ul>
+        <li>Vitals（尤其 SpO2）、GCS；气道梗阻征：stridor、不能说话、无气流、通气阻力高。</li>
+        <li>起病与进展、orthopnea/PND/SOBOE；伴随呛咳（aspiration）、痰、咯血、胸痛。</li>
+        <li>呼吸查体注意<strong>不对称</strong>（气管、胸廓起伏、呼吸音）；小腿软不软、痛不痛（DVT）；容量状态。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>处理</h4>
+      <ul>
+        <li>CXR；按临床加做 ECG、CBC、RFT、ABG、TnI/CK、NT-proBNP、TFT、sputum/NPS、CT thorax、echo 等。</li>
+        <li>明显呼吸窘迫即使无 desat 也可经验性给 <span class="dg">2L O2</span>；坐起、吸痰、chest PT、喘鸣给 <span class="dg">Ventolin 2 puffs Q4H prn</span>。</li>
+        <li>病因治疗见「血氧下降」专题；焦虑性：纸袋呼吸、<span class="dg">Ativan 舌下/PO</span>、consult CP/PSY；持续/不明原因 consult MED。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="chestpain" data-kw="chest pain 胸痛 angina ACS dissection aortic tearing pleuritic costochondritis zoster boerhaave oesophageal perforation TNG">
+  <div class="card-head"><h3>胸痛</h3><span class="en">Chest Pain</span><span class="badge crit">先排 ACS / dissection / PE</span><span class="pg">p.52</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>病因与疼痛特征（SOCRATES）</h4>
+      <ul>
+        <li>Cardiac：ACS、stable angina、myocarditis、pericarditis、Takotsubo。Vascular：aortic dissection、AAA、PE。Resp：PTX、pneumonia、pleuritis。GI：食管撕裂/穿孔、GERD、PUD/PPU、pancreatitis、胆道病。MSK：costochondritis、rib #。神经：zoster。精神：anxiety。</li>
+        <li><strong>Anginal</strong>：闷痛、左/中央、放射左肩臂 ± SOBOE、N/V；<strong>Tearing</strong>（dissection、食管穿孔）：锐痛放射至背；<strong>Pleuritic</strong>：随呼吸/咳嗽加重；<strong>GERD</strong>：反酸嗳气、与进餐相关；<strong>Mechanical</strong>：胸壁压痛 ± crepitus；<strong>Zoster</strong>：皮节样刺痛。</li>
+        <li>疑 dissection：radio-radial / radio-femoral delay、听 AR murmur；疑 PE：小腿不对称肿胀 → 双侧小腿周径 ×1。</li>
+      </ul>
+    </div>
+    <div class="flowwrap"><p class="flowcap">按疼痛性质分流（重绘）</p><div class="flow">
+      <div class="fnode n-start">胸痛 · SOCRATES 定性</div>
+      <div class="farr"></div>
+      <div class="fbranch">
+        <div class="fcol"><span class="flab no">Anginal → 排 ACS</span><div class="farr"></div><div class="fnode n-act">Cardiac monitor<br>ECG stat + Q4H ×1–2<br>TnI/CK Q4H ×2–3 套<br>TNG 舌下 prn ± Elantan/Isordil</div><div class="farr lbl"><span class="t">确诊 ACS</span></div><div class="fnode n-danger">按「Troponin 升高」专题处理</div></div>
+        <div class="fcol"><span class="flab no">Tearing 放射背 → 排 dissection</span><div class="farr"></div><div class="fnode n-act">双上肢 BP ×1<br>（差 &gt;20mmHg 有意义）<br>急 PA CXR（纵隔增宽）</div><div class="farr"></div><div class="fnode n-danger">紧急 CT aortogram</div></div>
+        <div class="fcol"><span class="flab yes">Pleuritic / Mechanical</span><div class="farr"></div><div class="fnode n-act">Panadol ± CXR、XR ribs<br>± ECG（PE、pericarditis）<br>SOB → 见气促专题</div></div>
+        <div class="fcol"><span class="flab blu">Zoster / GERD</span><div class="farr"></div><div class="fnode n-act">Zoster：查其他皮节（播散型需空气隔离）、VZV swab、acyclovir、Lyrica<br>GERD → 见 dyspepsia 专题</div></div>
+      </div>
+    </div></div>
+    <div class="warn">糖尿病、老人、女性的 ACS 可不典型！呕吐/干呕后胸痛 + UGIB、CXR 见 surgical emphysema / pleural effusion → 想 <strong>oesophageal perforation（Boerhaave）</strong>：NPO、IVF、避免插 R/T、广谱 IV 抗生素、紧急 SUR。</div>
+  </div>
+</article>
+
+<article class="card" id="palpitation" data-kw="palpitation 心悸 thyrotoxicosis phaeochromocytoma hypoglycaemia caffeine metanephrines">
+  <div class="card-head"><h3>心悸</h3><span class="en">Palpitations</span><span class="badge">查因 + 监护</span><span class="pg">p.53</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>病因</h4>
+      <ul>
+        <li>咖啡因、酒精、药物/戒断；arrhythmia；hypoglycaemia；anaemia；sepsis；thyrotoxicosis；phaeochromocytoma；妊娠/围绝经期；anxiety/panic。</li>
+      </ul>
+    </div>
+    <div class="blk b-blue"><h4>评估与处理</h4>
+      <ul>
+        <li>Vitals、脉搏齐不齐；快慢、规则与否；伴随胸痛/SOB/头晕/LOC（心源性/贫血）。</li>
+        <li>自主神经症状（tremor、出汗、怕热、腹泻、闭经）→ 鉴别 hypoglycaemia / thyrotoxicosis / phaeochromocytoma / climacteric。</li>
+        <li>H'stix 监测、cardiac monitor（真性心动过速尤其要）、ECG LLII。</li>
+        <li>CBC、RFT、Ca/PO4、TFT；<span class="em">只有头痛 + 自主神经症状才查 24hr 尿 metanephrines</span>。治病因，必要时 consult/refer MED。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="intake" data-kw="poor oral intake 进食差 食欲差 dysphagia dietitian IVF 流餐 粥餐 軟餐 puree">
+  <div class="card-head"><h3>经口进食差</h3><span class="en">Poor Oral Intake</span><span class="badge">&lt;300ml/day 或 &lt;1/3 餐</span><span class="pg">p.54</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>病因与处理</h4>
+      <ul>
+        <li>食欲差（感染、CA、疼痛、SOB）；GI（dysphagia、N/V、腹痛、缺牙、口干）；内分泌代谢（高 Ca、甲减、低 cortisol、ESKD、ESLD）；精神（dementia、AN、情绪/精神病）。</li>
+        <li>Dysphagia → <strong>NPOEM</strong> + 言语治疗师；鼓励进食 + dietitian；chart I/O、H'stix BD；<span class="dg">IVF Q12H 或 Q8H</span> 防脱水/AKI；简查 GI 病因并治疗。</li>
+      </ul>
+    </div>
+    <div class="note">饮食类型：术后升级 F/D 流餐 → 粥餐 → S/D 軟餐 → DAT；吞咽问题由言语治疗师开不同稠度的糊餐（puree）。治疗饮食：DM、低盐、renal、warfarin、低嘌呤、neutropenic。</div>
+  </div>
+</article>
+
+<article class="card" id="rtout" data-kw="RT output 胃管引流量大 NG aspirate GOO ileus BSB Asp BE">
+  <div class="card-head"><h3>胃管引流量高</h3><span class="en">High R/T Output</span><span class="badge">&gt;50ml / 4hr</span><span class="pg">p.54</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>病因·评估·处理</h4>
+      <ul>
+        <li>病因：GOO、IO、ileus。问引流物性状、有无呕吐；查腹（痛？压痛？succussion splash？）；aspiration 征（咳嗽/痰/SOB）。</li>
+        <li>R/T 接 BSB（<span class="em">不要 spigot</span>），asp Q4H；停 R/T feeding，维持 IVF。</li>
+        <li>监测 RFT、VBG、Ca/PO4、Mg；AXR（疑 aspiration 加 CXR）；加 PPI；停 Imodium、opioids。</li>
+        <li><span class="em">血性/咖啡渣样引流 → 按呕血专题处理！</span></li>
+      </ul>
+    </div>
+    <div class="note">读量表：<strong>Asp</strong> = 当时用针筒抽出并丢弃的量；<strong>BE</strong> = 当时倒空床边袋的量（袋里现在看到的是上次 BE 之后的量）。总出量 = ΣAsp + ΣBE + 袋内现存量。</div>
+  </div>
+</article>
+
+<article class="card" id="vomiting" data-kw="vomiting nausea 呕吐 恶心 Maxolon GOO CINV zofran emend dexamethasone 嘔痰">
+  <div class="card-head"><h3>呕吐</h3><span class="en">Vomiting</span><span class="badge">看呕吐物定方向</span><span class="pg">p.55</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>按呕吐物分类病因</h4>
+      <ul>
+        <li><strong>未消化食物/液体</strong>：GI（GE、GOO、pancreatitis、cholecystitis、hepatitis、mesenteric ischaemia）；神经（颅高压、brainstem infarct/ICH/SOL、vertigo、migraine）；代谢（妊娠、opioids/化疗、uraemia、DKA、Addisonian crisis、高/低 Ca）。</li>
+        <li><strong>胆汁样</strong>：IO、ileus。<strong>呕血/咖啡渣</strong>：UGIB → 见下一专题。</li>
+        <li>评估：起病、现在还恶心吗、呕吐物性状；腹查（peritoneal signs、mass、succussion splash）；神经查（GCS、瞳孔、EOM、nystagmus、面瘫、肌力）。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>处理</h4>
+      <ul>
+        <li>呕吐明显（误吸风险）：NPOEM、停 DM 药、IVF、R/T 接 BSB asp Q4H；chart I/O；监测 RFT、VBG、Ca/PO4、Mg ± CBC d/c。</li>
+        <li><span class="dg">IV Maxolon 10mg TDS</span> regular/prn；持续者查 AXR、CT brain。</li>
+        <li>GOO：加 <span class="dg">IV Pantoloc 40mg Q24H + stat</span>，进一步查因（PUD vs CA）。</li>
+      </ul>
+    </div>
+    <div class="tip">化疗相关 N/V（CINV）三类药：Dexamethasone、5-HT3 拮抗剂（Zofran、Kytril）、NK-1 拮抗剂（Emend）；Akynzeo = 5-HT3 + NK-1 复方。注意有时不是呕吐而是「嘔痰」（咳出痰液）！</div>
+  </div>
+</article>
+
+<article class="card" id="ugib" data-kw="UGIB haematemesis coffee ground melaena tarry stool 呕血 咖啡渣 黑便 柏油 variceal terlipressin octreotide nexium pantoloc OGD sengstaken blakemore rocephin">
+  <div class="card-head"><h3>呕血 / 咖啡渣样呕吐 / 黑便</h3><span class="en">Haematemesis / Coffee Ground Vomiting / Tarry Stool</span><span class="badge crit">心动过速 = 不稳定</span><span class="pg">p.56</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>病因与评估</h4>
+      <ul>
+        <li>食管：Mallory-Weiss / Boerhaave、varices、esophagitis、ulcer、CA；胃：gastritis、ulcer、CA、varices；十二指肠：ulcer 等；全身：coagulopathy、抗血小板/抗凝。</li>
+        <li>Vitals（tachycardia 即视为不稳定）、± Hemocue、出血量、<strong>亲眼看呕吐物/大便</strong>；腹查 + PR；问慢性肝病史、既往 OGD。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>通用处理</h4>
+      <ul>
+        <li>复苏（大出血：直接输血、必要时插管保护气道）；严格 NPO、停 DM 药、维持 IVF；<span class="dg">Obs Q1H ×4</span> 稳定后 Q4H；chart 呕血。</li>
+        <li>急查 CBC、L/RFT、clotting ± T&amp;S；输血维持 <span class="dg">Plt&gt;50、INR&lt;1.5</span>；急 AXR + erect CXR。</li>
+        <li>停 NSAIDs、停抗血小板（ACS 用 DAPT 者先 consult）、停/逆转抗凝。</li>
+        <li><span class="dg">IV Pantoloc 40mg Q24H + stat</span>；重症：<span class="dg">IV Nexium 80mg bolus → 80mg in 100ml NS @10ml/hr（=8mg/hr）至 OGD 后 72hr</span>；溃疡史可 Pantoloc Q12H。</li>
+        <li>Consult SUR（或 MED GI）安排 OGD（疑穿孔则禁忌）；OGD 找不到/止不住 → CT angiogram / 导管造影 + 栓塞。</li>
+      </ul>
+    </div>
+    <div class="flowwrap"><p class="flowcap">OGD 时机决策（重绘）</p><div class="flow">
+      <div class="fnode n-start">确认 UGIB</div>
+      <div class="farr"></div>
+      <div class="fbranch">
+        <div class="fcol"><span class="flab no">活动性大出血 / 新鲜黑便 / 复苏无反应</span><div class="farr"></div><div class="fnode n-danger">立即 OGD</div></div>
+        <div class="fcol"><span class="flab mid">Variceal（肝病史/已知 varices）</span><div class="farr"></div><div class="fnode n-act">≤12hr 内 OGD<br><small>+ 下方 variceal 方案</small></div></div>
+        <div class="fcol"><span class="flab yes">非 variceal、稳定</span><div class="farr"></div><div class="fnode n-act">≤24hr 内 OGD</div></div>
+      </div>
+    </div></div>
+    <div class="blk b-violet"><h4>Variceal Bleed 追加方案</h4>
+      <ul>
+        <li>血管活性药：<span class="dg">IV Terlipressin 2mg Q4H ×2天 ± 1mg Q4H ×再3天</span>（器官缺血禁用）或 <span class="dg">IV Octreotide 50mcg stat → 50mcg/hr ×2–5天</span>。</li>
+        <li>抗生素：<span class="dg">IV Rocephin 1g daily</span>（或 ciprofloxacin 500mg Q12H）×5–7天；<span class="dg">IV Vitamin K1 10mg daily + stat</span>、IV thiamine。</li>
+        <li>大呕血：Sengstaken-Blakemore 管压迫至 OGD；TIPSS 作为补救。长期：OGD 监测 + banding、非选择性 β-blocker（propranolol、nadolol）。</li>
+      </ul>
+    </div>
+    <div class="warn">铁剂（FeSO4）染黑的大便会被误当 melaena！真 melaena 有独特刺鼻臭味。<strong>新鲜 melaena（捽开黑中带红）= 活动性 UGIB → 紧急 OGD</strong>；陈旧黑便可等次日，但见到 melaena 无论如何都要通知 MO/SUR。</div>
+  </div>
+</article>
+
+<article class="card" id="dyspepsia" data-kw="dyspepsia 消化不良 胃气 胃酸倒流 火烧心 GERD H pylori triple therapy clarithromycin amoxicillin urea breath test eradication">
+  <div class="card-head"><h3>消化不良</h3><span class="en">Dyspepsia</span><span class="badge">含 H pylori 根治方案</span><span class="pg">p.57</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>症状·病因·处理</h4>
+      <ul>
+        <li>胃气胀、胃酸倒流、火烧心。病因：GERD（± Barrett）、gastritis/peptic ulcer（± H pylori）、胃/胰 CA、HCC、pancreatitis、mesenteric ischaemia、functional dyspepsia。</li>
+        <li>反酸/烧心：Triact（antacid）/ Pepcidine（H2RA）/ Pantoloc（PPI）；嗳气腹胀：Gasteel / Gaviscon；持续 refer SUR。</li>
+        <li>有上腹痛 / 消化道出血症状 → 转腹痛 / 呕血 / PR bleed 专题。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>H pylori 三联疗法（×2 周）</h4>
+      <ul>
+        <li><span class="dg">PO Pantoloc 40mg BD 或 Nexium 40mg BD</span>（平时剂量的两倍！）</li>
+        <li><span class="dg">PO Amoxicillin 1000mg BD</span>（青霉素过敏 → <span class="dg">PO Flagyl 500mg TDS</span>）</li>
+        <li><span class="dg">PO Clarithromycin 500mg BD</span></li>
+        <li><span class="em">用 clarithromycin 期间停 statin（rhabdomyolysis 风险）；Nexium 勿与 Plavix 合用（改 Pantoloc 或 lansoprazole）</span>。</li>
+      </ul>
+    </div>
+    <div class="flowwrap"><p class="flowcap">根治后复查流程（成功率仅 ~80%，必须安排！）</p><div class="flow">
+      <div class="fnode n-start">完成 2 周三联</div>
+      <div class="farr lbl"><span class="t">停抗生素 &gt;4 周 · 复查前停 PPI 2 周 · 非急性 UGIB 期</span></div>
+      <div class="fbranch">
+        <div class="fcol"><span class="flab no">胃溃疡 GU</span><div class="farr"></div><div class="fnode n-act">复查 OGD + biopsy<br>rapid urease test + 组织学<br><small>（排除恶性）</small></div></div>
+        <div class="fcol"><span class="flab yes">十二指肠溃疡 DU</span><div class="farr"></div><div class="fnode n-end">Urea breath test<br>或 stool antigen test</div></div>
+      </div>
+    </div></div>
+  </div>
+</article>
+<article class="card" id="abdpain" data-kw="abdominal pain 腹痛 肚子痛 acute abdomen ischaemic bowel SBP paracentesis albumin buscopan tramadol 四味 AAA pancreatitis appendicitis">
+  <div class="card-head"><h3>腹痛</h3><span class="en">Abdominal Pain</span><span class="badge crit">发热+心动过速+WCC↑+腹部体征 = 大病</span><span class="pg">p.58–59</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="tblwrap"><table class="dose">
+      <tr><th>部位</th><th>急症（Emergency）</th><th>非急症</th></tr>
+      <tr><td>中央/全腹</td><td>Perforated viscus、IO、<strong>ischaemic bowel</strong>、complicated diverticulitis、ruptured AAA（放射背）、SBP / CAPD peritonitis、DKA、Addisonian crisis</td><td>IBD、CA、diverticulosis、GE、IBS、constipation、hyperCa</td></tr>
+      <tr><td>上腹</td><td>PPU、pancreatitis（放射背）、cholecystitis、cholangitis、liver abscess、ruptured HCC/脾/AAA、<strong>ACS</strong></td><td>GERD、gastritis、peptic ulcer、functional dyspepsia、biliary colic、hepatitis</td></tr>
+      <tr><td>下腹</td><td>Appendicitis、diverticulitis、AROU、obstructive uropathy、urosepsis、testicular torsion、ruptured ectopic / ovarian cyst、ovarian torsion、PID</td><td>Simple cystitis、非梗阻性输尿管结石、dysmenorrhea、fibroid、endometriosis、CA</td></tr>
+    </table></div>
+    <div class="blk b-blue"><h4>评估</h4>
+      <ul>
+        <li>Vitals、SOCRATES；伴随 N/V、排便、消化道出血、黄疸、泌尿、消耗症状；育龄女性问月经/性生活/PV 出血。</li>
+        <li>腹查：mass、ascites、peritoneal signs、Murphy sign、hernia、肠鸣音；必要时 PR（± PV 双合诊）。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>重症/可疑病例处理</h4>
+      <ul>
+        <li>NPO、停 DM 药、维持 IVF。血：CBC d/c、L/RFT、Ca/PO4、clotting、<strong>VBG + lactate（查 ischaemic bowel）</strong>；上腹痛加 amylase、TnI/CK + ECG。</li>
+        <li>尿：<span class="em">育龄女性一律验孕</span>；MSU/CSU × m'stix、c/st。影像（先确认 PT 阴性）：AXR、erect CXR（穿孔）；考虑紧急增强 CT A+P（通知 MO！疑活动出血加动脉期 = CTA）；妇科病因 TAS + TVS。</li>
+        <li><strong>GEN SUR「四味」</strong>：<span class="dg">IV Pantoloc 40mg Q24H + stat</span> · <span class="dg">PO/PR Panadol 500mg Q6H prn（max 4g/day；Cr↑减量、ALT↑避免）</span> · <span class="dg">IV Tramadol 50mg Q6–8H prn（max 300mg/day）</span> · <span class="dg">IV Maxolon 10mg Q8H prn</span>。</li>
+        <li>感染征象加经验性抗生素（如 IV Augmentin）； respective 急症紧急 consult SUR/GYN（通知 MO）。Ascites 阳性 → 想 ruptured HCC/AAA/脾、SBP、CAPD peritonitis！</li>
+      </ul>
+    </div>
+    <div class="blk"><h4>轻症处理</h4>
+      <ul>
+        <li>Panadol、Tramadol；绞痛用 Buscopan/Holopon（<span class="em">IO 禁用</span>）；持续 → 重新评估 + 影像/内镜（如 non-specific 腹痛 early/routine USG）。</li>
+      </ul>
+    </div>
+    <div class="warn"><strong>Ischaemic bowel 经典表现是「缺乏腹部体征」</strong>（除非已穿孔）——必须高度警惕！线索：AF/心脏/血管病史 + 腹痛 ± PR bleed + 乳酸性酸中毒 → 紧急 CT angiogram + consult SUR。</div>
+    <div class="note">症状性 ascites：低盐、FR &lt;1.2L/day、Lasix/Aldactone、paracentesis、治病因。<strong>大量放腹水（&gt;5L）须补 IV albumin 8g/L</strong>，且 SBP/肾衰/脱水时禁大量放液。SBP 诊断：腹水 PMN&gt;250，或 WCC&gt;500 且 &gt;50% PMN，或培养阳性 → IV cefotaxime/Rocephin/ciprofloxacin + 限量放液（&lt;5L/day，albumin 保护），警惕 HE 和 GIB；急性期后 Septrin/ciprofloxacin 二级预防。eGFR&lt;45 未透析但需增强 CT：能不降诊断收益就 plain CT/USG，否则 NS 扩容后照做（NaHCO3/acetylcysteine 无证据）。</div>
+  </div>
+</article>
+
+<article class="card" id="nbo" data-kw="NBO no bowel opening constipation 便秘 肠梗阻 IO ileus senna lactulose dulcolax fleet enema 3-6-9 Rigler pseudo-obstruction">
+  <div class="card-head"><h3>无排便</h3><span class="en">No Bowel Opening</span><span class="badge">NBO &gt;3 天护士会找你</span><span class="pg">p.60</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk b-blue"><h4>先排 IO（红旗征）</h4>
+      <ul>
+        <li>NBO 几天？<strong>有无排气？</strong>腹痛/N/V？进食如何？腹软？压痛？肠鸣音亢进/tinkling？</li>
+        <li>IO 表现 = obstipation（NBO + 无排气）+ 腹痛腹胀 ± 呕吐 + 肠管扩张。</li>
+      </ul>
+    </div>
+    <div class="flowwrap"><p class="flowcap">便秘泻药阶梯（重绘）</p><div class="flow">
+      <div class="fnode n-dec">疑 IO？先 AXR ×1 排除<br><small>排 IO 前禁开任何泻药</small></div>
+      <div class="farr lbl"><span class="t">已排 IO</span></div>
+      <div class="fnode n-act">口服：Senna「草餅」7.5/15mg（刺激性）<br>Lactulose「乳果糖」10–15ml/次（渗透性）<br><small>少用：Docusate、PO Dulcolax、Metamucil 3×5匙</small></div>
+      <div class="farr lbl"><span class="t">不够</span></div>
+      <div class="fnode n-act">PR：Dulcolax suppository 10mg prn ± stat<br><small>（NBO &gt;3/7 时）</small></div>
+      <div class="farr lbl"><span class="t">仍失败</span></div>
+      <div class="fnode n-act">加泻药种类/剂量/频次<br>Fleet enema（渗透性）</div>
+      <div class="farr"></div>
+      <div class="fnode n-end">Digital rectal evacuation（人手掏便）<br><small>同时治本：活动、水+纤维、纠正低K/低Mg/高Ca/甲减、减抗胆碱/opioid/铁剂</small></div>
+    </div></div>
+    <div class="blk b-red"><h4>IO 处理</h4>
+      <ul>
+        <li>严格 NPO、停 DM 药、维持 IVF；<span class="em">停所有泻药、opioids、抗胆碱药</span>；R/T 接 BSB asp Q4H。</li>
+        <li>急 AXR（疑穿孔加 erect CXR）；紧急 CT A+P 找机械性原因（通知 MO）；<strong>紧急 consult SUR（通知 MO）</strong>。</li>
+      </ul>
+    </div>
+    <div class="note"><strong>AXR 3-6-9 法则</strong>：小肠 &gt;3cm、大肠 &gt;6cm、盲肠 &gt;9cm 为扩张。另看直肠气体、警惕 Rigler's（双壁）征 = 穿孔！肠管扩张 ≠ 机械性梗阻——长期卧床者常见 pseudo-IO，查肠鸣音和直肠气体！</div>
+  </div>
+</article>
+
+<article class="card" id="diarrhoea" data-kw="diarrhoea 腹泻 拉肚子 C diff clostridium difficile vancomycin fidaxomicin flagyl imodium spurious dysentery BLS YWS">
+  <div class="card-head"><h3>腹泻</h3><span class="en">Diarrhoea</span><span class="badge">含 C diff 方案</span><span class="pg">p.61</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>病因与评估</h4>
+      <ul>
+        <li>水样/稀便：GE、IBS、malabsorption、thyrotoxicosis、<strong>spurious diarrhoea（慢性便秘假性腹泻）</strong>；鉴别大便失禁（急性者排 cord compression！）。</li>
+        <li>血性腹泻：dysentery（EHEC、Campylobacter、Shigella、Amoeba）；同时排其他 PR bleed 原因。</li>
+        <li>评估：出血/腹痛/呕吐、甲亢症状、脱水、腹查、致泻药物（colchicine、新开的 metformin）。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>处理</h4>
+      <ul>
+        <li>Chart I/O；监测 RFT、Ca/PO4、Mg、VBG；持续者 stool × c/st、GE viruses（住院 &gt;96hr / 近期抗生素 / IBD 加 <strong>CD toxin</strong>）。</li>
+        <li>PO Imodium prn；停泻药（<span class="em">肝病病人用 lactulose 防 HE 者慎停——需保持排便！</span>）；停 colchicine / 新开的 metformin。</li>
+        <li>发热/血性/黏液便：抗生素如 levofloxacin。</li>
+      </ul>
+    </div>
+    <div class="flowwrap"><p class="flowcap">C diff 感染处理（重绘）</p><div class="flow">
+      <div class="fnode n-start">确诊 C diff<br><small>接触隔离 · 用肥皂洗手杀芽孢（酒精搓手液无效！）</small></div>
+      <div class="farr"></div>
+      <div class="fbranch">
+        <div class="fcol"><span class="flab yes">非暴发型</span><div class="farr"></div><div class="fnode n-act">PO Vancomycin 125mg QID ×10天<br>或 PO Fidaxomicin 200mg BD ×10天</div></div>
+        <div class="fcol"><span class="flab no">暴发型（shock / ileus / toxic megacolon）</span><div class="farr"></div><div class="fnode n-danger">PO Vanco 500mg QID<br>+ IV Flagyl 500mg Q8H<br>+ consult SUR</div></div>
+      </div>
+    </div></div>
+    <div class="note">大便记录读法：BLS = 棕色稀便；GSS = 绿色软便；YWS = 黄色水样便；PRB = 肛门出血。「Melaena」可能是真黑便，也可能是铁剂染色或深绿色便！</div>
+  </div>
+</article>
+
+<article class="card" id="prbleed" data-kw="PR bleed rectal bleeding 便血 肛门出血 haemorrhoid adrenaline gauze proctoscopy EOT CTA CLN colonoscopy diverticulosis angiodysplasia">
+  <div class="card-head"><h3>肛门出血</h3><span class="en">PR Bleed</span><span class="badge crit">心动过速 = 不稳定</span><span class="pg">p.62</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>病因与评估</h4>
+      <ul>
+        <li>出口型：haemorrhoid、rectal polyp、proctitis、rectal ulcer、anal fissure/fistula。结肠：polyp、CA、diverticulosis、angiodysplasia、colitis。小肠：angiodysplasia、Meckel's、enteritis。<strong>大量 UGIB 也可表现为 PRB</strong>；抗栓药/coagulopathy。</li>
+        <li>Vitals ± Hemocue、出血量、<strong>亲眼看尿片/便盆/马桶</strong>：鲜血 ± 血块 vs 陈旧血/melaena；贫血症状 + Hb + 出血速度决定输血。</li>
+        <li>腹查、<strong>PR + proctoscopy</strong>（出血停否、痔内/外、溃疡/息肉 vs 上游来血）。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>处理</h4>
+      <ul>
+        <li>不稳定先液体复苏（大出血直接输血）；明显 PRB：NPO、停 DM 药、IVF、<span class="dg">Obs Q1H ×4</span> 后 Q4H；chart PRB、I/O。</li>
+        <li>急 CBC、L/RFT、clotting ± VBG、lactate ± T&amp;S；维持 <span class="dg">Plt&gt;50、INR&lt;1.5</span>；急 AXR；停抗血小板/停或逆转抗凝。</li>
+        <li><strong>出口型出血</strong>：缓慢渗血（黏膜擦损）→ adrenaline gauze ×24hr 或至自行脱出；喷射状 → adrenaline gauze + 紧急 SUR 缝扎。</li>
+        <li>轻微且原因不明：routine consult SUR / MED GI 查下消化道。</li>
+      </ul>
+    </div>
+    <div class="flowwrap"><p class="flowcap">不稳定 / 大量活动出血 / Hb 明显下降 → 紧急 SUR 定位流程（重绘）</p><div class="flow">
+      <div class="fnode n-start">第一步：紧急 OGD 排除 UGIB</div>
+      <div class="farr lbl"><span class="t">OGD 阴性</span></div>
+      <div class="fbranch">
+        <div class="fcol"><span class="flab no">不稳定</span><div class="farr"></div><div class="fnode n-danger">EOT（急诊手术）</div></div>
+        <div class="fcol"><span class="flab mid">稳定但持续出血</span><div class="farr"></div><div class="fnode n-act">CTA（CT 血管造影）</div></div>
+        <div class="fcol"><span class="flab yes">已停 / 轻微</span><div class="farr"></div><div class="fnode n-end">CLN（结肠镜）</div></div>
+      </div>
+    </div></div>
+    <div class="warn">红肉火龙果致「红色大便」（粉红色、可见籽）——别误判！放 adrenaline gauze 记得把纱布缝在一起、记录纱布数量、并记录完整取出！</div>
+  </div>
+</article>
+
+<article class="card" id="anorectal" data-kw="anorectal pain discharge 肛门痛 肛周脓肿 perianal abscess fissure fistula fournier NF faktu anusol daflon xylocaine">
+  <div class="card-head"><h3>肛门直肠疼痛 / 分泌物</h3><span class="en">Anorectal Pain / Discharge</span><span class="badge">警惕 NF</span><span class="pg">p.63</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>病因与评估</h4>
+      <ul>
+        <li>内/外痔、anal fissure、anal fistula、肛管直肠恶性肿瘤、perianal abscess、<strong>NF（necrotising fasciitis）</strong>、pilonidal disease、STD。</li>
+        <li>PR + proctoscopy（血栓性痔/裂/瘘/癌）；<span class="em">必须查肛周有无波动感（脓肿）和 crepitus / 水疱（NF）！</span>脓肿记录大小、红、硬、波动、破溃/流脓。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>处理（均需 consult SUR）</h4>
+      <ul>
+        <li>Anal fissure：xylocaine jelly LA prn 止痛 + 软便剂。</li>
+        <li>Perianal abscess：IV 抗生素 + 紧急 SUR I&amp;D；查未诊断的 DM（FG、A1c）。</li>
+        <li>NF：<span class="em">紧急 SUR/URO + 广谱 IV 抗生素（如 Meronem）+ stat</span>。</li>
+        <li>痔：Faktu/Anusol 栓剂/膏（1 粒 daily/BD/TDS）、PO Daflon、PO Metamucil 3×5ml 匙 + 高纤维多水、通便（lactulose/senna/Dulcolax）、refer SUR。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="stoma" data-kw="stoma 造口 人工肛门 bleeding high output prolapse 脱垂 imodium codeine octre magnesium D50">
+  <div class="card-head"><h3>造口问题</h3><span class="en">Stoma Problems</span><span class="badge">高流量 &gt;1L/day</span><span class="pg">p.64</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>造口出血</h4>
+      <ul>
+        <li>最重要是<strong>排除 GI 出血</strong>（造口流出 melaena / 鲜血 = 按 GIB 处理）。</li>
+        <li>最常见是造口周围出血（肉芽/摩擦/皮肤伤口）：直接压迫可止；不止 → adrenaline gauze。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>高流量造口（&gt;1L/day，理想 400–800ml/day）</h4>
+      <ul>
+        <li>积极补液补电解质纠正脱水和钠丢失，<span class="em">尤其记得补镁</span>；严格 I/O（或每日体重）；补液目标尿量 0.5ml/kg/day；监测 RFT、Ca/PO4、Mg、VBG。</li>
+        <li>抗蠕动：<span class="dg">PO Imodium 2mg TDS</span>；codeine 次选（镇静/成瘾）；<span class="em">R/T 引流量高（仍 ileus）时避免抗蠕动药</span>。</li>
+        <li>抗分泌：PPI、somatostatin 类似物（octreotide）。</li>
+      </ul>
+    </div>
+    <div class="blk"><h4>造口脱垂</h4>
+      <ul>
+        <li>查缺血/坏疽征（黏膜是否健康）、有无排出（排 IO）；尝试手法复位（可先 IM tramadol）。</li>
+        <li>肿胀黏膜可敷 <strong>D50 纱布</strong>渗透消肿（同 paraphimosis 原理）。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="io" data-kw="IO imbalance input output 出入量 平衡 fluid overload dehydration paul tube 500ml 1L">
+  <div class="card-head"><h3>出入量失衡</h3><span class="en">I/O Imbalance</span><span class="badge">差 &gt;500ml 护士会通知</span><span class="pg">p.65</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>病因·并发症·处理</h4>
+      <ul>
+        <li>入&gt;出：oliguria、液体复苏；出&gt;入：diuresis、腹泻、引流/造口高流量、进食差。并发症：I&gt;O → fluid overload、APO；O&gt;I → 脱水、AKI。</li>
+        <li>评估 vitals、容量状态、连日 I/O 趋势、RFT。</li>
+        <li>非预期 I&gt;O：减 IVF、治少尿（AKI、AROU）、监测容量。非预期 O&gt;I：鼓励饮水、加 IVF、腹水引流每日 5L 后 spigot、治腹泻/多尿/高流量、监测 RFT。</li>
+      </ul>
+    </div>
+    <div class="warn">I/O 记录粗糙常不准——<strong>每日差 &gt;1L 才有意义</strong>。有时失衡本身就是治疗目标（IVF 治休克/脱水/高 Na；利尿/引流治 APO/积液）——这种情况不要去「补平」，会抵消 MO 的治疗！</div>
+    <div class="tip">想更准监测又不想插尿管：每日体重；男性可用 Paul's tube。</div>
+  </div>
+</article>
+
+<article class="card" id="polyuria" data-kw="polyuria diuresis incontinence 多尿 尿失禁 DI diabetes insipidus overflow PVRU osmolality post-obstructive">
+  <div class="card-head"><h3>多尿 / 利尿 / 尿失禁</h3><span class="en">Polyuria / Diuresis / Urinary Incontinence</span><span class="badge">补丢失量的 1/2–2/3</span><span class="pg">p.66</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>病因与处理</h4>
+      <ul>
+        <li>多尿：diuretics、渗透性（DM）、UTI、polydipsia、cranial/nephrogenic DI、channelopathies。尿失禁：multiparity、detrusor overactivity、neurogenic bladder、overflow。</li>
+        <li>多尿：chart I/O；补液（<strong>post-obstructive diuresis 补丢失量的 1/2 至 2/3</strong>）；监测 RFT、电解质、H'stix；FG、A1c ×1；MSU/CSU × c/st；持续者查配对血/尿渗透压和 Na，refer MED。</li>
+        <li>尿失禁：排神经病因、盆底肌训练、必要时 refer URO/GYN。</li>
+      </ul>
+    </div>
+    <div class="warn">慢性尿潴留可表现为 <strong>overflow incontinence</strong>（PVRU 仍 &gt;350ml）——这种情况<span class="em">抗胆碱药禁用</span>！</div>
+  </div>
+</article>
+
+<article class="card" id="lowuo" data-kw="low urine output oliguria 少尿 无尿 NPU blocked foley flush bladder scan tiemann 兩轉冇尿 fluid challenge">
+  <div class="card-head"><h3>尿量少</h3><span class="en">Low Urine Output</span><span class="badge crit">Oliguria &lt;0.5ml/kg/hr</span><span class="pg">p.67</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>病因与评估</h4>
+      <ul>
+        <li>AROU、foley/PCN 堵塞、AKI、anuric ESRF、脱水、肾灌注不足（shock）。实践中护士报「兩轉冇尿」（8hr 尿片干）即 NPU。</li>
+        <li>Vitals、容量状态；泌尿症状；<strong>查尿管管路和床边袋</strong>（打折/堵塞？碎屑/浑浊/血尿？）；Cr 基线与趋势。</li>
+        <li>总尿量 = 尿片/foley + PCN + ileal conduit（如有）。NPU → 开 bladder scan；foley 无尿 → 开 flush foley。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>处理</h4>
+      <ul>
+        <li>Chart I/O；RFT；PVRU ×1（有 foley：bladder scan + flush）。</li>
+        <li>无容量过负荷 → fluid challenge（如 NS Q4H ×1）；治病因（见相应专题）。</li>
+        <li>Foley 堵塞（有 foley 仍膀胱胀）：flush，冲不通就换管；监测 UTI、obstructive uropathy、post-obstructive diuresis。<span class="em">肉眼血尿 + 血块潴留 → 见血尿专题</span>。</li>
+      </ul>
+    </div>
+    <div class="tip"><strong>困难插尿管技巧</strong>：要 Tiemann foley（弯头过球部尿道弯曲、硅胶更硬）；消毒后一手纱布持阴茎直立位；整支 xylocaine jelly 挤入尿道（留少许润滑管头）；另一手插管、<strong>弯头朝上</strong>；见尿流出才确认在膀胱内，再用 <span class="dg">10ml 注射用水</span>充球囊（<span class="em">不是 NS！</span>）；勿暴力（可致假道）。失败：BPH 试更大 Fr、狭窄/CA 试更小 Fr，call MO/SUR/URO（可能需膀胱镜引导）。</div>
+  </div>
+</article>
+
+<article class="card" id="arou" data-kw="AROU acute retention urine 尿潴留 急性尿潴留 PVRU TWOC Xatral BPH foley PSA post-obstructive diuresis">
+  <div class="card-head"><h3>急性尿潴留</h3><span class="en">Acute Retention of Urine</span><span class="badge">痛性排尿困难 + PVRU &gt;300–350ml</span><span class="pg">p.68</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>病因·并发症·评估</h4>
+      <ul>
+        <li>膀胱出口梗阻：便秘、血块、膀胱结石、尿道狭窄；男性 BPH、前列腺/膀胱颈 CA、phimosis/paraphimosis；女性盆腔肿物、器官脱垂。Neurogenic：cord/conus/cauda 压迫、自主神经病变（DM、GBS）。药物：GA/EA、抗胆碱、opioid、decongestant。</li>
+        <li>并发症：UTI、obstructive uropathy（post-renal AKI）、post-obstructive diuresis。</li>
+        <li>问血尿/dysuria/loin pain/发热；找可逆因素（术后、疼痛、便秘）；<strong>查双下肢肌力排神经压迫</strong>；PR：前列腺大小/轮廓/中央沟/结节 + 肛门张力/握力/肛周感觉 + 是否粪块堵塞。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>处理</h4>
+      <ul>
+        <li>Foley 接 BSB，<span class="dg">U/O Q4H</span>（警惕 post-obstructive diuresis）；有的科室先单次导尿再测 PVRU，&gt;350ml 才留置。</li>
+        <li>疑可逆：写 <strong>「TWOC on xx/xx（24–48hr 后），PVRU ×1，&gt;350ml 重插」</strong>。</li>
+        <li>监测 CBC d/c、RFT；CSU × m'stix、c/st；± KUB（膀胱结石）；停 offending drugs；通便保证每日 BO；止痛。</li>
+        <li>BPH 未用 alpha blocker：<span class="dg">Xatral XL 10mg nocte</span>（BP 耐受时；体位性低血压、严重肝肾损害禁用）；用药下仍反复潴留 → BPH 手术指征。</li>
+        <li>TWOC 失败 / 纠正可逆因素后仍复发 → consult URO。</li>
+      </ul>
+    </div>
+    <div class="warn">AROU 别常规开 PSA——潴留本身可使 PSA 升至 20！疑骨转移（ALP 高、pancytopenia、症状）才可查：<strong>PSA &gt;100 对 CA prostate 特异性 99%</strong>。</div>
+  </div>
+</article>
+<article class="card" id="loin" data-kw="loin pain 腰痛 肾绞痛 renal colic stone pyelonephritis KUB NCCT voltaren PCN JJ stent hydronephrosis phlebolith">
+  <div class="card-head"><h3>腰痛（肾区）</h3><span class="en">Loin Pain</span><span class="badge">结石 90% 有镜下血尿</span><span class="pg">p.69</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>病因与评估</h4>
+      <ul>
+        <li>肾/输尿管结石、pyelonephritis、肿瘤、PCKD；muscle strain、rib #、zoster、radiculopathy、retroperitoneal fibrosis、pneumonia、AAA。</li>
+        <li>发热；renal colic（放射至耻骨上）、dysuria、血尿、浑浊尿、排石史、LUTS；腹查 + costovertebral tenderness。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>处理</h4>
+      <ul>
+        <li>CBC d/c、RFT、Ca/PO4、urate、clotting；MSU/CSU × m'stix、c/st；PVRU ×1；KUB。</li>
+        <li>紧急 <strong>NCCT A+P stone protocol</strong>（或紧急 USG 泌尿系统）。<span class="em">肾积水/输尿管积水 + urosepsis 或梗阻性 AKI → 紧急 URO（可能需急 PCN 或 JJ stent）</span>；其余阳性发现 routine consult/refer URO。</li>
+        <li>Panadol prn；Cr 无明显升高（如 &lt;120）可加 <span class="dg">PO Voltaren SR 100mg daily ×5/7 + PO Pantoloc 40mg daily ×5/7</span> 治肾绞痛（<span class="em">开固定疗程，勿开「永远」</span>）。</li>
+        <li>脓毒/UTI 症状/WCC 高：按既往尿培养给经验性抗生素。</li>
+      </ul>
+    </div>
+    <div class="tip"><strong>KUB 读片</strong>：沿输尿管走行追结石（不在走行上多为 phlebolith）：肾盂（L1/2 水平）→ 沿横突下行 → 沿骶髂关节稍向外 → 近坐骨棘转向内入膀胱。<strong>NCCT</strong>：尽量全程追输尿管（或移行点 + 上游扩张），至少确认无肾/输尿管积水；别忘查气腹、aorta/IVC、肠、肝、胆囊胆管、脾、胰、脊柱、腰大肌和腹壁！</div>
+  </div>
+</article>
+
+<article class="card" id="dysuria" data-kw="dysuria 尿痛 小便痛 UTI cystitis urethritis STI nitrite pyuria mstix augmentin septrin ESBL pyridium doxycycline">
+  <div class="card-head"><h3>排尿疼痛</h3><span class="en">Dysuria</span><span class="badge">含 m'stix 判读表</span><span class="pg">p.70</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>病因·评估·处理</h4>
+      <ul>
+        <li>Cystitis（UTI）、urethritis（STI）、结石、foley 刺激（非真 dysuria）。问发热、LUTS、血尿、排石、尿道分泌物、性史；查腹 + costovertebral tenderness。</li>
+        <li>MSU/CSU × m'stix、c/st；有 foley：换管，新球囊只充 10ml（减少 trigone 刺激）。</li>
+        <li>经验性抗生素（按既往尿培养）：Augmentin / ciprofloxacin / Septrin / gentamicin；ESBL 史 → ertapenem 或 meropenem；<span class="em">避免 nitrofurantoin（仅抑菌，其余为杀菌）</span>。</li>
+        <li>近期性接触/STI 征象：血 HBsAg、anti-HCV、anti-HIV、VDRL；首段尿/HVS × 淋病、chlamydia、trichomonas；+ <span class="dg">PO doxycycline ×1周</span> 或 <span class="dg">PO azithromycin ×1剂</span>；consult URO/GYN。</li>
+        <li>PO pyridium 对症（对 foley 刺激无效）。</li>
+      </ul>
+    </div>
+    <div class="tblwrap"><table class="dose">
+      <tr><th>m'stix 阳性</th><th>意义</th><th>行动</th></tr>
+      <tr><td>WBC（pyuria）</td><td>炎症过程，非特异（感染性或非感染性）</td><td>结合临床</td></tr>
+      <tr><td>Nitrite</td><td>菌尿（UTI vs 定植）；严格指征：有症状 / 孕妇 / 移植肾 / 近期泌尿操作</td><td>实践中 nitrite+ 或 c/st+ 通常即开抗生素</td></tr>
+      <tr><td>RBC（血尿）</td><td>UTI、结石、CA、GN、rhabdomyolysis（肌红蛋白尿）</td><td>相应查因</td></tr>
+      <tr><td>Sugar</td><td>糖尿</td><td>无 DM 史 → FG + HbA1c、监测 H'stix</td></tr>
+      <tr><td>Ketone</td><td>饥饿、AKA、DKA</td><td>加 IVF、监测 H'stix；血糖高或用 SGLT2i（即使血糖正常）→ 查 DKA（RG、VBG、BHBA、尿酮）</td></tr>
+      <tr><td>Protein</td><td>UTI、CKD、nephrotic syndrome</td><td>尿 c/st + UPCR；DM 查 UACR，微白蛋白尿可能需 ACEI</td></tr>
+    </table></div>
+  </div>
+</article>
+
+<article class="card" id="haematuria" data-kw="haematuria 血尿 gross microscopic clot retention 3-way 24Fr bladder washout irrigation transamin beetroot dysmorphic">
+  <div class="card-head"><h3>血尿</h3><span class="en">Haematuria</span><span class="badge crit">鲜红 + 血块最危险</span><span class="pg">p.71–72</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>病因与评估</h4>
+      <ul>
+        <li>近期器械操作（插 foley/FC）、UTI、结石、泌尿道恶性肿瘤、bleeding BPH、nephritic syndrome（镜下血尿 + 蛋白尿）、抗栓药/coagulopathy。</li>
+        <li>假阳性：食物色素（beetroot）、药物染色（pyridium、nitrofurantoin、rifampicin、phenytoin）、月经、肌红蛋白尿。</li>
+        <li>并发症：<strong>clot retention</strong>（AROU/堵管）、贫血。淡红 = 轻；暗红可为陈旧；<span class="em">鲜红带血块最令人担心</span>。</li>
+        <li>评估出血程度（vitals、Hb 降幅、血块）、发热、结石/潴留症状、腹查、PR 查前列腺、既往泌尿病史与抗栓药。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>肉眼血尿处理</h4>
+      <ul>
+        <li>插 foley 后轻度血尿可先观察，持续才查因。Chart I/O、血尿；CBC d/c、RFT、clotting，按需输血；MSU/CSU × m'stix、c/st、cytology；KUB ×1；PVRU ×1。</li>
+        <li><strong>PVRU &gt;350ml 或有血块</strong>：换 <span class="dg">3-way 24Fr 血尿导管</span> 接 BSB → bladder washout ± 之后全速 bladder irrigation。</li>
+        <li>停抗血小板（DAPT 先 consult）、停/逆转抗凝；consult URO（原因不明需 FC + CTU/USG）。</li>
+      </ul>
+    </div>
+    <div class="blk b-blue"><h4>镜下血尿处理</h4>
+      <ul>
+        <li>Chart I/O；CBC d/c、RFT、clotting；MSU/CSU × m'stix、c/st、镜检（dysmorphic RBC、casts）；UTI 解释不了 → consider consult/refer MED。</li>
+      </ul>
+    </div>
+    <div class="warn"><strong>血尿切勿开 Transamin！</strong>会诱发 clot retention！</div>
+    <div class="tip"><strong>Bladder washout 技巧</strong>：3-way 24Fr 导管；用膀胱针筒（50ml）无菌 NS <strong>快速</strong>冲入以冲散血块；确保回流量 ≥ 注入量；旋转导管头冲洗整个膀胱（不只前壁）；冲至淡血尿或清亮为止，冲不清 → 开 bladder irrigation。</div>
+  </div>
+</article>
+
+<article class="card" id="genitalia" data-kw="paraphimosis 嵌顿包茎 scrotal 阴囊 testicular torsion fournier epididymo-orchitis hydrocele D50 xylocaine cremasteric hernia">
+  <div class="card-head"><h3>男性生殖器问题</h3><span class="en">Paraphimosis / Scrotal Problems</span><span class="badge crit">Paraphimosis = 泌尿急症</span><span class="pg">p.73–74</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="flowwrap"><p class="flowcap">Paraphimosis 手法复位流程（重绘）</p><div class="flow">
+      <div class="fnode n-danger">包皮卡在冠状沟后无法复位<br><small>最常见原因：插 foley 后忘记复位包皮！痛 + 包皮水肿（无缩窄环的水肿不算）</small></div>
+      <div class="farr"></div>
+      <div class="fnode n-act">大量 xylocaine jelly（局麻 + 润滑）</div>
+      <div class="farr"></div>
+      <div class="fnode n-act">D50 浸湿纱布包裹阴茎 + 手法压迫 ± 冰袋<br><small>渗透压消肿 5–10 分钟</small></div>
+      <div class="farr"></div>
+      <div class="fnode n-act">手法复位：<strong>主力是把龟头推回去</strong>而非把包皮拉出来<br><small>可能要多试几次、用点力，痛但有效</small></div>
+      <div class="farr lbl"><span class="t">仍失败</span></div>
+      <div class="fnode n-danger">紧急 consult URO</div>
+    </div></div>
+    <div class="blk b-blue"><h4>阴囊疼痛/肿胀：评估</h4>
+      <ul>
+        <li>病因：hernia（痛/IO 症状 = 箝顿/绞窄）、<strong>Fournier's gangrene</strong>、testicular torsion/rupture、epididymo-orchitis / scrotal abscess、hydrocele、varicocele、睾丸肿瘤。</li>
+        <li>突发 vs 慢性、外伤史（torsion）、STD/尿道分泌物/DM（orchitis、abscess）、腹痛/IO 症状（箝顿疝）。</li>
+        <li><span class="em">即使一侧正常也要写双侧阴囊查体！</span>皮肤红/水疱/crepitus（<strong>水疱或 crepitus 警惕 Fournier's！</strong>）；肿胀能否「get above」、透光否；独立肿块/波动感；睾丸位置是否上提（torsion）；cremasteric reflex。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>处理</h4>
+      <ul>
+        <li>Fournier's gangrene：<span class="em">紧急 URO + 广谱抗生素（Meronem）+ stat</span>。</li>
+        <li>Epididymo-orchitis：<span class="dg">PO levofloxacin 500mg daily ×1–2周</span>，性活跃者加 PO doxycycline；疑 abscess 急 USG 阴囊（可能需引流）；查 FG、A1c。</li>
+        <li>Testicular torsion：紧急 URO（可能直接 OT 探查；多见年轻、外伤后、突发）。睾丸肿块/hydrocele/varicocele：routine URO。箝顿/绞窄疝：紧急 SUR；单纯疝 routine SUR。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="capd" data-kw="CAPD peritonitis 腹膜透析 浑浊 cloudy effluent tenckhoff exit site cefazolin ceftazidime IP heparin urokinase">
+  <div class="card-head"><h3>腹膜透析（CAPD）相关问题</h3><span class="en">CAPD Related Problems</span><span class="badge crit">透出液浑浊 = 按 peritonitis 治</span><span class="pg">p.75–76</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk b-red"><h4>Cloudy Effluent → CAPD Peritonitis</h4>
+      <ul>
+        <li>诊断：临床（发热、腹痛、透出液浑浊）+ <span class="dg">WCC ≥100/mm³ 且中性粒 &gt;50%</span> + 透出液培养阳性。</li>
+        <li>留透出液检查；septic workup；PD 液送 gram stain、culture、镜检、cell count。</li>
+        <li>快速冲洗 PDF 2L ×3 + <span class="dg">IP heparin 500–1000 units/L</span>；增至每日 4 袋（先问 MO）+ IP heparin。</li>
+        <li>无脓毒/发热：<span class="dg">IP cefazolin 1g daily + IP ceftazidime 1g daily + stat</span>；有脓毒/发热：<span class="dg">IV cefazolin + IV cefepime</span>（无尿者改 gentamicin）+ PO nystatin。</li>
+        <li>Chart I/O、体重、监测 RFT；复查 PD 液 WCC、gram smear、culture；看临床反应。</li>
+      </ul>
+    </div>
+    <div class="warn">腹痛/透出液浑浊也可能是其他急腹症（穿孔、appendicitis 等）！抗生素 1–2 天反应不佳 → 查 erect CXR/AXR（游离气/肠扩张）、CT。书中真实案例：按 peritonitis 治最后发现是箝顿疝 / 穿孔性阑尾炎。</div>
+    <div class="blk"><h4>出口处感染 / Tenckhoff 引流量低</h4>
+      <ul>
+        <li>Exit site infection：脓性分泌物、红 ± 硬/波动 → wound swab；按培养用药（ topical gentamicin cream、PO cloxacillin 500mg QID ×2周）；consult renal。</li>
+        <li>低流量原因：纤维蛋白块堵塞、内外打折（粪块压住）、高血糖降低渗透拉力。处理：H'stix → 高则 Actrapid；KUB 查打折 → 便秘给泻药、变换体位；堵塞 → renal team 冲洗 / IP heparin / IP urokinase / Tenckhoff revision。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="chestdrain" data-kw="chest drain 胸管 胸腔引流 pneumothorax PTX 气胸 haemothorax 血胸 swinging bubbling air leak suction BTS aspirate pleurodesis spigot subcutaneous emphysema">
+  <div class="card-head"><h3>胸管相关问题</h3><span class="en">Chest Drain Related Problems</span><span class="badge crit">大血胸 &gt;1.5L 或 &gt;200ml/hr×4hr</span><span class="pg">p.77–78</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>正常胸管状态</h4>
+      <ul>
+        <li>适应证：PTX、pleural effusion、empyema。正常：<strong>swinging</strong>（水柱波动）、underwater seal、PTX 者 bubbling；可接或不接 suction。</li>
+      </ul>
+    </div>
+    <div class="flowwrap"><p class="flowcap">不冒泡、不波动（No bubbling / No swinging）排查流程（重绘）</p><div class="flow">
+      <div class="fnode n-dec">原因：肺已全复张/积液已引空 · 堵管 · 打折 · 移位</div>
+      <div class="farr"></div>
+      <div class="fnode n-act">查病人：呼吸困难？SpO2？氧需求增加？<br>眼看有无堵塞/打折/脱出</div>
+      <div class="farr lbl"><span class="t">堵塞/打折</span></div>
+      <div class="fnode n-act">查皮下气肿（触诊 crepitus + CXR）<br><small>有皮下气肿：①解除堵/折 ②加 suction / 换更大胸管 ③stridor/desat → 需皮肤切开减压！</small></div>
+      <div class="farr"></div>
+      <div class="fnode n-act">CXR 确认管位 ± 肺复张情况</div>
+      <div class="farr lbl"><span class="t">临床好 + 肺全复张 + 管在位</span></div>
+      <div class="fnode n-end">拔胸管（需 pleurodesis 者保留）</div>
+    </div></div>
+    <div class="blk b-blue"><h4>Air Leak（bubbling）鉴别</h4>
+      <ul>
+        <li><strong>系统漏气</strong>：关 suction 后不冒泡不波动 → 查最外侧孔是否在胸腔内（CXR 上侧孔打断放射不透线）；捏紧出口处皮肤若冒泡停止 = 出口漏，可加缝线；查管路连接是否紧密。</li>
+        <li><strong>病人漏气</strong>：咳嗽/长句说话时加重；PTX 持续漏气 &gt;3–5 天 → CT thorax + consult CTS（可能有瘘）。</li>
+      </ul>
+    </div>
+    <div class="flowwrap"><p class="flowcap">BTS 2010 自发性气胸处理流程（原书 p.78 图重绘）</p><div class="flow">
+      <div class="fnode n-danger">Spontaneous Pneumothorax<br><small>双侧 / 血流动力学不稳 → 直接胸管引流</small></div>
+      <div class="farr lbl"><span class="t">年龄&gt;50 + 明显吸烟史 / 查体或 CXR 有基础肺病？</span></div>
+      <div class="fbranch">
+        <div class="fcol"><span class="flab no">NO → Primary PTX</span><div class="farr"></div>
+          <div class="fnode n-dec">肺门水平 &gt;2cm 和/或气促？</div>
+          <div class="fbranch">
+            <div class="fcol"><span class="flab no">否</span><div class="farr"></div><div class="fnode n-end">考虑出院<br>2–4 周后 OPD 复查</div></div>
+            <div class="fcol"><span class="flab yes">是*</span><div class="farr"></div><div class="fnode n-act">抽气：16–18G 套管<br>抽吸 &lt;2.5L</div><div class="farr"></div><div class="fnode n-dec">成功？（&lt;2cm 且气促改善）</div><div class="fbranch">
+              <div class="fcol"><span class="flab yes">是</span><div class="farr"></div><div class="fnode n-end">考虑出院<br>OPD 2–4 周复查</div></div>
+              <div class="fcol"><span class="flab no">否</span><div class="farr"></div><div class="fnode n-danger">胸管 8–14Fr<br>收住院</div></div>
+            </div></div>
+          </div>
+          <div class="fnode n-info" style="margin-top:8px"><small>*大 PTX 但症状轻者，部分病人可保守观察</small></div>
+        </div>
+        <div class="fcol"><span class="flab vio">YES → Secondary PTX</span><div class="farr"></div>
+          <div class="fnode n-dec">&gt;2cm 或气促？</div>
+          <div class="fbranch">
+            <div class="fcol"><span class="flab yes">是</span><div class="farr"></div><div class="fnode n-danger">胸管 8–14Fr<br>收住院</div></div>
+            <div class="fcol"><span class="flab mid">否 → 1–2cm？</span><div class="farr"></div><div class="fnode n-act">抽气 16–18G，&lt;2.5L</div><div class="farr"></div><div class="fnode n-dec">抽后 &lt;1cm？</div><div class="fbranch">
+              <div class="fcol"><span class="flab yes">是</span><div class="farr"></div><div class="fnode n-act">住院 · 高流量氧<br>观察 24hr</div></div>
+              <div class="fcol"><span class="flab no">否</span><div class="farr"></div><div class="fnode n-danger">胸管 8–14Fr<br>收住院</div></div>
+            </div></div>
+            <div class="fcol"><span class="flab blu">&lt;1cm</span><div class="farr"></div><div class="fnode n-act">住院 · 高流量氧<br>（疑氧敏感者除外）<br>观察 24hr</div></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    <div class="blk b-red"><h4>Haemothorax（血胸）</h4>
+      <ul>
+        <li><strong>看有无血块！有血块 = 新鲜出血</strong>（CA 病人的血性积液无血块、非急症）。并发症：desat（占位）、shock（纵隔移位 → 静脉回流减少）、贫血。</li>
+        <li><span class="dg">Obs Q1H ×4</span> 稳定后 Q4H；<span class="dg">大口径 32–36Fr 胸管</span>，chart 引流量；血流动力学支持 + 按需输血；CBC、clotting，维持 Plt&gt;50、INR&lt;1.5；无禁忌可用 Transamin。</li>
+        <li>大血胸（<span class="em">初始 &gt;1.5L，或持续 &gt;200ml/hr ×4hr</span>）→ <strong>紧急 consult CTS</strong>。</li>
+      </ul>
+    </div>
+    <div class="warn">出血再多也<strong>绝不 spigot 胸管</strong>！必须把血引出来，否则占位效应 → desat 或纵隔移位 → shock。</div>
+    <div class="note"><strong>Pleurodesis 指征</strong>：创伤性 PTX；复发性 PTX（首次对侧或第二次同侧）；双侧 PTX；secondary spontaneous PTX（有基础肺病）；自发血胸；持续 air leak；肺复张失败；高危职业（飞行员、司机）；妊娠。</div>
+  </div>
+</article>
+
+<article class="card" id="drains" data-kw="drain 引流管 pigtail redivac PCN PTC PTBD off shift flush aspirate dislodged locking purse string 拔管">
+  <div class="card-head"><h3>通用引流管管理</h3><span class="en">General Drain Management</span><span class="badge">拔管前四查 + 查管尖完整</span><span class="pg">p.79–80</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>类型与日常任务</h4>
+      <ul>
+        <li>外科引流：R/D（round drain）、Redivac；pigtail（脓肿/积液/腹水）；PTC/PTBD；PCN。胸管/胸膜 pigtail；foley / Paul's tube。</li>
+        <li>Aspirate（记录量和性状）/ flush（5ml NS，记录阻力）；shift（低流量时先外移再考虑拔）——<span class="em">见到侧孔即拔除（胸管要高度警惕、动作快！）；PCN/PTC/PTBD 不可 shift（位置固定）</span>；off（连日无流量或已脱出）；re-anchor（缝线松脱——先 flush/aspirate ± XR 确认未移位）。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>Off / Shift 前四查</h4>
+      <ul>
+        <li>① MO 写的确切医嘱（尤其多管时）② OT 记录（出口对应管尖位置、管尖是否术中剪过）③ 病人身份 ④ <span class="em">确认正确的那条管（别信床边袋标签！）</span></li>
+        <li>拔管后<strong>检查并记录管尖完整</strong>！边缘不规则 → 查是否术中剪过；否则 XR 找残留碎片。</li>
+        <li><strong>Locking pigtail</strong>：必须先剪断 tension line 才能解开末端环——切勿暴力拔（型号见操作记录）。</li>
+      </ul>
+    </div>
+    <div class="blk b-blue"><h4>拔管技术</h4>
+      <ul>
+        <li>Shift：多数可慢旋转「捽」出，不必剪锚定缝线。Off：多数不需缝合，Opsite + 加压敷料即可。</li>
+        <li><strong>拔胸管（每一步都记录）</strong>：先放 purse-string 缝线（胸膜 pigtail 不用，Opsite + 加压即可）→ Valsalva / 吸气末 / 呼气末（不配合者呼气相）拔管 → 立即收紧 purse-string 并张力下打结 → 记录 SpO2 和不适，开 obs Q1H ×4 + post-CXR 排 PTX。Shift 胸管：床旁备好拔管物资，见侧孔立即拔！</li>
+      </ul>
+    </div>
+    <div class="blk"><h4>常见问题</h4>
+      <ul>
+        <li><strong>PCN/PTC/PTBD 低流量</strong>：别忘了体内有内引流——能自行排尿且总尿量正常，PCN 低流量可正常；PTC/PTBD 低流量可为胆道梗阻缓解的好现象。MO 或会 spigot 试验内引流（出现 urosepsis/胆道脓毒征象立即接回床边袋！）。查堵/折/脱；flush 5ml NS 再抽：推不动 = 堵/折/脱；推得顺抽不出 = 管尖移位入腹腔；推顺、抽回注入量后遇阻力 = 通畅（没液可抽）。KUB/AXR 确认在位；PCN 查 CBC+RFT、PTC/PTBD 查 LFT；脓毒征象 → 紧急 URO/SUR 重置。</li>
+        <li><strong>高流量</strong>：查 I/O；术后早期突然快速增多 + 心动过速/低 BP → 查 CBC，可能再出血需 EOT！胆囊切除术后引流<strong>胆汁色 = 异常</strong>（排 bile leak / stump leak），监测 vitals、LFT（CT/ERCP 确诊）。电解质丢失按需补（PTBD 高胆汁流量 → 低 Na，用 NS 补）。</li>
+        <li><strong>脱出</strong>：确认真脱（有无流量、见侧孔否，不确定照 XR）；PCN/PTC/PTBD 脱出监测脓毒征象 + RFT/LFT 决定是否重置；普通外科引流脱出多无大碍，拔除即可；<span class="em">胸管脱出 → SpO2 监测 + 紧急 CXR 排 PTX！</span>仅缝线松、管在位 → 重缝一针。</li>
+        <li><strong>病人自拔</strong>：拔除剩余部分；查管尖完整，边缘不规则 → XR 找残留。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="cvc" data-kw="CVC central line 中心静脉导管 PICC hickmann port-a-cath HD catheter off removal sheath push pause heparin lock paired culture 抽血">
+  <div class="card-head"><h3>中心静脉导管管理</h3><span class="en">Central Venous Catheter Management</span><span class="badge">拔管按压 15–20 分钟</span><span class="pg">p.81–82</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>类型与用途</h4>
+      <ul>
+        <li>临时 HD 管（无皮下隧道，颈内/股静脉）；tunnelled（Hickmann）；PICC；port-a-cath。用途：抽血（haemat）、给药（inotropes、浓电解质、长程抗生素）、TPN、HD。</li>
+        <li>置管后 CXR：<span class="em">最重要排 PTX！</span>管尖应在 SVC/RA 交界；股静脉管尖在 common femoral vein 即可，不必达 IVC。</li>
+      </ul>
+    </div>
+    <div class="flowwrap"><p class="flowcap">拔 CVC（颈/股）或动脉鞘流程（重绘）</p><div class="flow">
+      <div class="fnode n-start">颈管：头低位；股静脉管/动脉鞘：平卧<br><small>整床抬高护自己的腰——要按很久！</small></div>
+      <div class="farr"></div>
+      <div class="fnode n-act">拆锚定缝线（通常 3 针）</div>
+      <div class="farr"></div>
+      <div class="fnode n-act">Valsalva / 吸气末 / 呼气末一次拔出<br>确认管尖完整</div>
+      <div class="farr"></div>
+      <div class="fnode n-danger">立即压迫出口 + 更近心端的血管入路点<br><span class="dg">按压 15–20 分钟</span><br><small>动脉鞘建议亲自按；带大量纱布备用——压不对可喷血！</small></div>
+      <div class="farr"></div>
+      <div class="fnode n-end">加压敷料 · 记录所有步骤 · obs Q1H ×4</div>
+    </div></div>
+    <div class="blk b-blue"><h4>经 CVC 抽血（好护理防感染/堵管）</h4>
+      <ul>
+        <li>抽血前停 IVF 3 分钟、TPN 5 分钟（防 drip arm effect）。</li>
+        <li>无菌操作，每腔备：chlorhexidine 消毒片 1、10ml 针筒 4（需氧瓶、厌氧瓶、NS 冲管、heparin 封管）、10ml NS、5ml heparin（HD 管用浓 heparin；haemat 病人用肝素盐水）。</li>
+        <li>接口用消毒片<strong>用力擦 15 秒</strong>；非血培养弃去首 5ml（血培养不必弃）。</li>
+        <li>抽完：<strong>push-pause-push-pause</strong> 10ml NS 冲管（湍流冲走血块/血小板/纤维蛋白）→ 5ml heparin 正压封管（快推的同时夹闭，防血液回流堵管）；记得夹管、勿敞口；有消毒帽就戴上。</li>
+      </ul>
+    </div>
+    <div class="tip"><strong>配对血培养</strong>（每个 CVC 腔 1 套 + 外周静脉 1 套）：各套<strong>采血量必须相等</strong>——接种量影响 time-to-positive，用于判断 line infection（决定是否拔管）；标明样本来自哪个腔（抗生素将灌注该腔）。</div>
+  </div>
+</article>
+
+<article class="card" id="rtpos" data-kw="RT position 胃管位置 NG tube confirm CXR pH gurgling feeding aspiration">
+  <div class="card-head"><h3>确认胃管位置</h3><span class="en">Confirm R/T Position</span><span class="badge crit">位置不对绝不开始喂食</span><span class="pg">p.83</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk b-red"><h4>确认方法与处理</h4>
+      <ul>
+        <li>方法：注气听 gurgling sound；胃抽吸物 pH；<strong>CXR</strong>。</li>
+        <li>位置不对：<span class="em">DO NOT START FEEDING</span>；不够深 → advance；打圈 → withdraw；否则重插后复查 CXR。</li>
+        <li>Better safe than sorry——喂错位置 = aspiration pneumonia！</li>
+      </ul>
+    </div>
+  </div>
+</article>
+</div><!-- /g-ward -->
+
+<div class="sect g-lab" id="s-lab"><span class="no">03</span><h2>化验异常 · Laboratory Abnormalities</h2><small>原书 p.84–110</small><span class="rule"></span></div>
+<div class="g-lab">
+<article class="card" id="anaemia" data-kw="anaemia Hb drop 贫血 血色素 transfusion 输血 red cell leucodepleted CMV irradiated lasix TACO ESA hyperleukocytosis">
+  <div class="card-head"><h3>贫血 / Hb 下降</h3><span class="en">Anaemia / Hb Drop</span><span class="badge crit">Hb&lt;7 输血 · 1–2天降≥1 查出血</span><span class="pg">p.84–85</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk b-blue"><h4>Hb 下降的处理思路</h4>
+      <ul>
+        <li>问病史：大手术？记录的出血事件？腹查 + PR 排 GI 出血；术后查引流和敷料渗血。<span class="em">OT 记录的失血量可被严重低估！</span></li>
+        <li>明晨复查 CBC + clotting；持续下降 → 输血维持 Hb&gt;7、Plt&gt;50、INR&lt;1.5；停抗血小板（DAPT 紧急问 cardiac）、停/逆转抗凝。</li>
+        <li>不明原因贫血且无既往检查、无出血源 → 贫血 workup（iron profile、B12/folate、retic、L/RFT、TFT、FOBT ×3），consider refer MED/GOPC。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>输血医嘱要点</h4>
+      <ul>
+        <li>指征：Hb&lt;7.0、持续失血、症状性贫血。<strong>每单位红细胞升 Hb 约 1g/dL</strong>。</li>
+        <li><span class="dg">1 单位红细胞 Q4H/单位</span>（有的科室 Q3H）；严重贫血/持续失血加量；不稳定（低 BP/心动过速）可加快至 Q1–2H。</li>
+        <li>输后复查 CBC、<strong>RFT（输血可致/加重高 K！）</strong>；Hb 不升 → 重新评估活动性出血！</li>
+        <li>输后 Lasix 防 TACO：<span class="dg">IV 20 或 40mg 一次</span>，SBP&lt;110 免给；脱水/BP 边缘不用；&gt;1U 可每单位 1 剂；输前已 APO → 输前 IV Lasix 40–60mg；CAPD 用额外 4.25% PDF Q2H 代替；HD 病人不太重可留到下次 HD 时输（免 Lasix）。</li>
+        <li>CKD 贫血：ESA 目标 Hb 10–11.5（先确保不缺铁）；<span class="em">Hb&gt;13 增加心血管风险</span>。移植候选人尽量避免输血！</li>
+      </ul>
+    </div>
+    <div class="warn"><strong>高 K + 贫血：先纠 K！</strong>非重度高 K 可与降 K 药（Resonium ± DI drip）同时输。<strong>Hyperleukocytosis（WCC 三位数）输血属禁忌——必须先 consult MO！</strong></div>
+    <div class="tblwrap"><table class="dose">
+      <tr><th>特殊血制品</th><th>指征（摘要）</th></tr>
+      <tr><td>Leucodepleted 红细胞</td><td>反复发热性非溶血输血反应（≥2 次）；重型 thalassaemia 定期输血；血液病；儿童肿瘤；防 CMV 等病毒传播（CMV 阴性 HIV 患者）；宫内输血</td></tr>
+      <tr><td>CMV 阴性血制品</td><td>妊娠期择期输血（分娩/流产/TOP 除外）；CMV 阴性异体干细胞移植受者；宫内输血；出生体重 &lt;1.5kg 新生儿。<span class="em">无 CMV 阴性血时不可扣住救命输血（leucodepleted 可替代）</span></td></tr>
+      <tr><td>Irradiated 细胞血制品<br><small>（防输血 GVHD）</small></td><td>严重先天性细胞免疫缺陷；异体造血干细胞移植；自体移植（采集前 ≥7 天至移植后 3 个月）；CAR-T；purine analogs（fludarabine 等）治疗至停药后 12 个月；抗 T 细胞治疗（ATG、alemtuzumab）至停药后 12 个月；宫内输血及曾宫内输血的新生儿追加输血至 6 月龄</td></tr>
+    </table></div>
+  </div>
+</article>
+
+<article class="card" id="plt" data-kw="thrombocytopenia platelet 血小板低 plt transfusion pseudo clumping MAHA DIC TTP HUS ITP APL ATRA schistocytes">
+  <div class="card-head"><h3>血小板减少</h3><span class="en">Thrombocytopenia</span><span class="badge crit">Pancytopenia + DIC = 想 APL！</span><span class="pg">p.86</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>思路</h4>
+      <ul>
+        <li>多数有已知原因（如血液科病人）。<strong>突发者</strong>想 pseudo-thrombocytopenia（血小板聚集）和药物性：复查 CBC（用 citrate 管）、PBS、近期 heparin/抗生素/抗癫痫药。</li>
+        <li>警惕 MAHA（DIC/TTP/HUS）：PBS（schistocytes）、retic、LDH、haptoglobin、非结合胆红素、clotting、RFT。</li>
+        <li><span class="em">ITP、SLE、TTP、HUS、DIC 除非危及生命的出血，一般不输血小板！</span></li>
+        <li>问神经症状和近期外伤/头部碰撞——<strong>无论多轻微</strong>，低血小板仍有 ICH 风险：chart GCS + 瞳孔、紧急 CT brain、neuro-obs。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>输血小板指征与医嘱</h4>
+      <ul>
+        <li><span class="dg">Plt&lt;10×10⁹/L</span>；<span class="dg">&lt;20 伴发热</span>；<span class="dg">&lt;50 伴出血或侵入性操作前</span>；<span class="dg">&lt;100 眼科/神经手术前</span>；疑血小板功能障碍 + 活动出血/操作前。</li>
+        <li>常用医嘱：<span class="dg">4 或 6 单位血小板 full rate</span>。每单位升 Plt 约 7–10×10⁹/L。</li>
+        <li>成分输血（血小板、FFP 等）无需重新 T&amp;S——只要本院 lifetime 内做过一次！</li>
+      </ul>
+    </div>
+    <div class="warn"><strong>Pancytopenia + DIC 必须想 APL（急性早幼粒白血病）！</strong>紧急找血液病理医生看 PBS → 立即给 ATRA。</div>
+  </div>
+</article>
+
+<article class="card" id="inr" data-kw="INR elevated warfarin 华法林 凝血 reversal vitamin K FFP PCC beriplex CYP inhibitor bleeding">
+  <div class="card-head"><h3>INR 升高</h3><span class="en">Elevated INR</span><span class="badge">含 warfarin 逆转决策表</span><span class="pg">p.87–88</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>「异常」INR 的思路</h4>
+      <ul>
+        <li>先查是否用 warfarin：是 → 目标 INR 2–3（机械二尖瓣 2.5–3.5）。否且严重异常（如 &gt;8）→ 考虑化验误差/溶血样本：确认无活动出血，紧急复查 clotting——<strong>多为假警报</strong>。</li>
+        <li>肝酶：肝合成凝血因子，肝病可升 INR。新药：与 warfarin 相互作用（CYP 抑制剂）；抗生素可延长 INR（如 Sulperazon）。</li>
+        <li>常见 CYP 抑制剂：erythromycin、ketoconazole、cimetidine、amiodarone、clarithromycin、verapamil、diltiazem、西柚汁。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>通用处理</h4>
+      <ul>
+        <li>评估 vitals、找出血源；明晨复查 CBC（Hb 降幅）+ clotting，原因不明加 LFT / mixing study。</li>
+        <li><span class="em">禁 IM 注射 / 动脉穿刺（如股静脉抽血误穿动脉）</span>；停抗血小板和抗凝（warfarin 超标即停；<strong>ACS 的 DAPT 不可自行停，出血通知 MO</strong>）。</li>
+        <li>非 warfarin、无出血：监测 INR，考虑 PO/IV vit K1；非 warfarin、INR&gt;1.5、活动出血：<span class="dg">FFP 4 单位 full rate</span>。</li>
+      </ul>
+    </div>
+    <div class="tblwrap"><table class="dose">
+      <tr><th>INR</th><th>出血？</th><th>Warfarin 逆转建议（原书表重绘）</th></tr>
+      <tr><td>&lt;4.5</td><td>无</td><td>减量或漏服数剂，每日测 INR 直至回到治疗范围</td></tr>
+      <tr><td>4.5–8</td><td>无</td><td>无出血危险因素：漏服数剂（每日 INR）；有危险因素：低剂量 <span class="dg">PO vitamin K 1.0–2.5mg</span></td></tr>
+      <tr><td>≥8</td><td>无</td><td>无危险因素：2013 Australasian 建议 PO vit K 3.0–3.5mg（Harrison's 2.5–5mg，但无证据降低出血风险；2018 ASH 无建议）；有危险因素：<span class="dg">PCC 15–30 IU/kg</span>（PWH 无 PCC → 改 FFP）</td></tr>
+      <tr><td>≥2.0</td><td>明显出血</td><td><span class="dg">Vitamin K 5–10mg IV</span> 或 <span class="dg">PCC 35–50 IU/kg IV</span> → 无 PCC 则血浆 15ml/kg</td></tr>
+      <tr><td>任何</td><td>危及生命</td><td><span class="dg">FFP 2U 快速输注，输完 15 分钟查 INR；仍 ≥1.5 → 再 2U，重复至 INR≤1.5</span> + <span class="dg">Vitamin K 10mg IV（10–20 分钟缓推）</span> + 停 warfarin</td></tr>
+    </table></div>
+    <div class="tip">避免大剂量 vitamin K（半衰期长，之后难以重新调 warfarin）；IV 最好 1mg 1mg 给（除非真正危及生命）。需快速逆转或有容量过负荷风险（肾衰）时 PCC 优于 FFP。Beriplex 是 4 因子 PCC（II/VII/IX/X）；3 因子 PCC 缺 VII，仍须补 FFP。</div>
+  </div>
+</article>
+
+<article class="card" id="ddimer" data-kw="D-dimer PE DIC CTPA Virchow thrombosis S1Q3T3 fibrinogen 肺栓塞">
+  <div class="card-head"><h3>D-dimer 升高</h3><span class="en">Elevated D-dimer</span><span class="badge">重要鉴别：PE、DIC</span><span class="pg">p.89</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>病因与原则</h4>
+      <ul>
+        <li>血栓栓塞（动脉：ACS、CVA、急性肢体缺血；静脉：DVT、PE；DIC）、溶栓治疗、炎症（sepsis、术后/创伤）、CA、肝病（FDP 清除减少）、nephrotic syndrome、妊娠。</li>
+        <li><span class="em">D-dimer 非特异，只用于低危病人排除 PE——除非①打算据此约 CTPA ②怀疑 DIC，否则不要开！</span></li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>处理</h4>
+      <ul>
+        <li>评估出血/血栓征象。有 PE 征象 → 考虑紧急 CTPA。危险因素（Virchow 三要素）：制动、妊娠、OCP/雌激素、CA、nephrotic、thrombophilia/APLS、既往 DVT/PE。</li>
+        <li>PE 线索：不明原因 desat / 窦速；pleuritic 胸痛、SOB、咯血、小腿压痛/肿胀。</li>
+        <li>ECG：窦速、右心负荷（右轴偏、逆钟向转位、RVH、RBBB、右侧+下壁 TWI、S1Q3T3——不敏感）。</li>
+        <li>有出血症状：CBC、clotting、<strong>fibrinogen（查 DIC）</strong>。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+<article class="card" id="troponin" data-kw="troponin TnI TnT CK elevated 心肌酶 ACS STEMI NSTEMI unstable angina PCI thrombolysis aspirin plavix clexane TNG de winter wellens sgarbossa ECG ST elevation">
+  <div class="card-head"><h3>心肌酶升高（TnI / TnT / CK）</h3><span class="en">Elevated TnI / TnT / CK</span><span class="badge crit">ACS = 3 项中占 2 项</span><span class="pg">p.90–94</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk b-blue"><h4>TnI 高 = ACS？</h4>
+      <ul>
+        <li><strong>ACS 诊断：3 项中 2 项</strong>——胸痛、心肌酶升高、系列 ECG ST/T 动态改变。DM/老人/女性可为 silent MI / 不典型（问 SOB、N/V、出汗）。</li>
+        <li>中-高度怀疑 ACS 必须<strong>同时系列查 TnI 和 CK ± LDH</strong>（峰谷时间不同）。升高顺序：<strong>myoglobin → troponin → CKMB → AST → LDH（MTCAL）</strong>。</li>
+        <li>TnI 升高的其他原因：stable angina、慢性心衰、myocarditis、cardiomyopathy、arrhythmia（尤其心动过速）、PE、呼衰、sepsis、肾衰。<span class="em">hsTnI 300+ 很常见于上述原因；系列不翻倍且峰值 &lt;400 不担心大面积梗死</span>。</li>
+        <li>CK 升高：ACS、<strong>rhabdomyolysis</strong>（肌痛 + AKI + 肌红蛋白尿 → IVF 水化）、myositis、肾衰、近期运动。</li>
+      </ul>
+    </div>
+    <div class="flowwrap"><p class="flowcap">心肌标志物动力学曲线（原书 p.90 图重绘，纵轴 = ×正常上限）</p>
+      <svg viewBox="0 0 700 320" role="img" aria-label="心肌酶随时间变化曲线" style="width:100%;min-width:560px;height:auto;display:block">
+        <g stroke="#d8d2c2" stroke-width="1">
+          <line x1="60" y1="270" x2="660" y2="270"/><line x1="60" y1="233.3" x2="660" y2="233.3"/><line x1="60" y1="196.6" x2="660" y2="196.6"/><line x1="60" y1="159.9" x2="660" y2="159.9"/><line x1="60" y1="123.2" x2="660" y2="123.2"/><line x1="60" y1="86.5" x2="660" y2="86.5"/><line x1="60" y1="50" x2="660" y2="50"/>
+        </g>
+        <g font-size="11" fill="#6b7280" font-family="inherit">
+          <text x="50" y="274" text-anchor="end">1</text><text x="50" y="237" text-anchor="end">2</text><text x="50" y="200" text-anchor="end">3</text><text x="50" y="163" text-anchor="end">4</text><text x="50" y="127" text-anchor="end">5</text><text x="50" y="90" text-anchor="end">6</text><text x="50" y="54" text-anchor="end">7</text>
+          <text x="60" y="288" text-anchor="middle">0</text><text x="145.7" y="288" text-anchor="middle">1</text><text x="231.4" y="288" text-anchor="middle">2</text><text x="317.1" y="288" text-anchor="middle">3</text><text x="402.9" y="288" text-anchor="middle">4</text><text x="488.6" y="288" text-anchor="middle">5</text><text x="574.3" y="288" text-anchor="middle">6</text><text x="660" y="288" text-anchor="middle">7</text>
+          <text x="360" y="308" text-anchor="middle" font-size="12">梗死后天数（days from onset of infarction）</text>
+          <text x="16" y="160" font-size="12" transform="rotate(-90 16 160)" text-anchor="middle">× 正常上限（ULN）</text>
+        </g>
+        <line x1="60" y1="270" x2="660" y2="270" stroke="#13293d" stroke-width="1.5"/>
+        <line x1="60" y1="50" x2="60" y2="270" stroke="#13293d" stroke-width="1.5"/>
+        <g fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+          <polyline stroke="#b45309" points="60,270 102.9,149 145.7,215 188.6,262.7 231.4,270"/>
+          <polyline stroke="#177a3d" points="60,270 145.7,145.3 231.4,226 291,270"/>
+          <polyline stroke="#f0a11c" points="60,270 145.7,226 231.4,174.6 317.1,189.3 402.9,211.3 488.6,229.6 574.3,248 617.1,262.7"/>
+          <polyline stroke="#1d4ed8" points="60,270 145.7,248 231.4,215 317.1,178.3 386,174.6 488.6,196.6 574.3,218.6 660,233.3"/>
+          <polyline stroke="#c026d3" points="60,270 145.7,112.2 231.4,211.3 317.1,248 402.9,255.3 574.3,259 660,262.7"/>
+          <polyline stroke="#cf2e21" points="60,270 145.7,76.6 231.4,130.6 317.1,141.6 402.9,152.6 488.6,167.3 574.3,182 660,196.6"/>
+        </g>
+        <g font-size="12" font-weight="600">
+          <text x="88" y="138" fill="#b45309">Myoglobin</text>
+          <text x="152" y="168" fill="#177a3d">CK-MB</text>
+          <text x="238" y="163" fill="#c47f0a">AST</text>
+          <text x="392" y="163" fill="#1d4ed8">LDH</text>
+          <text x="330" y="243" fill="#c026d3">Troponin I</text>
+          <text x="497" y="156" fill="#cf2e21">Troponin T</text>
+        </g>
+      </svg>
+    </div>
+    <div class="blk b-violet"><h4>ECG 判读：NSTEMI vs STEMI</h4>
+      <ul>
+        <li><strong>UA/NSTEMI</strong>：心内膜下缺血 → 侧壁导联（I、II、V4–6）水平/下斜型 ST 压低（上斜型非特异）。ST 压低和 TWI <span class="em">不指示缺血部位</span>——局限性 ST 压低多为 STEMI 的镜像改变！<strong>弥漫 ST 压低 + aVR STE = 左主干/LAD 闭塞 → primary PCI</strong>。不确定 → Q4H 复查 ECG 看动态。</li>
+        <li><strong>STEMI（ACC/AHA J 点抬高，2 个相邻导联）</strong>：男 &lt;40 岁 V2–3 ≥2.5mm；男 ≥40 岁 V2–3 ≥2mm；女性 V2–3 ≥1.5mm；其余导联均 ≥1mm。</li>
+        <li>STE 是否 STEMI：看急性形态变化、hyperacute/倒置 T、病理性 Q、对侧镜像压低；不确定 → <span class="dg">Q15min 复查 ECG</span>。其他 STE 原因：pericarditis、high takeoff、LV aneurysm、LVH、LBBB、Brugada（少有「新发」STE）。LVH/LBBB 的 STE 与 QRS 反向（V1–3 深 S + STE）：仅当幅度 &gt;深 S 的 1/6，或出现在 V4–6（与 QRS 同向）才有意义。</li>
+        <li>定位与镜像：前壁 V1–4 ↔ 下壁压低；侧壁 V5–6/aVL ↔ 下壁压低（高侧壁可仅 aVL STE + III 压低！）；下壁 II/III/aVF ↔ 侧壁压低。</li>
+        <li>下壁 STEMI 查 RCA 其他地盘：<strong>Posterior STEMI</strong>（V1–3 水平 ST 压低 + V2–3 高宽 R &gt;30ms + 直立 T；V7–9 病理性 Q/STE 不敏感）；<strong>RV MI</strong>（低血压、右侧 ECG 尤其 V4R、echo → <span class="em">补液！IV nitrate 和 morphine 禁用</span>）；心动过缓/传导阻滞。鉴别：A 型主动脉夹层累及 RCA 开口。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>STEMI equivalents（= occlusion MI，需 primary PCI）</h4>
+      <ul>
+        <li>NSTEMI + BP/P 不稳，或最大药物治疗下持续/反复心绞痛。</li>
+        <li>新发 LBBB + BP/P 不稳或 APO，或满足 Sgarbossa 标准；新发 RBBB+LAFB（近端 LAD）。</li>
+        <li>de Winter 复合波（胸导联高尖对称 T + J 点上斜型 ST 压低 &gt;1mm，aVR 镜像 STE）：多为 LAD。</li>
+        <li>aVR STE + 弥漫 ST 压低：左主干/近端 LAD。Wellens' A/B 型（V2–3 双相/倒置 T）：近端 LAD——<span class="em">出现在无痛的再灌注期！</span></li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>UA / 非闭塞性 MI 处理</h4>
+      <ul>
+        <li>卧床、cardiac monitor、SpO2 监测（保持 &gt;92%）、BP/P Q4H（防机械并发症）。</li>
+        <li>系列 TnI（Q4–6H）至峰值（估梗死面积供 PCI 规划；峰值后下降即安心）；CBC d/c（排 type 2 MI）、clotting、RFT、FG、FL、HbA1c。无痛不必再查 ECG；疼痛加重或 TnI 极高（如 &gt;10000）→ ECG 排再闭塞。</li>
+        <li><span class="dg">TNG 500mcg 舌下 Q5–15min ×1–3 prn</span>；持续缺血/HF/HTN：<span class="dg">IV isosorbide dinitrate 2–10mg/hr（保持 SBP&gt;100）</span>；<span class="em">近期用 sildenafil 或 RV MI 禁用</span>。</li>
+        <li>（MO 决定）DAPT ×12 个月 + LMWH：<span class="dg">嚼服非包衣 aspirin 325mg stat → 80mg daily</span>（PPI 保护）；<span class="dg">Plavix 300mg stat → 75mg daily</span>；<span class="dg">Clexane 1mg/kg SC Q12H + stat（常 40mg；CrCl&lt;30 改 Q24H）</span>。</li>
+        <li><span class="dg">Lipitor 80mg daily + stat</span>（稳定斑块，不论 LDL）。稳定后二级预防（先排急性心衰）：<span class="dg">Betaloc 25mg BD + stat（RV MI 禁用）</span>、<span class="dg">Losartan 25mg daily + stat（耐受加至 50mg）</span>。Consult AMI nurse 风险分层。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>STEMI / equivalents：上述全部 + 启动 primary PCI</h4>
+      <ul>
+        <li>起病 12hr 内（持续缺血可至 24hr）血运重建；<span class="dg">primary PCI 90 分钟内</span>，否则溶栓（TNK，注意禁忌）。抗血小板/抗凝禁忌者也不适合 PCI/溶栓（PCI 需持续肝素化 + 支架后 DAPT×12 月）。</li>
+        <li><strong>Post-PCI</strong>：监测症状、CK（再灌注后峰 4–8hr vs 未灌注 12hr）、<span class="dg">ECG Q8H ×3</span>（再灌注 60–90min 最差导联 STE 回落 &gt;50%；未达标 → rescue PCI！再灌注后可现加速性室性自主心律）。</li>
+        <li><span class="em">恢复早期避免 NSAID/激素（动脉瘤和心肌破裂风险）</span>；监测桡动脉伤口。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="abg" data-kw="ABG VBG blood gas 血气 respiratory acidosis alkalosis metabolic acidosis HAGMA NAGMA KULT anion gap lactate NaHCO3 BiPAP ventilator NIV T2RF">
+  <div class="card-head"><h3>血气异常</h3><span class="en">Blood Gas Abnormalities</span><span class="badge">先分清 ABG 还是 VBG</span><span class="pg">p.95–96</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk b-blue"><h4>第一步：ABG 还是 VBG？</h4>
+      <ul>
+        <li>化验单可能不标或标错——看 O2 saturation：低但采样时无对应 desat（核对当时 SpO2）→ 是 VBG。</li>
+        <li>VBG 只有代谢参数（pH、HCO3、BE）有意义，忽略 pO2/pCO2/Sat。<span class="em">例外：VBG pH 低但 HCO3/BE 不低 → 怀疑呼吸性碱中毒误判？pCO2 很高（如 &gt;10）时抽 ABG 确认！</span></li>
+        <li>ABG 要结合采样情境解读：desat 时？当前呼吸机/BiPAP 设置下？还是撤机过程中？</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>呼吸性酸中毒（= T2RF，通气不足）</h4>
+      <ul>
+        <li>需要通气支持（NIV vs 插管）。撤机 ABG 异常 → 回到撤机前设置。</li>
+        <li>AECOPD 上 NIV 后仍呼酸 → <strong>call MO！</strong>鉴别：面罩漏气、管路漏气、过度给氧（失去 hypoxic drive）、IPAP 不足、上机时间不够（最多等 1–2hr）；都优化过 = NIV 失败 → 尽快插管！</li>
+        <li>其他情况可调：<span class="dg">RR +2（至 20）、IPAP +2（至 20）或 TV +50ml（至 8ml/kg 理想体重）</span>，1–2hr 后复查 ABG。未上机 → call MO 与病人家属谈插管或 BiPAP。</li>
+        <li>典型初始呼吸机设置：SIMV；RR 12–16、TV 6–8ml/kg IBW（约 400–500ml）、FiO2 从 1.0 下调保持 SpO2&gt;92%、PEEP 5；I:E 1:2（阻塞性 1:3，ARDS 等顺应性差 1:1.5）。镇静：Dormicum ± morphine（「M&amp;M」各 45mg in 45ml NS 从 1ml/hr 起，SBP&lt;90 停，±1ml/hr 调）。上机 1hr 复查 ABG。</li>
+        <li>BiPAP（T2RF 呼酸）：<span class="dg">IPAP 14 / EPAP 4 / RR 14 / FiO2 0.4</span>（RR 只是 backup，病人须清醒），1hr 复查 ABG。CPAP 用于 APO 或 OSA。</li>
+      </ul>
+    </div>
+    <div class="warn"><strong>呼酸切勿给 NaHCO3！</strong>纠 pH 会进一步抑制呼吸驱动，且 HCO3 代谢成更多 CO2！<strong>NIV 禁忌（须插管）ABCDE</strong>：A 固定上气道梗阻/分泌物过多；B 呼吸停止/将停、未引流 PTX；C 低血压/心律失常/心跳骤停；D GCS&lt;8（不能保护气道）；E 面部创伤/烧伤。</div>
+    <div class="blk"><h4>呼吸性碱中毒（= 过度通气）</h4>
+      <ul>
+        <li>在机：IPAP −2 或 TV −50ml 或 RR −2，1hr 后复查 ABG 防矫枉过正；不在机：劝病人别过度换气。</li>
+      </ul>
+    </div>
+    <div class="warn"><strong>Asthma 急性发作预期是低 pCO2</strong>（拼命呼吸）——<span class="em">pCO2「正常」是重症将进展 T2RF 的警号！</span></div>
+    <div class="blk b-violet"><h4>代谢性酸中毒</h4>
+      <ul>
+        <li>AG = Na − Cl − HCO3（正常 4–12）或 Na + K − Cl − HCO3（8–16）。AG 可单独开化验！</li>
+        <li><strong>HAGMA「KULT」</strong>：Ketoacidosis（DKA/AKA/饥饿）；Uraemia；Lactate（shock、缺氧、seizure、sepsis、器官缺血、metformin）；Toxin（salicylates、methanol、ethylene glycol、paraldehyde、toluene）。</li>
+        <li><strong>NAGMA</strong>：GI 丢 HCO3（腹泻、高流量引流/造口）；肾丢 HCO3（type 2 RTA）；排酸障碍（type 1/4 RTA、肾灌注不足）。</li>
+        <li>HAGMA：查 BHBA、尿酮、lactate ± 血/尿毒理。酮酸 → 补液（DKA 见 H'stix 专题）；乳酸酸中毒 + 腹痛 → CT（血管造影）排 ischaemic bowel；用 metformin → 停药并在 CMS 标 MALA 药物不良反应。</li>
+        <li>NAGMA：查 I/O，用平衡晶体（Hartmann/Plasmalyte，<span class="em">不是 NS</span>）；GI 丢失解释不了 → 查 RTA（尿 pH、尿 AG）。</li>
+        <li>代酸给 NaHCO3 指征：<span class="dg">pH&lt;7.15，或 pH&lt;7.25 合并 AKI</span>（可减少 RRT 使用）。</li>
+      </ul>
+    </div>
+    <div class="blk"><h4>代谢性碱中毒</h4>
+      <ul>
+        <li>病因：容量（氯）丢失（呕吐、高 R/T 流量、diuretic、Bartter）；皮质醇/醛固酮增多（Cushing's、hyperaldo）；严重低 K；碱摄入过多。</li>
+        <li>NS 补容量（多数为 chloride-responsive）；查 RFT 纠低 K；saline 无效 → 尿 Cl ± ARR、LDDST。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+<article class="card" id="hypona" data-kw="hyponatraemia sodium 低钠 SIADH fluid restriction NaCl tablet osmotic demyelination ODS 125 135">
+  <div class="card-head"><h3>低钠血症</h3><span class="en">Hyponatraemia</span><span class="badge crit">纠钠 &lt;6–8mM/24hr</span><span class="pg">p.97–98</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk b-blue"><h4>要点</h4>
+      <ul>
+        <li>正常 135–145 mmol/L；通常 <span class="dg">&lt;125 或有症状</span>才治。多数无症状——<strong>有症状者危险得多</strong>（Na/渗透压快速变化 → 脑细胞肿胀或皱缩）。</li>
+        <li>评估：最重要排<strong>症状性低钠</strong>（问神经症状）；容量状态；排 drip arm（看整份结果）。</li>
+        <li>假性低钠：稀释性（高血糖）、hyperglobulinaemia（如 multiple myeloma）。</li>
+      </ul>
+    </div>
+    <div class="flowwrap"><p class="flowcap">按容量状态分流处理（重绘）</p><div class="flow">
+      <div class="fnode n-start">低钠 · 评估容量状态<br><small>有症状：neuro-obs Q4H ± CT brain + consult ICU<br>查血渗透压、TFT、AM cortisol（尤其 euvolaemic）+ 配对尿渗透压/尿 Na · RFT Q12H</small></div>
+      <div class="farr"></div>
+      <div class="fbranch">
+        <div class="fcol"><span class="flab no">Hypovolaemic（干）</span><div class="farr"></div><div class="fnode n-info">GI 丢失（呕吐/腹泻）<br>皮肤不显性丢失<br>肾丢失：diuretics、盐皮质激素缺乏</div><div class="farr"></div><div class="fnode n-act">NS IVF（速率看脱水程度）<br>DM 病人可用 ½:½（ basically 不含 D5 即可）</div></div>
+        <div class="fcol"><span class="flab mid">Euvolaemic</span><div class="farr"></div><div class="fnode n-info">SIADH（排除性诊断！）<br>hypocortisolism、甲减<br>IVF 过多 / primary polydipsia / beer potomania</div><div class="farr"></div><div class="fnode n-act">NaCl 口服片 + FR &lt;1–1.2L（SIADH）<br><span class="dg">900mg/片：900mg BD/TDS ×3/7 起</span><br>按需加至 1800/2700mg</div></div>
+        <div class="fcol"><span class="flab yes">Hypervolaemic（湿）</span><div class="farr"></div><div class="fnode n-info">CHF、cirrhosis<br>nephrotic syndrome<br>严重肾衰</div><div class="farr"></div><div class="fnode n-act">治病因 + FR + 低盐<br><span class="dg">IV Lasix 40mg Q8H</span><br>（BP 边缘 20mg Q8H/Q12H）<br>cirrhosis 加 Aldactone</div></div>
+      </div>
+    </div></div>
+    <div class="warn"><strong>纠正速度 &gt;10mM/day → osmotic demyelination syndrome（ODS）！</strong>筛化验时注意 Na 趋势——每日差 &gt;10mM 即警报；查神经症状，减慢甚至逆转纠正！</div>
+    <div class="tip">轻度低容量与等容量难分：urea:Cr 比值可帮忙；拿不准就先别 IVF 也别 FR，只给 NaCl 片。真性（低渗性）低钠时身体应抑制 ADH 并保钠：尿渗透压 &lt;100、尿 Na &lt;20；若尿渗透压 &gt;100 或尿 Na &gt;20 → 肾脏问题或 ADH 不适当分泌。</div>
+  </div>
+</article>
+
+<article class="card" id="hyperna" data-kw="hypernatraemia 高钠 dehydration DI lithium 150 half normal D5 cerebral oedema">
+  <div class="card-head"><h3>高钠血症</h3><span class="en">Hypernatraemia</span><span class="badge">&gt;150 才治 · 降钠 &lt;6–8mM/day</span><span class="pg">p.99</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk b-red"><h4>处理（病人多数是脱水）</h4>
+      <ul>
+        <li>有症状：neuro-obs Q4H ± CT brain、consult ICU。</li>
+        <li>停 diuretics 和 NaCl 片；review 罪魁药物：lithium（DI）、Tazocin/Timentin（高钠负荷）。</li>
+        <li>补液 <span class="dg">IVF Q6H 或 Q8H</span>：<span class="em">避免 NS</span>；用 ½:½ 或 D5（血糖控制差者尽量不用 D5）；速率按容量状态和病史（如 CHF）定。</li>
+        <li>监测 RFT Q8–12H，目标降 Na &lt;6–8mM/day；用 D5 时监测 H'stix。</li>
+        <li>查病因：H'stix（DKA/HHS）、血钙（hyperCa）、血/尿渗透压（DI）。</li>
+      </ul>
+    </div>
+    <div class="warn"><strong>纠正速度 &gt;10mM/day → cerebral oedema（脑水肿）！</strong>注意每日 Na 趋势，查神经症状，减慢或逆转纠正。</div>
+  </div>
+</article>
+
+<article class="card" id="hypok" data-kw="hypokalaemia potassium 低钾 补钾 syrup KCl slow K baby K conc K U wave torsades replacement">
+  <div class="card-head"><h3>低钾血症</h3><span class="en">Hypokalaemia</span><span class="badge">正常 3.5–5.0 · ACS/心律失常保持 K&gt;4.0</span><span class="pg">p.100</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk b-blue"><h4>ECG 与评估</h4>
+      <ul>
+        <li>PR 延长、T 低平、<strong>U 波明显</strong> ± 快速性心律失常。<span class="dg">K&lt;2.0 或 ECG 改变 → cardiac monitoring ± consult ICU</span>。</li>
+        <li><span class="em">先仔细核对是否已经补过 K、抽血时间与补钾的先后！</span>明显低钾（&lt;3.0）补后复查 RFT；补了仍低 → 查 Mg 和 VBG。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>补钾方案（houseman 一年做得最多的事）</h4>
+      <ul>
+        <li>能口服就口服：<span class="dg">PO KCl syrup 2g Q2H ×1–3 剂</span>（化疗/口腔或胃肠溃疡者避免 syrup K；替代 Slow K 600mg 片——起效慢如其名）。</li>
+        <li>不能口服或 K&lt;2.5 考虑 IV：<strong>baby K / conc K</strong>（刺激静脉、可致血栓性静脉炎）——<span class="dg">10mmol K in 100ml water 1hr 内 ×1</span> 或 <span class="dg">20mmol in 100ml water 2hr 内 ×1</span>。</li>
+        <li>加 K 入 IVF 不推荐，除非设停药日期（如 10mmol in 500ml NS Q8H ×1 天），否则没人记得停容易补过头。</li>
+        <li><span class="em">IV KCl 上限 40mmol/hr、80mmol/day</span>。IV conc K 含 K 量比 1 剂 syrup 还少（只是快）——K&lt;2.5 快速 IV 后记得再给 syrup KCl 2g ×3！</li>
+      </ul>
+    </div>
+    <div class="tblwrap"><table class="dose">
+      <tr><th>制剂</th><th>含 K 量</th><th>预期升幅</th></tr>
+      <tr><td>Syrup KCl 2g</td><td>27 mmol</td><td>≈0.3 mmol/L</td></tr>
+      <tr><td>Slow K 600mg</td><td>8 mmol</td><td>≈0.1 mmol/L</td></tr>
+      <tr><td>IV KCl 10mmol</td><td>10 mmol</td><td>≈0.13 mmol/L</td></tr>
+    </table></div>
+    <div class="tip"><strong>先看 Cr！</strong>肾功能决定能否排 K。肾病未透析：谨慎补（K&lt;3.0 给 syrup 0.5–1g ×1）；CAPD：补至正常（泰国小样本 RCT 示可减少 CAPD peritonitis）；<strong>HD：几乎从不补</strong>（可复查 RFT，仍 &lt;2.5 或 ECG 改变才给 syrup 0.5–1g ×1）。NPO（尤其外科）可开「NPO except Syrup KCl」（连 NPOEM 都不用）。</div>
+  </div>
+</article>
+
+<article class="card" id="hyperk" data-kw="hyperkalaemia 高钾 potassium resonium calcium gluconate DI drip actrapid D50 sine wave peaked T HD 降钾">
+  <div class="card-head"><h3>高钾血症</h3><span class="en">Hyperkalaemia</span><span class="badge crit">K&gt;6.5 先给 Ca gluconate！</span><span class="pg">p.101</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk b-blue"><h4>ECG 进展（原书 p.101 表重绘）</h4>
+      <ul>
+        <li>进展顺序：T 高尖 + QT 缩短 → PR/QRS 延长 → P 波消失 → <strong>sine wave</strong> → asystole。</li>
+        <li><span class="em">致死性心律失常可在 K 仅 6.0 时发生！</span>传导异常：LBBB、RBBB、束支/分支阻滞、AV block；心律失常：窦缓/停搏、缓慢室性自主心律、VT、VF、asystole。</li>
+      </ul>
+    </div>
+    <div class="tblwrap"><table class="dose">
+      <tr><th>程度（血清 K）</th><th>典型 ECG</th><th>可能的其他异常</th></tr>
+      <tr><td>轻 5.5–6.5</td><td>T 波高尖、PR 延长</td><td>—</td></tr>
+      <tr><td>中 6.5–8.0</td><td>P 波消失、QRS 增宽、ST 抬高</td><td>异位搏动、逸搏心律</td></tr>
+      <tr><td>重 &gt;8.0</td><td>QRS 进行性增宽、sine wave</td><td>VF、asystole、轴偏、束支/分支阻滞</td></tr>
+    </table></div>
+    <div class="blk"><h4>通用处理</h4>
+      <ul>
+        <li>找原因；溶血样本可紧急复查（<strong>溶血可假性升高约 1mmol/L</strong>）——<span class="em">但 K&gt;6.5 先给 Ca gluconate 再说！</span></li>
+        <li>停 K 补充剂（<strong>尤其检查 IVF！</strong>）、ACEI、ARB、MRA、BB、NSAID；警惕 tumour lysis、急性肾衰、adrenal insufficiency。</li>
+      </ul>
+    </div>
+    <div class="flowwrap"><p class="flowcap">按 K 分层处理（重绘）</p><div class="flow">
+      <div class="fnode n-start">确认高钾 · 停升 K 药物</div>
+      <div class="farr"></div>
+      <div class="fbranch">
+        <div class="fcol"><span class="flab yes">K 5.0–6.0</span><div class="farr"></div><div class="fnode n-act">PO Resonium A/C 15g Q4H ×1–3 剂<br><small>低钠者用 Resonium A；NPO 可 PR 同剂量</small></div><div class="farr"></div><div class="fnode n-end">复查 RFT<br><small>Resonium 禁忌 → saline-Lasix、zirconium、patiromer</small></div></div>
+        <div class="fcol"><span class="flab mid">K 6.0–7.0</span><div class="farr"></div><div class="fnode n-act">Cardiac monitor ± ECG</div><div class="farr"></div><div class="fnode n-danger">IV Ca gluconate 10ml 3–5min 缓推（监护下，HO 执行）<br><small>稳定心肌，不降 K！有的科室允许 30min 输注</small></div><div class="farr"></div><div class="fnode n-act">DI drip：10U Actrapid in 50ml D50 30min ×1<br>+ Resonium A/C ×3 剂（或「至 K 正常」不设停药时间）</div><div class="farr"></div><div class="fnode n-end">复查 RFT</div></div>
+        <div class="fcol"><span class="flab no">K &gt;7.0</span><div class="farr"></div><div class="fnode n-danger">立即 Ca gluconate（3min 内）！<br>通知 MO → consider renal ± ICU<br>准备 HD 支持</div><div class="farr"></div><div class="fnode n-act">同时按 6–7 方案降 K</div></div>
+      </div>
+    </div></div>
+    <div class="warn"><strong>DI drip 只是把 K 暂时移入细胞内——必须加 Resonium（唯一降低全身总 K 的治疗）！</strong>GI 手术/NBO 者避免反复 PR Resonium（肠坏死/缺血 → 穿孔风险）。</div>
+  </div>
+</article>
+<article class="card" id="camp" data-kw="calcium magnesium phosphate 高钙 低钙 低镁 高磷 低磷 hypercalcaemia hypocalcaemia pamidronate calcitonin MgSO4 torsades glycophos calcichew">
+  <div class="card-head"><h3>钙 / 镁 / 磷异常</h3><span class="en">Ca / Mg / PO4 Abnormalities</span><span class="badge">五种异常 · 完整剂量</span><span class="pg">p.102–105</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk b-red"><h4>高钙 Hypercalcaemia（正常 2.10–2.55）</h4>
+      <ul>
+        <li>校正 Ca = 实测 + 0.02×(40−albumin)——不可靠，最好查 <strong>ionised Ca</strong>。</li>
+        <li>病因：hyperPTH（Ca↑PO4↓；primary 腺瘤/增生/癌，tertiary CKD）；恶性肿瘤（骨侵蚀、PTHrP、异位 calcitriol）；药物（thiazide、vit D/钙片、vit A）；少见：TB、milk-alkali、甲亢、FHH。</li>
+        <li>评估：症状、容量（常脱水）、用药；ionised Ca、PO4、RFT、PTH；ECG（QT 缩短、怪异 QRS）；± 24hr 尿 Ca / 钙排泄分数（FHH）。</li>
+        <li>处理：停 thiazide、钙/vit D、vit A、antacids；补液（危象：<span class="dg">NS 200–500ml/hr，Cr 正常者目标 U/O 100ml/hr</span>）；监测 I/O、Na/K/Ca/Mg、RFT、ECG；<strong>充分水化后</strong>才用 loop diuretic 促排钙。</li>
+        <li>± <span class="dg">IV pamidronate 30–90mg in 250–500ml NS 4–6hr</span>（<span class="em">肾衰禁 bisphosphonate</span>）；± <span class="dg">SC salmon calcitonin 4IU/kg Q12H</span>（ICU 快速降钙，2–3hr 起效；鼻喷剂是治骨质疏松的，别搞错）；± <span class="dg">IV hydrocortisone 5mg/kg Q8H</span>（vit D 中毒、血液肿瘤有效）；重且有症状 → renal/ICU HD。</li>
+      </ul>
+    </div>
+    <div class="blk b-blue"><h4>低钙 Hypocalcaemia</h4>
+      <ul>
+        <li>病因：CKD（继发 hyperPTH）、hungry bone syndrome（甲状旁腺术后 → 积极补）、vit D 缺乏、低镁、sequestration（pancreatitis、rhabdo、tumour lysis）。记得按 albumin 校正。</li>
+        <li>并发症：Chvostek/Trousseau 征、carpopedal spasm/tetany、seizure；ECG：缓慢性心律失常、AV block、QT 延长。</li>
+        <li>查 ionised Ca、PO4、Mg、RFT、PTH、vit D；<strong>先纠低镁</strong>；极低或有症状：<span class="dg">IV 10% calcium gluconate 20ml 10–15min 输注</span>；可考虑 IVF 加钙。</li>
+        <li>口服补钙 <span class="dg">元素钙 1–2g/day</span>：Calcichew = 1g 碳酸钙 + 800IU vit D；碳酸钙含元素钙 40%（Caltrate 1500mg=600mg Ca；Oscal 1250mg=500mg Ca），随餐服吸收好兼作磷结合剂，需酸性环境——<span class="em">用抑酸药者改其他剂型</span>；柠檬酸钙 21%；葡萄糖酸钙 9%、氯化钙 27%（后两者建议 ECG 监护）。</li>
+        <li>活性 vit D：<span class="dg">Rocaltrol（calcitriol）0.25–1µg daily</span> 或 <span class="dg">One-alpha（alfacalcidol）0.5–3µg daily</span>；监测 Ca/PO4。钙剂与甲状腺素分开服！</li>
+      </ul>
+    </div>
+    <div class="blk b-violet"><h4>低镁 Hypomagnesaemia</h4>
+      <ul>
+        <li>病因：营养不良、NPO 只挂 B fluid、refeeding（同时盯 K 和 PO4！）；GI 丢失；肾丢失；药物（diuretics、amphotericin B、aminoglycosides、PPI）。</li>
+        <li>并发症：反射亢进、<strong>Torsades de pointes</strong>、低 K 低 Ca。监测 K/Ca/PO4，review 罪魁药。</li>
+        <li><span class="dg">IV 4ml 50% MgSO4（8mmol）in 500ml NS Q8H ×1天</span>；紧急：<span class="dg">同量 in 20ml NS 15min</span>；Torsade：<span class="dg">IV 1–2g MgSO4 in 10ml D5 bolus</span>。</li>
+        <li>口服：Mg L-lactate 84–168mg BD（缓释）；Mg trisilicate 10ml TDS（生物利用度差）；MgSO4 5–10ml TDS（吸收是 trisilicate 两倍）；amiloride 可减少尿镁丢失。</li>
+      </ul>
+    </div>
+    <div class="blk"><h4>高磷 / 低磷</h4>
+      <ul>
+        <li><strong>高磷</strong>：多见于 ESRD；医源性（补磷过头、fleet enema）；警惕 tumour lysis、rhabdo、溶血。查 RFT、Ca/PO4、ALP。低磷饮食；随餐磷结合剂（caltrate、sevelamer、Alusorb——留给 MO）；RRT。</li>
+        <li><strong>低磷</strong>：malabsorption、refeeding、vit D 缺乏、原发 hyperPTH、hungry bone、肾小管缺陷。查 RFT、Mg、Ca/PO4、ALP、PTH ± vit D。<span class="dg">PO4&gt;0.5 通常无需治疗</span>。</li>
+        <li>轻度（&lt;0.5）：<span class="dg">Phosphate Sandoz 1 tab BD/TDS/QID ×3天</span>（16mmol PO4 + 20mmol Na/片）或 <span class="dg">phosphate sodium 10ml BD/TDS ×3天</span>。</li>
+        <li>&lt;0.3 且有症状：<span class="dg">IV 6ml K2HPO4 in 500ml D5 Q12H</span>（每 10ml 含 14.5mmol PO4 + 25mmol K——<span class="em">防容量过负荷和高 K！</span>）或 <span class="dg">IV Glycophos 20ml in 100ml NS Q4H</span>（1mmol PO4 + 2mmol Na /ml）。</li>
+        <li>快速补磷可致症状性低钙和 CaPO4 沉淀——<strong>低钙 + 低磷并存时改开 vit D 补充（如 Calcichew）</strong>。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="aki" data-kw="AKI acute kidney injury 急性肾损伤 creatinine Cr 肾衰 AEIOU staging contrast renal adjustment dialysis RRT nephrotoxic">
+  <div class="card-head"><h3>急性肾损伤</h3><span class="en">Acute Kidney Injury</span><span class="badge crit">Cr &gt;1.5×基线（1周内）或 U/O&lt;0.5ml/kg/hr×6hr</span><span class="pg">p.106–108</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="tblwrap"><table class="dose">
+      <tr><th>分期</th><th>血 Cr 升高</th><th>或尿量</th></tr>
+      <tr><td>1</td><td>1 周内升至 ≤2× 基线，或升高 ≥0.3mg/dL（≥26.5µmol/L）</td><td>&lt;0.5ml/kg/hr ×6–12hr</td></tr>
+      <tr><td>2</td><td>升至 ≤3× 基线</td><td>少尿 ≥12hr</td></tr>
+      <tr><td>3</td><td>&gt;3× 基线，或升至 ≥4.0mg/dL（≥353.6µmol/L）</td><td>&lt;0.3ml/kg/hr ×24hr 或无尿 ≥12hr</td></tr>
+    </table></div>
+    <div class="blk"><h4>病因与并发症</h4>
+      <ul>
+        <li><strong>Pre-renal</strong>：脱水、shock、cardiorenal/hepatorenal、双侧 RAS（+ACEI/ARB/NSAID）。<strong>Renal</strong>（GN/AIN/ATN）：UTI；肾毒药（NSAID、aminoglycoside、acyclovir、tenofovir、造影剂）；tumour lysis、myeloma、rhabdo。<strong>Post-renal</strong>：结石/肿瘤/狭窄梗阻。</li>
+        <li>并发症 <strong>AEIOU</strong>：Acidosis；Electrolytes（高 K、高 PO4、低 Ca）；Intoxication/药物蓄积；Oedema/容量过负荷；Uraemic pericarditis/encephalopathy（可致大量心包积液、seizure）。</li>
+        <li>评估：vitals、容量；泌尿症状；review 肾毒药、抗胆碱/opioid（AROU）、肾排泄药；Cr 基线与趋势、urea、电解质。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>处理</h4>
+      <ul>
+        <li>Chart U/O（重度考虑 foley 接 BSB）；初始：CBC d/c、RFT、MSU/CSU × m'stix c/st、PVRU ×1；疑梗阻 → KUB + 紧急 USG 泌尿 / NCCT stone protocol。</li>
+        <li>干（临床或 urea:Cr 比高）→ IVF 补充 + 维持、鼓励饮水；过负荷 → <span class="dg">FR &lt;1.2L/day + IV Lasix 40mg Q12H</span>。已用 Lasix：肾衰<strong>加剂量</strong>（尿毒素把 Lasix 从白蛋白挤下来）；心衰<strong>加频次</strong>；nephrotic <strong>剂量频次都加 + IV albumin 20g/day</strong>。</li>
+        <li>脓毒/UTI/WCC 高 → 按既往尿培养经验性抗生素；尽量停所有肾毒药；按最新 CrCl 调整/停肾排泄药（见下表）。</li>
+        <li>治并发症（AEIOU）；药物治疗无效 → consult renal/ICU RRT。Cr 无改善：监测 CBC d/c、L/RFT、Ca/PO4、VBG；USG/NCCT/URO 查梗阻；consult MED 定 RRT 计划 + 查肾实质病（ANCA、ANA、anti-dsDNA、anti-GBM、C3/4、HBsAg、anti-HCV、SPE、Ig pattern、FLC、UPE——<span class="em">留给 MO 开，解读可能有歧义</span>）。</li>
+        <li>eGFR&lt;45 未透析需增强 CT：plain CT/USG 不降诊断收益则用之，临床需要就 NS 扩容后照做；eGFR&lt;30 需增强 MRI：用 group II 钆造影剂（NSF 风险极低）。</li>
+      </ul>
+    </div>
+    <div class="tblwrap"><table class="dose">
+      <tr><th>肾衰需调整的药物（原书 p.108 表摘要）</th><th>要点（GFR ml/min/1.73m²）</th></tr>
+      <tr><td>ACEI / ARB / 醛固酮拮抗剂</td><td>疑功能性肾动脉狭窄避免；GFR&lt;45 低剂量起始；开药/加量 1 周内查 GFR+K；急性病/造影/大手术前暂停；GFR&lt;30 不常规停（仍护肾）</td></tr>
+      <tr><td>Beta-blocker / Digoxin</td><td>GFR&lt;30 减量 50%（BB）；digoxin 按血浓度减</td></tr>
+      <tr><td>NSAID / Opioids</td><td>NSAID GFR&lt;30 避免，&lt;60 不建议长期，用 lithium 者禁；与 RAAS 阻断剂合用避免；opioids GFR&lt;60 减量、&lt;15 慎用</td></tr>
+      <tr><td>抗生素</td><td>Penicillin GFR&lt;15 大剂量结晶尿风险；aminoglycoside &lt;60 减量/延长间隔并测浓度、避免合用 furosemide 等耳毒药；macrolide &lt;30 减 50%；fluoroquinolone &lt;15 减 50%；tetracycline &lt;45 减量（加重尿毒症）；amphotericin 不可减则换剂型；fluconazole &lt;45 维持量减 50%；flucytosine &lt;60 减量</td></tr>
+      <tr><td>降糖药</td><td>主要肾排泄的 sulfonylurea（glyburide/glibenclamide）避免，肝代谢者（gliclazide、glipizide）&lt;30 或需减量；insulin &lt;30 减量；metformin &lt;30 建议避免（稳定则权衡）、&lt;45 复查、&gt;45 大概安全、急性病即停</td></tr>
+      <tr><td>Statins / Fenofibrate</td><td>simvastatin 20mg/日、atorva 20mg/ezetimibe 10mg 合用 &lt;30 或透析不增毒；fenofibrate 升 SCr 约 0.13mg/dL</td></tr>
+      <tr><td>化疗药</td><td>cisplatin &lt;60 减量、&lt;30 避免；melphalan &lt;60 减量；methotrexate &lt;60 减量、&lt;15 尽量避</td></tr>
+      <tr><td>抗凝</td><td>LMWH &lt;30 减半（高危出血者换普通肝素或测 anti-Xa）；warfarin &lt;30 出血风险增，低剂量密切监测</td></tr>
+      <tr><td>Lithium</td><td>肾毒（即使治疗浓度也可致肾小管功能障碍）；GFR&lt;60 每月监测 GFR/电解质/lithium 浓度；避免合用 NSAID；急性病保持水化</td></tr>
+    </table></div>
+    <div class="tip">MIMS app 可免费注册——查各种适应证剂量、肝肾调整、禁忌、不良反应。</div>
+  </div>
+</article>
+
+<article class="card" id="lft" data-kw="LFT deranged liver 肝功能 ALT ALP bilirubin hepatitis cholestatic alcoholic GGT jaundice 黄疸">
+  <div class="card-head"><h3>急性肝功能异常</h3><span class="en">Acute Deranged Liver Function</span><span class="badge">分 hepatitic / cholestatic</span><span class="pg">p.109</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk"><h4>病因与并发症</h4>
+      <ul>
+        <li><strong>Hepatitic（ALT↑）</strong>：hepatitis A/E/B/C、酒精、药物/中药、haemochromatosis、自身免疫、HCC。<strong>Cholestatic（ALP↑）</strong>：cholangitis、胆道梗阻（结石/肿瘤/狭窄如 PSC、PBC）。</li>
+        <li>鉴别：ALT↑ 也见于 myositis；ALP↑ 也见于骨病、妊娠；bili↑ 也见于溶血。</li>
+        <li>并发症：合成功能障碍（coagulopathy、低白蛋白）；代谢功能障碍（低血糖、HE）。</li>
+        <li>评估：发热、TOCC、饮酒、用药含中药、CLD 史；vitals、H'stix、GCS；I/O（CLD 者保证排便）；黄疸（含 BSB 里茶色尿）、CLD stigmata、RUQ 肿块/肝大、ascites、LN。</li>
+      </ul>
+    </div>
+    <div class="blk b-red"><h4>处理</h4>
+      <ul>
+        <li>血：AST、GGT、heat-stable ALP、结合胆红素、clotting、NH3、RG、HBsAg、anti-HCV、anti-HAV IgM、anti-HEV IgM、iron profile、毒理、酒精浓度、Panadol 浓度（如有指征）、AFP/CEA（疑肿瘤）。</li>
+        <li><span class="dg">AST:ALT &gt;2:1 + GGT↑ → 酒精性</span>；heat-stable ALP 示非骨来源 + GGT↑ + 结合胆红素↑ → 胆汁淤积。</li>
+        <li>停 TB 药、Panadol（或改 prn/减量——实际 &lt;2g/day 不引起急性失代偿）、statins。</li>
+        <li>发热/脓毒征 + dLFT：血培养 + <strong>紧急 USG 肝胆</strong>；阳性 → 紧急 consult SUR。酒精性给 thiamine；clotting 异常给 vit K。</li>
+        <li>监测 LFT、clotting、NH3、RG；不明且持续 → consult MED。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="nh3" data-kw="ammonia NH3 血氨 hepatic encephalopathy HE lactulose 肝性脑病">
+  <div class="card-head"><h3>血氨升高</h3><span class="en">Elevated Ammonia</span><span class="badge">目标每日排便 2–3 次</span><span class="pg">p.110</span><button class="tgl" aria-label="收起/展开">▾</button></div>
+  <div class="card-body">
+    <div class="blk b-red"><h4>处理</h4>
+      <ul>
+        <li>Neuro-obs。</li>
+        <li>找肝功能恶化的诱因（SBP、variceal bleeding、感染等）。</li>
+        <li>加/增泻药（尤其 <strong>lactulose</strong>），目标 <span class="dg">BO 每日 2–3 次</span>。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+</div><!-- /g-lab -->
+
+<div class="noresult" id="noresult"><b>没有匹配的专题</b>试试其他关键词，如「hyperK」「低血压」「Lasix」「胸痛」…（按 Esc 清除搜索）</div>
+
+<footer class="footer">
+  <p><strong>Bread &amp; Butter — The Guide to Surviving 365 Days as a House Officer (and beyond…)</strong> · Maggie &amp; Gabriel · June 2023 · 110 页</p>
+  <p>本页为学习性中文摘要，73 个专题按原书板块排列并标注原书页码；流程图与图表均依据原书重绘。临床决策请以原书及所在医院现行指引为准。</p>
+</footer>
+</main>
+<button class="backtop" id="backtop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+  var cards = Array.prototype.slice.call(document.querySelectorAll('article.card'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.navgrp a'));
+  var search = document.getElementById('search');
+  var searchbox = document.getElementById('searchbox');
+  var clrBtn = document.getElementById('clrBtn');
+  var foldBtn = document.getElementById('foldBtn');
+  var noresult = document.getElementById('noresult');
+  var progress = document.getElementById('progress');
+  var backtop = document.getElementById('backtop');
+  var menuBtn = document.getElementById('menuBtn');
+  var sidebar = document.getElementById('sidebar');
+  var scrim = document.getElementById('scrim');
+
+  /* ---- per-card collapse ---- */
+  cards.forEach(function(card){
+    var head = card.querySelector('.card-head');
+    head.addEventListener('click', function(e){
+      if (e.target.closest('a')) return;
+      card.classList.toggle('fold');
+      syncFoldBtn();
+    });
+  });
+
+  function syncFoldBtn(){
+    var anyOpen = cards.some(function(c){ return !c.classList.contains('fold') && c.style.display !== 'none'; });
+    foldBtn.textContent = anyOpen ? '全部收起' : '全部展开';
+  }
+  foldBtn.addEventListener('click', function(){
+    var visible = cards.filter(function(c){ return c.style.display !== 'none'; });
+    var anyOpen = visible.some(function(c){ return !c.classList.contains('fold'); });
+    visible.forEach(function(c){ c.classList.toggle('fold', anyOpen); });
+    syncFoldBtn();
+  });
+
+  /* ---- live search ---- */
+  var searchIndex = cards.map(function(card){
+    return {
+      card: card,
+      id: card.id,
+      text: (card.textContent + ' ' + (card.getAttribute('data-kw') || '')).toLowerCase()
+    };
+  });
+  function runSearch(){
+    var q = search.value.trim().toLowerCase();
+    searchbox.classList.toggle('has', q.length > 0);
+    var terms = q.split(/\s+/).filter(Boolean);
+    var shown = 0;
+    var matchedIds = {};
+    searchIndex.forEach(function(item){
+      var ok = terms.every(function(t){ return item.text.indexOf(t) !== -1; });
+      item.card.style.display = ok ? '' : 'none';
+      if (ok){
+        shown++;
+        matchedIds[item.id] = true;
+        if (terms.length) item.card.classList.remove('fold');
+      }
+    });
+    navLinks.forEach(function(a){
+      var id = a.getAttribute('href').slice(1);
+      a.classList.toggle('dim', terms.length > 0 && !matchedIds[id]);
+    });
+    /* hide section headers whose group has no visible cards */
+    ['basic','vital','ward','lab'].forEach(function(g){
+      var wrap = document.querySelector('.g-' + g + ':not(.sect)');
+      var sect = document.getElementById('s-' + g);
+      if (!wrap || !sect) return;
+      var any = Array.prototype.some.call(wrap.querySelectorAll('article.card'), function(c){ return c.style.display !== 'none'; });
+      sect.style.display = any ? '' : 'none';
+    });
+    noresult.style.display = shown === 0 ? 'block' : 'none';
+    syncFoldBtn();
+  }
+  search.addEventListener('input', runSearch);
+  clrBtn.addEventListener('click', function(){ search.value=''; runSearch(); search.focus(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape'){
+      if (search.value){ search.value=''; runSearch(); }
+      closeDrawer();
+    }
+  });
+
+  /* ---- mobile drawer ---- */
+  function closeDrawer(){ sidebar.classList.remove('open'); scrim.classList.remove('show'); }
+  menuBtn.addEventListener('click', function(){
+    sidebar.classList.toggle('open');
+    scrim.classList.toggle('show', sidebar.classList.contains('open'));
+  });
+  scrim.addEventListener('click', closeDrawer);
+
+  /* ---- nav: smooth jump below fixed header + close drawer ---- */
+  navLinks.forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href').slice(1);
+      var el = document.getElementById(id);
+      if (!el) return;
+      e.preventDefault();
+      if (search.value){ search.value=''; runSearch(); }
+      el.classList.remove('fold');
+      syncFoldBtn();
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      history.replaceState(null, '', '#' + id);
+      closeDrawer();
+    });
+  });
+  /* SOS chips + any in-page anchors behave the same */
+  Array.prototype.forEach.call(document.querySelectorAll('.sos a'), function(a){
+    a.addEventListener('click', function(e){
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if (!el) return;
+      e.preventDefault();
+      if (search.value){ search.value=''; runSearch(); }
+      el.classList.remove('fold');
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      history.replaceState(null, '', a.getAttribute('href'));
+    });
+  });
+
+  /* ---- scrollspy ---- */
+  var spy = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting){
+        navLinks.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id); });
+        var on = document.querySelector('.navgrp a.on');
+        if (on && window.innerWidth > 1120){
+          var sb = sidebar;
+          var r = on.getBoundingClientRect(), sr = sb.getBoundingClientRect();
+          if (r.top < sr.top + 70 || r.bottom > sr.bottom - 20){
+            sb.scrollTop += r.top - sr.top - sb.clientHeight/2;
+          }
+        }
+      }
+    });
+  }, {rootMargin: '-80px 0px -70% 0px', threshold: 0});
+  cards.forEach(function(c){ spy.observe(c); });
+
+  /* ---- scroll progress + back-to-top ---- */
+  var ticking = false;
+  function onScroll(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+      backtop.classList.toggle('show', h.scrollTop > 700);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  backtop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+
+  /* ---- deep link on load ---- */
+  if (location.hash){
+    var target = document.getElementById(location.hash.slice(1));
+    if (target){
+      target.classList.remove('fold');
+      var jump = function(){
+        var y = target.getBoundingClientRect().top + window.scrollY - 82;
+        window.scrollTo({top:y, behavior:'instant'});
+      };
+      requestAnimationFrame(function(){ requestAnimationFrame(jump); });
+      setTimeout(jump, 250);
+      window.addEventListener('load', function(){ setTimeout(jump, 60); });
+    }
+  }
+  syncFoldBtn();
+})();
+</script>
+</body>
+</html>
